@@ -1,0 +1,4 @@
+# Preserve raw audit snapshots byte-for-byte; their hashes are review evidence.
+evidence/agent-work/** -whitespace
+# Unified-diff context lines intentionally begin with a space.
+evidence/*.patch -whitespace
