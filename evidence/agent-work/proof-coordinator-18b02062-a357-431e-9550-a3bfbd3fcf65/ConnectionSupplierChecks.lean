@@ -1,0 +1,10 @@
+import Mathlib.Algebra.Ring.Subsemiring.Basic
+import Mathlib.Algebra.Module.Opposite
+import Mathlib.Algebra.Module.RingHom
+import Mathlib.Data.Fintype.Card
+import Mathlib.LinearAlgebra.FreeModule.Basic
+#check RingHom.codRestrict
+#check Semiring.toOppositeModule
+#check Module.compHom
+#check Fintype.card_of_subtype
+#check Module.Free.of_basis

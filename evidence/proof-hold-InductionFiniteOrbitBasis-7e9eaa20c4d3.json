@@ -1,0 +1,8 @@
+{
+  "previous": "The cached Proofs.InductionBimoduleOrbitSumBasis import is verified in the assigned native environment, but the current engine input has no non-Mathlib imports for this item. Configure input.itemImports.InductionFiniteOrbitBasis = [\"Proofs.InductionBimoduleOrbitSumBasis\"] in the engine, then queue the exact retained wrapper for the usual compile and axiom audit. No upstream build is needed.",
+  "decision": {
+    "id": "InductionFiniteOrbitBasis",
+    "action": "release",
+    "reason": "The exact pinned cached owner-library imports requested by the native coordinator are now configured in input.itemImports. Preserve endpoint and require normal compilation, axiom audit and coordinator verification."
+  }
+}

@@ -1,0 +1,2 @@
+import WreathPresentation.InverseClassSumProduct
+#print axioms InverseClassSumProduct

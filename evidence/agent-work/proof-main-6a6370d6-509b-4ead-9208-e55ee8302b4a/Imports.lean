@@ -1,0 +1,16 @@
+import WreathPresentation.FreeRootSwapOrbit
+import WreathPresentation.RootSwapOrbitSum
+import WreathPresentation.InductionFiniteOrbitBasis
+import WreathPresentation.BinaryWreathCoordinates
+import Proofs.FiniteOrbitSumDiagram
+import Proofs.GroupElementDotCriterion
+
+#check FreeRootSwapOrbit
+#check FiniteOrbitSumDiagram
+#check GroupElementDotCriterion
+#check InductionFiniteOrbitBasis
+#check Equiv.inv
+#check Equiv.sum_comp
+#check Subgroup.topEquiv
+#check MonoidAlgebra.domCongr_symm
+#check MonoidHom.ofInjective_apply

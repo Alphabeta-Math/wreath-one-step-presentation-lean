@@ -1,0 +1,34 @@
+{
+  "source_sha256": "b18362847ff6f1a012de709178684517476283ef6044683dceafd169f20c2427",
+  "commands": [
+    [
+      "bash",
+      "/home/lazyinspirit/Projects/workflow-engines/tools/lean-workflow/compile-with-slot.sh",
+      "/run/user/1000/leanworkflow-2accf0ced4c8a57e.compile.lock",
+      "/home/lazyinspirit/.elan/toolchains/leanprover--lean4---v4.36.0-rc2/bin/lean",
+      "-j1",
+      "-o",
+      ".lake/build/lib/lean/WreathPresentation/PresentationAndExactModularObstruction.olean",
+      "WreathPresentation/PresentationAndExactModularObstruction.lean"
+    ],
+    [
+      "bash",
+      "/home/lazyinspirit/Projects/workflow-engines/tools/lean-workflow/compile-with-slot.sh",
+      "/run/user/1000/leanworkflow-2accf0ced4c8a57e.compile.lock",
+      "/home/lazyinspirit/.elan/toolchains/leanprover--lean4---v4.36.0-rc2/bin/lean",
+      "-j1",
+      "evidence/PresentationAndExactModularObstruction-axioms.lean"
+    ]
+  ],
+  "build": {
+    "code": 0,
+    "output": ""
+  },
+  "axioms": {
+    "code": 0,
+    "output": "'PresentationAndExactModularObstruction' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+  },
+  "ok": true,
+  "workspace_sha256": "16a3b218f111e1e2a3cec66f44f639b1244ac65f524f1d70bcae0d785826ffba",
+  "olean_sha256": "8c39610692905cc7a747fe32829b09a2e92950dacfa77c604e7e3a11b7ebaaf5"
+}

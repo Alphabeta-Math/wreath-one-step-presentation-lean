@@ -1,0 +1,12 @@
+{
+  "id": "RightMultiplicationAntihomomorphism",
+  "reason": "Reuse the exact reviewed endpoint proof already replayed by the native coordinator; source evidence/agent-work/proof-coordinator-18b02062-a357-431e-9550-a3bfbd3fcf65/ExistingRightMultiplicationAntihomomorphismCheck.lean SHA256 0432f60adb852c57ce23b0d4447a075e87bf21ed4d163cf694c204aeb3717dde. Normal intake must independently compile and audit it.",
+  "proof": "by\n  intro R H _ _ _ _ _ G A rightMul\n  refine \u27e8?_, ?_, ?_\u27e9\n  \u00b7 intro a x\n    rfl\n  \u00b7 intro a b\n    change rightMul b * rightMul a = rightMul (a * b)\n    exact (map_mul (RingEquiv.moduleEndSelf (R := A)) (MulOpposite.op b) (MulOpposite.op a)).symm\n  \u00b7 intro K i w B applyDiagram a b d e hd he x\n    change (MackeyDiagrams.Diagram.vertical d e).eval.toLinearMap (MonoidAlgebra.coeff x) = _\n    rw [MackeyDiagrams.Diagram.eval_vertical_apply]\n    change e.eval.toLinearMap (applyDiagram d x) = _\n    rw [hd x]\n    change applyDiagram e (x * a) = _\n    rw [he (x * a), mul_assoc]\n",
+  "mathlibImports": [
+    "Mathlib.Algebra.Module.LinearMap.End",
+    "Mathlib.Algebra.MonoidAlgebra.Basic",
+    "Mathlib.Basic.Complex.Basic",
+    "Mathlib.Data.ZMod.Basic",
+    "Mathlib.GroupTheory.RegularWreathProduct"
+  ]
+}

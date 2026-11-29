@@ -1,0 +1,1322 @@
+{
+  "routes": [
+    {
+      "id": "BinaryWreathCoordinates",
+      "deps": [],
+      "available": [
+        {
+          "module": "Mathlib.GroupTheory.RegularWreathProduct",
+          "declaration": "RegularWreathProduct",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/GroupTheory/RegularWreathProduct.lean#L40-L82",
+          "use": "Use the actual regular action at the two function coordinates and its parity product."
+        },
+        {
+          "module": "Mathlib.GroupTheory.RegularWreathProduct",
+          "declaration": "RegularWreathProduct.mul_left",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/GroupTheory/RegularWreathProduct.lean#L40-L82",
+          "use": "Use the actual regular action at the two function coordinates and its parity product."
+        },
+        {
+          "module": "Mathlib.GroupTheory.RegularWreathProduct",
+          "declaration": "RegularWreathProduct.mul_right",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/GroupTheory/RegularWreathProduct.lean#L40-L82",
+          "use": "Use the actual regular action at the two function coordinates and its parity product."
+        }
+      ],
+      "approach": "Compile the reviewed value unchanged with Mathlib.Data.ZMod.Basic and Mathlib.GroupTheory.RegularWreathProduct. It constructs the equivalence by evaluating the left function at 1 and Multiplicative.ofAdd 1. Reuse the retained translator Check.lean for the two coordinate cases and extensionality. Keep the product laws on the subtype so consumers can use .2.1 and .2.2 without unfolding the equivalence."
+    },
+    {
+      "id": "WreathConjugacyClassSum",
+      "deps": [],
+      "available": [
+        {
+          "module": "Mathlib.Algebra.Group.Conj",
+          "declaration": "ConjClasses.carrier",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/Algebra/Group/Conj.lean#L270-L291",
+          "use": "For a group, carrier supplies the actual class as a set and membership is equality of classes."
+        },
+        {
+          "module": "Mathlib.Algebra.Group.Conj",
+          "declaration": "ConjClasses.mem_carrier_iff_mk_eq",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/Algebra/Group/Conj.lean#L270-L291",
+          "use": "For a group, carrier supplies the actual class as a set and membership is equality of classes."
+        }
+      ],
+      "approach": "Use the reviewed filter of Finset.univ, the ConjClasses.mk projection, and Nat.card of the singleton centralizer. Include Mathlib.GroupTheory.Subgroup.Centralizer and Mathlib.SetTheory.Cardinal.NatCard. Retain the exact filter and cardinality expressions so later routes can rewrite them locally."
+    },
+    {
+      "id": "WreathCommutatorSum",
+      "deps": [],
+      "available": [
+        {
+          "module": "Mathlib.Algebra.MonoidAlgebra.Defs",
+          "declaration": "MonoidAlgebra.single",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/Algebra/MonoidAlgebra/Defs.lean#L222",
+          "use": "Construct the one-coefficient summand in R[H]."
+        }
+      ],
+      "approach": "Compile the reviewed value over R and H with Mathlib.Algebra.MonoidAlgebra.Defs. Keep the outer index u, the inner index v, and the exact word v⁻¹ * u⁻¹ * v * u. The identity with the external commutator convention belongs to the cubic proof."
+    },
+    {
+      "id": "BinaryWreathTower",
+      "deps": [],
+      "available": [
+        {
+          "module": "Mathlib.GroupTheory.RegularWreathProduct",
+          "declaration": "IteratedWreathProduct",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/GroupTheory/RegularWreathProduct.lean#L187-L215",
+          "use": "Use the exact type family in the reviewed definition."
+        }
+      ],
+      "approach": "Use the checked IteratedWreathProduct (Multiplicative (ZMod 2)) value. Its zero type reduces to PUnit and its successor to the regular wreath product. Keep the exact expression transparent for the reviewed inferInstanceAs calls."
+    },
+    {
+      "id": "RootSwapOrbitSum",
+      "deps": [
+        "BinaryWreathCoordinates"
+      ],
+      "available": [
+        {
+          "module": "StandaloneWreathMixedHom",
+          "declaration": "WreathCubic.T",
+          "revision": "bfb1560237b2512129b132ba1d547ec4d5765da7",
+          "url": "https://github.com/Alphabeta-Math/wreath-mixed-hom-lean/blob/bfb1560237b2512129b132ba1d547ec4d5765da7/compat/native4.36/StandaloneWreathMixedHom.lean#L2239-L2244",
+          "use": "Pinned native4.36 source comparison. T sums the basis elements (x,x⁻¹;swap) over a Fintype H under CommSemiring coefficients. The standalone module supplies the source comparison; this endpoint imports the reviewed coordinate definition."
+        },
+        {
+          "module": "Mathlib.Algebra.MonoidAlgebra.Defs",
+          "declaration": "MonoidAlgebra.single",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/Algebra/MonoidAlgebra/Defs.lean#L222",
+          "use": "Form the exact basis summands."
+        }
+      ],
+      "approach": "Compile the reviewed sum against BinaryWreathCoordinates, using its value coordinate at odd parity and coefficient 1. The pinned T has the same finite summand formula after unfolding the coordinate constructor. Keep the reviewed definition; the cubic route will use a local equality with T."
+    },
+    {
+      "id": "WreathNormalFormMap",
+      "deps": [
+        "RootSwapOrbitSum"
+      ],
+      "available": [
+        {
+          "module": "StandaloneWreathMixedHom",
+          "declaration": "WreathCubic.rightHom",
+          "revision": "bfb1560237b2512129b132ba1d547ec4d5765da7",
+          "url": "https://github.com/Alphabeta-Math/wreath-mixed-hom-lean/blob/bfb1560237b2512129b132ba1d547ec4d5765da7/compat/native4.36/StandaloneWreathMixedHom.lean#L2204-L2222",
+          "use": "The portable source declarations have [Group H] and construct the indicated map under [CommSemiring R]. Same pins; use the exact retained source support once, since the full StandaloneWreathMixedHom also defines MackeyDiagrams names."
+        },
+        {
+          "module": "StandaloneWreathMixedHom",
+          "declaration": "WreathCubic.rightAlg",
+          "revision": "bfb1560237b2512129b132ba1d547ec4d5765da7",
+          "url": "https://github.com/Alphabeta-Math/wreath-mixed-hom-lean/blob/bfb1560237b2512129b132ba1d547ec4d5765da7/compat/native4.36/StandaloneWreathMixedHom.lean#L2204-L2222",
+          "use": "The portable source declarations have [Group H] and construct the indicated map under [CommSemiring R]. Same pins; use the exact retained source support once, since the full StandaloneWreathMixedHom also defines MackeyDiagrams names."
+        },
+        {
+          "module": "StandaloneWreathMixedHom",
+          "declaration": "WreathCubic.rightAlg_single",
+          "revision": "bfb1560237b2512129b132ba1d547ec4d5765da7",
+          "url": "https://github.com/Alphabeta-Math/wreath-mixed-hom-lean/blob/bfb1560237b2512129b132ba1d547ec4d5765da7/compat/native4.36/StandaloneWreathMixedHom.lean#L2204-L2222",
+          "use": "The portable source declarations have [Group H] and construct the indicated map under [CommSemiring R]. Same pins; use the exact retained source support once, since the full StandaloneWreathMixedHom also defines MackeyDiagrams names."
+        }
+      ],
+      "approach": "Use the translator artifact named in this item’s reviewed translation to put its attributed, exact WreathCubic namespace block in this item’s support once. Export C2, W, right, rightHom, rightAlg and rightAlg_single under their original names. This is the single compiled home for beta, which occurs literally in the reviewed value and in downstream types. Import the checked RootSwapOrbitSum, Mathlib.LinearAlgebra.Prod, and the small Mathlib modules from that artifact. Keep the reviewed value and record the Apache-2.0 provenance. If useful, check a symbolic application of the resulting three-component map, keeping the pair projections folded until that step."
+    },
+    {
+      "id": "WreathGeneratedAlgebra",
+      "deps": [
+        "RootSwapOrbitSum"
+      ],
+      "available": [
+        {
+          "module": "Mathlib.Algebra.Algebra.Subalgebra.Lattice",
+          "declaration": "Algebra.adjoin",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/Algebra/Algebra/Subalgebra/Lattice.lean#L30-L40",
+          "use": "The reviewed value is the R-subalgebra generated by the union of the map range and the singleton swap sum."
+        },
+        {
+          "module": "Mathlib.Algebra.MonoidAlgebra.Basic",
+          "declaration": "MonoidAlgebra.mapDomainAlgHom",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/Algebra/MonoidAlgebra/Basic.lean#L282",
+          "use": "Extend the reviewed group hom through the algebra, over a commutative scalar semiring."
+        }
+      ],
+      "approach": "Compile the reviewed definition with its own inline rightHom and Algebra.adjoin. This definition needs RootSwapOrbitSum and Mathlib’s group-algebra/adjoin API. When a consumer needs the common beta, prove equality of the two right homomorphisms by MonoidHom.ext on h and mapDomainAlgHom congruence; their left function is if q = 1 then 1 else h and their right coordinate is 1."
+    },
+    {
+      "id": "InverseClassSumProduct",
+      "deps": [
+        "WreathConjugacyClassSum"
+      ],
+      "available": [
+        {
+          "module": "Mathlib.Algebra.MonoidAlgebra.Defs",
+          "declaration": "MonoidAlgebra.coeff_sum",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/Algebra/MonoidAlgebra/Defs.lean#L204",
+          "use": "Take a coefficient through a symbolic finite sum."
+        },
+        {
+          "module": "Mathlib.Algebra.MonoidAlgebra.Defs",
+          "declaration": "MonoidAlgebra.coeff_single_apply",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/Algebra/MonoidAlgebra/Defs.lean#L425",
+          "use": "Read a singleton coefficient as a pointwise indicator."
+        },
+        {
+          "module": "Mathlib.Algebra.MonoidAlgebra.Defs",
+          "declaration": "MonoidAlgebra.induction_on",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/Algebra/MonoidAlgebra/Defs.lean#L740",
+          "use": "Reduce an additive, R-scalar-stable property to the group-basis elements."
+        },
+        {
+          "module": "Mathlib.Algebra.Ring.Subring.Basic",
+          "declaration": "Subring.mem_center_iff",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/Algebra/Ring/Subring/Basic.lean#L373",
+          "use": "Test that every ring element commutes on the left with the central candidate."
+        },
+        {
+          "module": "Mathlib.SetTheory.Cardinal.Finite",
+          "declaration": "Nat.card_congr",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/SetTheory/Cardinal/Finite.lean#L93",
+          "use": "Compare the exact finite fibre subtype to the indicated source or subgroup."
+        },
+        {
+          "module": "Mathlib.Algebra.Group.Conj",
+          "declaration": "ConjClasses.mk_eq_mk_iff_isConj",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/Algebra/Group/Conj.lean#L151",
+          "use": "Extract a conjugacy relation from equality of the two classes."
+        },
+        {
+          "module": "Mathlib.Algebra.Group.Conj",
+          "declaration": "ConjClasses.carrier",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/Algebra/Group/Conj.lean#L270-L291",
+          "use": "Turn equality and membership of ConjClasses into the set conditions needed for invariant coefficients."
+        },
+        {
+          "module": "Mathlib.Algebra.Group.Conj",
+          "declaration": "ConjClasses.mem_carrier_iff_mk_eq",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/Algebra/Group/Conj.lean#L270-L291",
+          "use": "Turn equality and membership of ConjClasses into the set conditions needed for invariant coefficients."
+        },
+        {
+          "module": "Mathlib.Algebra.MonoidAlgebra.Defs",
+          "declaration": "MonoidAlgebra.coeff_mul_single_apply",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/Algebra/MonoidAlgebra/Defs.lean#L831-L844",
+          "use": "The right/left coefficients against a basis element are translations of the argument. This identifies the unique inverse partner at 1."
+        },
+        {
+          "module": "Mathlib.Algebra.MonoidAlgebra.Defs",
+          "declaration": "MonoidAlgebra.coeff_single_mul_apply",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/Algebra/MonoidAlgebra/Defs.lean#L831-L844",
+          "use": "The right/left coefficients against a basis element are translations of the argument. This identifies the unique inverse partner at 1."
+        },
+        {
+          "module": "Mathlib.Data.Finsupp.Defs",
+          "declaration": "Finsupp.equivFunOnFinite",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/Data/Finsupp/Defs.lean#L205",
+          "use": "Use its inverse with a Finite instance on the nonidentity classes to obtain the exact weight finsupp."
+        }
+      ],
+      "approach": "Prove an internal lemma giving the indicator coefficient of a filtered class sum. Show invariance under conjugation by reindexing each class, then introduce centrality of the two factors by monoid-algebra induction, and use multiplicative closure of the center for their product. Read product coefficients along a conjugacy witness. At 1 the only contributing partner for a label x in the first class is x⁻¹ in the second. Equate the filtered count to Nat.card of the class. For the last clause use the common coefficient on a class as the weight on nonidentity classes, with finite support obtained from the finite quotient of H. Check the resulting equality once at an arbitrary group coefficient, separating the class of 1."
+    },
+    {
+      "id": "SwapSummandConjugation",
+      "deps": [
+        "RootSwapOrbitSum",
+        "BinaryWreathCoordinates"
+      ],
+      "available": [
+        {
+          "module": "StandaloneWreathMixedHom",
+          "declaration": "WreathConjugacy.even_odd",
+          "revision": "bfb1560237b2512129b132ba1d547ec4d5765da7",
+          "url": "https://github.com/Alphabeta-Math/wreath-mixed-hom-lean/blob/bfb1560237b2512129b132ba1d547ec4d5765da7/compat/native4.36/StandaloneWreathMixedHom.lean#L3689-L3698",
+          "use": "Native4.36 source proof of the even/odd and odd/odd conjugations. Instantiate b = a⁻¹ in the input label and x = y = 1 in the odd conjugator for the two exact results. Use the checked source as a local coordinate proof reference."
+        },
+        {
+          "module": "StandaloneWreathMixedHom",
+          "declaration": "WreathConjugacy.odd_odd",
+          "revision": "bfb1560237b2512129b132ba1d547ec4d5765da7",
+          "url": "https://github.com/Alphabeta-Math/wreath-mixed-hom-lean/blob/bfb1560237b2512129b132ba1d547ec4d5765da7/compat/native4.36/StandaloneWreathMixedHom.lean#L3689-L3698",
+          "use": "Native4.36 source proof of the even/odd and odd/odd conjugations. Instantiate b = a⁻¹ in the input label and x = y = 1 in the odd conjugator for the two exact results. Use the checked source as a local coordinate proof reference."
+        }
+      ],
+      "approach": "Use BinaryWreathCoordinates for the two products and its injective equivalence. Derive the even inverse formula locally and the involution of the root swap. Evaluate the two conjugations with second coordinate the inverse of the first, and push the resulting group equalities through MonoidAlgebra.of. The checked compatible source shows both symbolic group equalities and can guide a small proof from the reviewed coordinate laws."
+    },
+    {
+      "id": "SquareExpansionAndConjugationFibres",
+      "deps": [
+        "RootSwapOrbitSum",
+        "WreathConjugacyClassSum",
+        "WreathNormalFormMap",
+        "BinaryWreathCoordinates"
+      ],
+      "available": [
+        {
+          "module": "StandaloneWreathMixedHom",
+          "declaration": "WreathCubic.rightAlg_single",
+          "revision": "bfb1560237b2512129b132ba1d547ec4d5765da7",
+          "url": "https://github.com/Alphabeta-Math/wreath-mixed-hom-lean/blob/bfb1560237b2512129b132ba1d547ec4d5765da7/compat/native4.36/StandaloneWreathMixedHom.lean#L2204-L2222",
+          "use": "The pinned compatible source under [Group H] [CommSemiring R] supplies the exact singleton rule. Import the compiled WreathPresentation.WreathNormalFormMap that carries this source support."
+        },
+        {
+          "module": "Mathlib.Algebra.MonoidAlgebra.Defs",
+          "declaration": "MonoidAlgebra.single_mul_single",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/Algebra/MonoidAlgebra/Defs.lean#L545",
+          "use": "Multiply group-basis factors by multiplying their labels and scalars."
+        },
+        {
+          "module": "Mathlib.Algebra.MonoidAlgebra.Defs",
+          "declaration": "MonoidAlgebra.coeff_sum",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/Algebra/MonoidAlgebra/Defs.lean#L204",
+          "use": "Take a coefficient through a symbolic finite sum."
+        },
+        {
+          "module": "Mathlib.Algebra.MonoidAlgebra.Defs",
+          "declaration": "MonoidAlgebra.coeff_single_apply",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/Algebra/MonoidAlgebra/Defs.lean#L425",
+          "use": "Read a singleton coefficient as a pointwise indicator."
+        },
+        {
+          "module": "Mathlib.SetTheory.Cardinal.Finite",
+          "declaration": "Nat.card_congr",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/SetTheory/Cardinal/Finite.lean#L93",
+          "use": "Compare the exact finite fibre subtype to the indicated source or subgroup."
+        },
+        {
+          "module": "Mathlib.Data.Fintype.BigOperators",
+          "declaration": "Fintype.sum_prod_type",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/Data/Fintype/BigOperators.lean#L274",
+          "use": "Identify nested symbolic finite sums with a single sum over the product type."
+        },
+        {
+          "module": "Mathlib.Algebra.BigOperators.Group.Finset.Defs",
+          "declaration": "Equiv.sum_comp",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/Algebra/BigOperators/Group/Finset/Defs.lean#L742-L744",
+          "use": "Reindex the swap square by the displayed bijection under finite H."
+        },
+        {
+          "module": "Mathlib.Data.Fintype.Card",
+          "declaration": "Fintype.card_of_subtype",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/Data/Fintype/Card.lean#L46",
+          "use": "Compare cardinalities using the membership equivalence for the precise filtered finset."
+        },
+        {
+          "module": "Mathlib.GroupTheory.GroupAction.ConjAct",
+          "declaration": "ConjAct.orbit_eq_carrier_conjClasses",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/GroupTheory/GroupAction/ConjAct.lean#L212-L224",
+          "use": "The ConjAct orbit is the class carrier. With an inversion of the parameter it describes x⁻¹*p⁻¹*x; the singleton centralizer identifies the subgroup controlling the fibre."
+        },
+        {
+          "module": "Mathlib.GroupTheory.GroupAction.ConjAct",
+          "declaration": "Subgroup.centralizer_eq_comap_stabilizer",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/GroupTheory/GroupAction/ConjAct.lean#L212-L224",
+          "use": "The ConjAct orbit is the class carrier. With an inversion of the parameter it describes x⁻¹*p⁻¹*x; the singleton centralizer identifies the subgroup controlling the fibre."
+        },
+        {
+          "module": "Mathlib.Algebra.MonoidAlgebra.Defs",
+          "declaration": "MonoidAlgebra.coeff_mul_single_apply",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/Algebra/MonoidAlgebra/Defs.lean#L831-L844",
+          "use": "Use translated coefficients at group basis factors when extracting even and odd slices."
+        },
+        {
+          "module": "Mathlib.Algebra.MonoidAlgebra.Defs",
+          "declaration": "MonoidAlgebra.coeff_single_mul_apply",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/Algebra/MonoidAlgebra/Defs.lean#L831-L844",
+          "use": "Use translated coefficients at group basis factors when extracting even and odd slices."
+        }
+      ],
+      "approach": "Check beta on singleton basis terms using the exported rightAlg_single and identify right h with coord (1,h,0). First reindex products of swap terms by (h,x) ↦ (x,h⁻¹*x). Prove image of x ↦ x⁻¹*p⁻¹*x using conjugation by x⁻¹; if x₀ maps to q, express each fibre element uniquely as s*x₀ with s centralizing p⁻¹. Identify the singleton centralizers of p and p⁻¹ by commuting with inverses. Read the equality of the conjugation sum and the scalar class sum at an arbitrary coefficient, identifying the count of the actual filter with the fibre Nat.card. For the even slice multiply by a right-branch singleton and use first-coordinate equality h=p before summing; the q coefficient reads c(x⁻¹*p*x*q). Extend to arbitrary c by linearity. For the odd formula the terms have labels (x*r,x⁻¹,1), so x=q⁻¹ and r=q*p. Keep all filters on symbolic H and prove separate bounds/equalities before invoking sum lemmas."
+    },
+    {
+      "id": "FreeRootSwapOrbit",
+      "deps": [
+        "RootSwapOrbitSum",
+        "BinaryWreathTower",
+        "WreathGeneratedAlgebra",
+        "BinaryWreathCoordinates"
+      ],
+      "available": [
+        {
+          "module": "Mathlib.GroupTheory.RegularWreathProduct",
+          "declaration": "IteratedWreathProduct_zero",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/GroupTheory/RegularWreathProduct.lean#L187-L215",
+          "use": "Use the base and successor computations; the finite instance is inherited from the finite parity group."
+        },
+        {
+          "module": "Mathlib.GroupTheory.RegularWreathProduct",
+          "declaration": "IteratedWreathProduct_succ",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/GroupTheory/RegularWreathProduct.lean#L187-L215",
+          "use": "Use the base and successor computations; the finite instance is inherited from the finite parity group."
+        },
+        {
+          "module": "Mathlib.Algebra.BigOperators.Group.Finset.Basic",
+          "declaration": "Finset.sum_image",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/Algebra/BigOperators/Group/Finset/Basic.lean#L95",
+          "use": "Rewrite over the injective image via coordinate injectivity."
+        },
+        {
+          "module": "Mathlib.GroupTheory.OrderOfElement",
+          "declaration": "Subgroup.closure_toSubmonoid_of_finite",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/GroupTheory/OrderOfElement.lean#L1156",
+          "use": "For a finite group identify the underlying submonoid of subgroup closure with submonoid closure of the same generating set."
+        },
+        {
+          "module": "Mathlib.Algebra.Group.Subgroup.Lattice",
+          "declaration": "Subgroup.closure_le",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/Algebra/Group/Subgroup/Lattice.lean#L355",
+          "use": "Express the subgroup closure inclusion for the first-branch preimage and its generators."
+        },
+        {
+          "module": "Mathlib.Algebra.Algebra.Subalgebra.Lattice",
+          "declaration": "Algebra.adjoin_le",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/Algebra/Algebra/Subalgebra/Lattice.lean#L548-L555",
+          "use": "Use the generator-set inclusion to bound the corresponding adjoin."
+        },
+        {
+          "module": "Mathlib.Algebra.Algebra.Subalgebra.Lattice",
+          "declaration": "Algebra.subset_adjoin",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/Algebra/Algebra/Subalgebra/Lattice.lean#L519",
+          "use": "Insert each named generator into the generated subalgebra."
+        },
+        {
+          "module": "Mathlib.Algebra.MonoidAlgebra.Defs",
+          "declaration": "MonoidAlgebra.induction_on",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/Algebra/MonoidAlgebra/Defs.lean#L740",
+          "use": "Reduce an additive, R-scalar-stable property to the group-basis elements."
+        }
+      ],
+      "approach": "First use the product laws to compute conjugation by coord (h,1,0) and the commutation with coord (1,k,0). Coordinate injectivity gives the stabilizer and permits Finset.sum_image for the distinct orbit, with arbitrary R. For the tower clause obtain finite instances from IteratedWreathProduct, and nontriviality at a successor from the two distinct parities of the coordinate equivalence. Prove locally by induction that the reviewed towerGenerators has subgroup closure top: the closure contains every first-branch label by the induction hypothesis under the first-branch hom, then swap conjugation inserts all right-branch labels, and the two branches with swap express every coordinate. For the right-branch group-algebra adjoin, take the submonoid preimage of the generated subalgebra under h ↦ single (right h) 1. Finiteness identifies subgroup and submonoid closures, so it contains every right label. Extend to beta’s linear combinations by MonoidAlgebra.induction_on and identify the inline right map in WreathGeneratedAlgebra. The reverse adjoin inclusion is by generator membership. This proves the reviewed equality using the actual recursively specified generator set."
+    },
+    {
+      "id": "TrivialGroupBoundary",
+      "deps": [
+        "RootSwapOrbitSum",
+        "WreathGeneratedAlgebra",
+        "BinaryWreathTower"
+      ],
+      "available": [
+        {
+          "module": "Mathlib.GroupTheory.RegularWreathProduct",
+          "declaration": "RegularWreathProduct.rightHom",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/GroupTheory/RegularWreathProduct.lean#L92-L114",
+          "use": "Use rightHom and inl as an inverse pair at a subsingleton base."
+        },
+        {
+          "module": "Mathlib.GroupTheory.RegularWreathProduct",
+          "declaration": "RegularWreathProduct.inl",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/GroupTheory/RegularWreathProduct.lean#L92-L114",
+          "use": "Use rightHom and inl as an inverse pair at a subsingleton base."
+        },
+        {
+          "module": "Mathlib.GroupTheory.RegularWreathProduct",
+          "declaration": "RegularWreathProduct.rightHom_comp_inl_eq_id",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/GroupTheory/RegularWreathProduct.lean#L92-L114",
+          "use": "Use rightHom and inl as an inverse pair at a subsingleton base."
+        },
+        {
+          "module": "Mathlib.Algebra.MonoidAlgebra.Basic",
+          "declaration": "MonoidAlgebra.domCongr",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/Algebra/MonoidAlgebra/Basic.lean#L296-L311",
+          "use": "Transport the basis and the forward map along the split projection."
+        },
+        {
+          "module": "Mathlib.Algebra.Polynomial.AlgebraMap",
+          "declaration": "Polynomial.aeval",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/Algebra/Polynomial/AlgebraMap.lean#L253",
+          "use": "For commutative R and an R-algebra target, evaluate R-polynomials at the swap in D."
+        },
+        {
+          "module": "Mathlib.RingTheory.Ideal.Quotient.Operations",
+          "declaration": "Ideal.Quotient.liftₐ",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/RingTheory/Ideal/Quotient/Operations.lean#L482",
+          "use": "Lift that R-algebra map through the stated ideal once the generator evaluates to zero."
+        },
+        {
+          "module": "Mathlib.RingTheory.Ideal.Span",
+          "declaration": "Ideal.mem_span_singleton",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/RingTheory/Ideal/Span.lean#L180",
+          "use": "Represent a member of the commutative principal ideal by a multiple of its generator."
+        },
+        {
+          "module": "Mathlib.RingTheory.Ideal.Quotient.Defs",
+          "declaration": "Ideal.Quotient.eq_zero_iff_mem",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/RingTheory/Ideal/Quotient/Defs.lean#L111",
+          "use": "Recognize zero classes by ideal membership."
+        },
+        {
+          "module": "Mathlib.Algebra.Algebra.Equiv",
+          "declaration": "AlgEquiv.ofBijective",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/Algebra/Algebra/Equiv.lean#L568",
+          "use": "Produce the exact algebra equivalence from the bijective evaluation lift."
+        },
+        {
+          "module": "Mathlib.Algebra.Polynomial.Monic",
+          "declaration": "Polynomial.monic_X_pow_sub_one",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/Algebra/Polynomial/Monic.lean#L436-L446",
+          "use": "Use the case n=2 over R."
+        },
+        {
+          "module": "Mathlib.Algebra.Polynomial.Div",
+          "declaration": "Polynomial.modByMonic_add_div",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/Algebra/Polynomial/Div.lean#L242-L266",
+          "use": "Identify each class with its remainder modulo the monic quadratic."
+        },
+        {
+          "module": "Mathlib.Algebra.Polynomial.Div",
+          "declaration": "Polynomial.degree_modByMonic_lt",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/Algebra/Polynomial/Div.lean#L151-L173",
+          "use": "Bound the degree of the quadratic remainder, using Nontrivial R."
+        },
+        {
+          "module": "Mathlib.Algebra.Polynomial.Degree.Defs",
+          "declaration": "Polynomial.natDegree_lt_iff_degree_lt",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/Algebra/Polynomial/Degree/Defs.lean#L142",
+          "use": "For a nonzero polynomial convert a strict degree bound to a natDegree bound."
+        },
+        {
+          "module": "Mathlib.Algebra.Polynomial.Degree.Support",
+          "declaration": "Polynomial.as_sum_range_C_mul_X_pow'",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/Algebra/Polynomial/Degree/Support.lean#L84-L92",
+          "use": "For a nonzero polynomial use natDegree < n and expand on Finset.range n. Treat zero separately."
+        },
+        {
+          "module": "Mathlib.Algebra.MonoidAlgebra.Module",
+          "declaration": "MonoidAlgebra.basis",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/Algebra/MonoidAlgebra/Module.lean#L183-L194",
+          "use": "For any index type the group algebra has its singleton basis over the coefficient semiring."
+        },
+        {
+          "module": "Mathlib.LinearAlgebra.Dimension.StrongRankCondition",
+          "declaration": "Module.finrank_eq_card_basis",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/LinearAlgebra/Dimension/StrongRankCondition.lean#L433-L441",
+          "use": "Compute finrank from the cardinality of the transported finite basis. A nontrivial commutative ring supplies StrongRankCondition."
+        },
+        {
+          "module": "Mathlib.Algebra.Algebra.Subalgebra.Lattice",
+          "declaration": "Algebra.adjoin_le",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/Algebra/Algebra/Subalgebra/Lattice.lean#L548-L555",
+          "use": "Use the generator-set inclusion to bound the corresponding adjoin."
+        },
+        {
+          "module": "Mathlib.Algebra.Algebra.Subalgebra.Lattice",
+          "declaration": "Algebra.subset_adjoin",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/Algebra/Algebra/Subalgebra/Lattice.lean#L519",
+          "use": "Insert each named generator into the generated subalgebra."
+        }
+      ],
+      "approach": "Use Subsingleton H to collapse the reviewed root sum to the sole basis vector at RegularWreathProduct.inl s. The projection rightHom has inverse inl by subsingleton extensionality, giving the required AlgEquiv via domCongr. Its two group basis vectors show D=top and give the required ordered Fin 2 basis (identity, swap); transport it back to D. For this endpoint the reviewed quotient is the commutative Ideal.span quotient of Polynomial R. Evaluate by Polynomial.aeval at z in D, show z²=1 and lift through Ideal.Quotient.liftₐ. Surjectivity follows from the two basis vectors. For injectivity, divide by the monic quadratic, write the remainder C a + C b * X, then use the two basis coordinates to show the remainder vanishes. Upgrade the lift by AlgEquiv.ofBijective and use its evaluation on X. Specialize the basis at BinaryWreathTower 0 for rank 2. The proof uses the trivial hypothesis and shares no nontrivial-H polynomial endpoint."
+    },
+    {
+      "id": "ClassSumAnnihilators",
+      "deps": [
+        "InverseClassSumProduct",
+        "WreathConjugacyClassSum"
+      ],
+      "available": [
+        {
+          "module": "Mathlib.GroupTheory.GroupAction.ConjAct",
+          "declaration": "ConjAct.orbit_eq_carrier_conjClasses",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/GroupTheory/GroupAction/ConjAct.lean#L212-L224",
+          "use": "Identify class and centralizer sizes with the orbit and stabilizer under conjugation."
+        },
+        {
+          "module": "Mathlib.GroupTheory.GroupAction.ConjAct",
+          "declaration": "Subgroup.centralizer_eq_comap_stabilizer",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/GroupTheory/GroupAction/ConjAct.lean#L212-L224",
+          "use": "Identify class and centralizer sizes with the orbit and stabilizer under conjugation."
+        },
+        {
+          "module": "Mathlib.GroupTheory.GroupAction.Quotient",
+          "declaration": "MulAction.card_orbit_mul_card_stabilizer_eq_card_group",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/GroupTheory/GroupAction/Quotient.lean#L180-L187",
+          "use": "For the finite ConjAct action the product of the two sizes is the order of H. Convert Nat.card and Fintype.card."
+        },
+        {
+          "module": "Mathlib.SetTheory.Cardinal.Finite",
+          "declaration": "Nat.card_eq_fintype_card",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/SetTheory/Cardinal/Finite.lean#L47",
+          "use": "Compare the statement’s Nat.card to the Fintype count for the same type."
+        }
+      ],
+      "approach": "From orbit–stabilizer at each h, derive divisibility of N by both the centralizer order and the class size. Prove locally that a Nat divisor e of N acts injectively on R by multiplying e*r=0 by the complementary factor, then extend to R[H] coefficientwise. Cancel each centralizer scalar and obtain annihilation by every nonidentity class sum by taking the inverse of a representative. Choose h≠1 using Nontrivial H. Multiply the exact expansion from InverseClassSumProduct on the right by c. Its nonidentity terms and its product term vanish, leaving the class size times c. Cancel that scalar. Retain the orientation of the hypotheses in the statement."
+    },
+    {
+      "id": "CentralityCubicRelationAndCoefficients",
+      "deps": [
+        "SwapSummandConjugation",
+        "SquareExpansionAndConjugationFibres",
+        "WreathNormalFormMap",
+        "WreathCommutatorSum",
+        "WreathConjugacyClassSum",
+        "BinaryWreathCoordinates"
+      ],
+      "available": [
+        {
+          "module": "StandaloneWreathMixedHom",
+          "declaration": "WreathCubicRelation",
+          "revision": "bfb1560237b2512129b132ba1d547ec4d5765da7",
+          "url": "https://github.com/Alphabeta-Math/wreath-mixed-hom-lean/blob/bfb1560237b2512129b132ba1d547ec4d5765da7/compat/native4.36/StandaloneWreathMixedHom.lean#L2279-L2283",
+          "use": "The exact checked source proves T³ = beta kappa * T under [CommSemiring R] [Group H] [Fintype H]. The two sum identifications connect it to the reviewed result. Use the isolated source support and import Mathlib.Tactic.Group for its word calculations."
+        },
+        {
+          "module": "Mathlib.Algebra.MonoidAlgebra.Defs",
+          "declaration": "MonoidAlgebra.induction_on",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/Algebra/MonoidAlgebra/Defs.lean#L740",
+          "use": "Extend commutation from the group basis by additivity and scalar compatibility."
+        },
+        {
+          "module": "Mathlib.Algebra.BigOperators.Group.Finset.Defs",
+          "declaration": "Equiv.sum_comp",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/Algebra/BigOperators/Group/Finset/Defs.lean#L742-L744",
+          "use": "Reindex the conjugated swap and commutator sums and match the two commutator conventions."
+        },
+        {
+          "module": "StandaloneWreathMixedHom",
+          "declaration": "WreathCubic.rightAlg_single",
+          "revision": "bfb1560237b2512129b132ba1d547ec4d5765da7",
+          "url": "https://github.com/Alphabeta-Math/wreath-mixed-hom-lean/blob/bfb1560237b2512129b132ba1d547ec4d5765da7/compat/native4.36/StandaloneWreathMixedHom.lean#L2204-L2222",
+          "use": "The pinned compatible source under [Group H] [CommSemiring R] supplies the exact singleton rule. Import the compiled WreathPresentation.WreathNormalFormMap that carries this source support."
+        },
+        {
+          "module": "Mathlib.Data.Fintype.BigOperators",
+          "declaration": "Fintype.sum_prod_type",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/Data/Fintype/BigOperators.lean#L274",
+          "use": "Identify nested symbolic finite sums with a single sum over the product type."
+        },
+        {
+          "module": "Mathlib.Algebra.Ring.Subring.Basic",
+          "declaration": "Subring.mem_center_iff",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/Algebra/Ring/Subring/Basic.lean#L373",
+          "use": "Test that every ring element commutes on the left with the central candidate."
+        },
+        {
+          "module": "Mathlib.Algebra.MonoidAlgebra.Defs",
+          "declaration": "MonoidAlgebra.coeff_sum",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/Algebra/MonoidAlgebra/Defs.lean#L204",
+          "use": "Take a coefficient through a symbolic finite sum."
+        },
+        {
+          "module": "Mathlib.Algebra.MonoidAlgebra.Defs",
+          "declaration": "MonoidAlgebra.coeff_single_apply",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/Algebra/MonoidAlgebra/Defs.lean#L425",
+          "use": "Read a singleton coefficient as a pointwise indicator."
+        }
+      ],
+      "approach": "Use SwapSummandConjugation and the bijections x ↦ a*x*b⁻¹ and x ↦ x⁻¹ to show z invariant under even conjugators and the root swap. Factor each odd coordinate as even times the swap, then extend commutation to all of R[G] by group-algebra induction. Conjugating the commutator word is the same as applying it to the simultaneously conjugated u and v. Reindex by this bijection and extend commutation over the group basis to prove omega central. For the cubic, the pinned native4.36 source slice passed a shared-slot check with standard axioms. The repository-root export targets Lean 4.33.1. Use the pinned compatibility source here. Use its attributed source support in this endpoint, reopening WreathCubic around the exact body and reusing the compiled C2, W, right, rightHom, rightAlg and rightAlg_single from WreathNormalFormMap. Keep only the remaining parity, term, commutator, index and cubic declarations, so there are no duplicate constants. Connect T to RootSwapOrbitSum by comparing summands and kappa to WreathCommutatorSum by the pair bijection (u,v) ↦ (v⁻¹,u⁻¹). Then WreathCubicRelation gives the reviewed beta omega * z order. Keep this route independent of CubicCoefficientCount. For the coefficient clauses import SquareExpansionAndConjugationFibres; add local parity and beta support lemmas for the missing zero coefficients and expand the exact reviewed map."
+    },
+    {
+      "id": "CubicCoefficientCount",
+      "deps": [
+        "SquareExpansionAndConjugationFibres",
+        "RootSwapOrbitSum",
+        "WreathCommutatorSum",
+        "WreathNormalFormMap",
+        "BinaryWreathCoordinates"
+      ],
+      "available": [
+        {
+          "module": "StandaloneWreathMixedHom",
+          "declaration": "WreathCubic.rightAlg_single",
+          "revision": "bfb1560237b2512129b132ba1d547ec4d5765da7",
+          "url": "https://github.com/Alphabeta-Math/wreath-mixed-hom-lean/blob/bfb1560237b2512129b132ba1d547ec4d5765da7/compat/native4.36/StandaloneWreathMixedHom.lean#L2204-L2222",
+          "use": "The pinned compatible source under [Group H] [CommSemiring R] supplies the exact singleton rule. Import the compiled WreathPresentation.WreathNormalFormMap that carries this source support."
+        },
+        {
+          "module": "Mathlib.Algebra.MonoidAlgebra.Defs",
+          "declaration": "MonoidAlgebra.single_mul_single",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/Algebra/MonoidAlgebra/Defs.lean#L545",
+          "use": "Multiply group-basis factors by multiplying their labels and scalars."
+        },
+        {
+          "module": "Mathlib.Algebra.MonoidAlgebra.Defs",
+          "declaration": "MonoidAlgebra.coeff_sum",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/Algebra/MonoidAlgebra/Defs.lean#L204",
+          "use": "Take a coefficient through a symbolic finite sum."
+        },
+        {
+          "module": "Mathlib.Algebra.MonoidAlgebra.Defs",
+          "declaration": "MonoidAlgebra.coeff_single_apply",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/Algebra/MonoidAlgebra/Defs.lean#L425",
+          "use": "Read a singleton coefficient as a pointwise indicator."
+        },
+        {
+          "module": "Mathlib.SetTheory.Cardinal.Finite",
+          "declaration": "Nat.card_congr",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/SetTheory/Cardinal/Finite.lean#L93",
+          "use": "Compare the exact finite fibre subtype to the indicated source or subgroup."
+        },
+        {
+          "module": "Mathlib.Data.Fintype.BigOperators",
+          "declaration": "Fintype.sum_prod_type",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/Data/Fintype/BigOperators.lean#L274",
+          "use": "Identify nested symbolic finite sums with a single sum over the product type."
+        },
+        {
+          "module": "Mathlib.SetTheory.Cardinal.Finite",
+          "declaration": "Nat.card_eq_fintype_card",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/SetTheory/Cardinal/Finite.lean#L47",
+          "use": "Compare the statement’s Nat.card to the Fintype count for the same type."
+        },
+        {
+          "module": "Mathlib.Algebra.BigOperators.Group.Finset.Defs",
+          "declaration": "Equiv.sum_comp",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/Algebra/BigOperators/Group/Finset/Defs.lean#L742-L744",
+          "use": "Use the explicit symbolic pair equivalence or its restriction to the two fibres."
+        }
+      ],
+      "approach": "Use the square expansion from SquareExpansionAndConjugationFibres. In the coefficient of z²*z at (p,q,1), the first coordinate forces the last swap label to h⁻¹*p for each square pair (h,y). The remaining equation is exactly y⁻¹*h⁻¹*y*p⁻¹*h*p=q*p. Collapse the last sum symbolically before converting to Nat.card. Restrict (h,y) ↦ (p⁻¹*h*p,p⁻¹*y) and its inverse to the displayed fibre and the commutator fibre at q*p. The odd coefficient of z*beta omega is omega.coeff (q*p) by the square endpoint’s last clause and counts that second fibre. Derive the even zeros separately from parity of the three swap factors and parity support of beta, keeping the filtering predicate symbolic. The shared rightAlg is exported from WreathNormalFormMap. The two fibre computations supply the extra cardinality information in this endpoint."
+    },
+    {
+      "id": "ScalarTorsionKernelWitness",
+      "deps": [
+        "CentralityCubicRelationAndCoefficients",
+        "WreathNormalFormMap",
+        "WreathConjugacyClassSum",
+        "BinaryWreathCoordinates"
+      ],
+      "available": [
+        {
+          "module": "Mathlib.Algebra.MonoidAlgebra.Defs",
+          "declaration": "MonoidAlgebra.coeff_sum",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/Algebra/MonoidAlgebra/Defs.lean#L204",
+          "use": "Take a coefficient through a symbolic finite sum."
+        },
+        {
+          "module": "Mathlib.Algebra.MonoidAlgebra.Defs",
+          "declaration": "MonoidAlgebra.coeff_single_apply",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/Algebra/MonoidAlgebra/Defs.lean#L425",
+          "use": "Read a singleton coefficient as a pointwise indicator."
+        }
+      ],
+      "approach": "Keep this route independent of ExactNormalFormKernel. At any h the sum defining J has coefficient 1, so r • J has constant coefficient r and its coefficient at 1 detects nonvanishing. Apply the ready normal-form coefficient theorem to (0,0,r • J). The odd coefficient vanishes and every even coefficient is the constant finite sum of r, equal to N*r. Use surjectivity of the coordinate equivalence and the two parities to conclude the map value is zero under the stated torsion condition."
+    },
+    {
+      "id": "CentralPolynomialEvaluation",
+      "deps": [
+        "CentralityCubicRelationAndCoefficients",
+        "RootSwapOrbitSum",
+        "WreathCommutatorSum"
+      ],
+      "available": [
+        {
+          "module": "Mathlib.Algebra.Polynomial.Eval.Defs",
+          "declaration": "Polynomial.eval₂RingHom'",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/Algebra/Polynomial/Eval/Defs.lean#L174-L183",
+          "use": "Construct the reviewed ring hom using the coefficient image commuting with z; both source and target only need semiring structures."
+        },
+        {
+          "module": "Mathlib.Algebra.Polynomial.Eval.Defs",
+          "declaration": "Polynomial.eval₂_C",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/Algebra/Polynomial/Eval/Defs.lean#L68-L74",
+          "use": "The eval₂ computation on C and X takes values beta a and z, also for noncommutative coefficient semirings."
+        },
+        {
+          "module": "Mathlib.Algebra.Polynomial.Eval.Defs",
+          "declaration": "Polynomial.eval₂_X",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/Algebra/Polynomial/Eval/Defs.lean#L68-L74",
+          "use": "The eval₂ computation on C and X takes values beta a and z, also for noncommutative coefficient semirings."
+        },
+        {
+          "module": "Mathlib.Algebra.Ring.Subring.Basic",
+          "declaration": "Subring.mem_center_iff",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/Algebra/Ring/Subring/Basic.lean#L373",
+          "use": "Test that every ring element commutes on the left with the central candidate."
+        },
+        {
+          "module": "Mathlib.Algebra.Polynomial.Basic",
+          "declaration": "Polynomial.commute_X",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/Algebra/Polynomial/Basic.lean#L452-L462",
+          "use": "X and its powers commute with every polynomial over a semiring."
+        },
+        {
+          "module": "Mathlib.Algebra.Polynomial.Basic",
+          "declaration": "Polynomial.commute_X_pow",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/Algebra/Polynomial/Basic.lean#L452-L462",
+          "use": "X and its powers commute with every polynomial over a semiring."
+        },
+        {
+          "module": "Mathlib.Algebra.Polynomial.Basic",
+          "declaration": "Polynomial.induction_on'",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/Algebra/Polynomial/Basic.lean#L839-L869",
+          "use": "Prove centrality by the additive and monomial cases over the reviewed algebra."
+        },
+        {
+          "module": "Mathlib.Algebra.Polynomial.Monic",
+          "declaration": "Polynomial.monic_X_pow_sub",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/Algebra/Polynomial/Monic.lean#L436-L446",
+          "use": "A degree below 3 for the subtracted polynomial makes f monic."
+        },
+        {
+          "module": "Mathlib.Algebra.Polynomial.Degree.Defs",
+          "declaration": "Polynomial.degree_C_mul_X_le",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/Algebra/Polynomial/Degree/Defs.lean#L209",
+          "use": "Bound the degree of C omega * X without requiring omega to be nonzero."
+        },
+        {
+          "module": "Mathlib.RingTheory.TwoSidedIdeal.Operations",
+          "declaration": "TwoSidedIdeal.subset_span",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/RingTheory/TwoSidedIdeal/Operations.lean#L47-L94",
+          "use": "Use singleton inclusion and the two-sided span induction; addition, negation and both absorptions preserve the property of being a multiple."
+        },
+        {
+          "module": "Mathlib.RingTheory.TwoSidedIdeal.Operations",
+          "declaration": "TwoSidedIdeal.span_induction",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/RingTheory/TwoSidedIdeal/Operations.lean#L47-L94",
+          "use": "Use singleton inclusion and the two-sided span induction; addition, negation and both absorptions preserve the property of being a multiple."
+        }
+      ],
+      "approach": "Project z and omega centrality from CentralityCubicRelationAndCoefficients. Use z centrality for the hcomm required by eval₂RingHom′, and compute the two generator evaluations. For centrality of C omega, prove commutation on each C a * X^n, then extend over additive monomial induction. Bound degree(C omega * X) by 1 to get f monic, and combine the two commuting summands to make f central. For the two-sided span use induction with existence of a left or right multiple, moving f across factors only using centrality. Show the reverse membership by absorption of the singleton generator. Coefficient algebra A needs only Ring here."
+    },
+    {
+      "id": "ExactNormalFormKernel",
+      "deps": [
+        "CentralityCubicRelationAndCoefficients",
+        "ClassSumAnnihilators",
+        "ScalarTorsionKernelWitness",
+        "WreathNormalFormMap",
+        "WreathGeneratedAlgebra",
+        "WreathConjugacyClassSum",
+        "BinaryWreathCoordinates"
+      ],
+      "available": [
+        {
+          "module": "Mathlib.Algebra.Algebra.Subalgebra.Lattice",
+          "declaration": "Algebra.adjoin_le",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/Algebra/Algebra/Subalgebra/Lattice.lean#L548-L555",
+          "use": "Use the generator-set inclusion to bound the corresponding adjoin."
+        },
+        {
+          "module": "Mathlib.Algebra.Algebra.Subalgebra.Lattice",
+          "declaration": "Algebra.subset_adjoin",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/Algebra/Algebra/Subalgebra/Lattice.lean#L519",
+          "use": "Insert each named generator into the generated subalgebra."
+        },
+        {
+          "module": "Mathlib.Algebra.Ring.Subring.Basic",
+          "declaration": "Subring.mem_center_iff",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/Algebra/Ring/Subring/Basic.lean#L373",
+          "use": "Test that every ring element commutes on the left with the central candidate."
+        },
+        {
+          "module": "Mathlib.Algebra.MonoidAlgebra.Basic",
+          "declaration": "MonoidAlgebra.mapDomainAlgHom",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/Algebra/MonoidAlgebra/Basic.lean#L282",
+          "use": "Identify the reviewed inline branch with the shared beta via equality of source monoid homs."
+        }
+      ],
+      "approach": "For the kernel equivalence read the odd coefficient at p=1 for b=0. Read the even coefficient at p=1 for a=−N • c. For each p≠1 use the exact slice equality, then extensionality of group-algebra coefficients. The converse checks those two parity cases. For range equality, identify the reviewed inline branch in WreathGeneratedAlgebra with the shared beta by hom extensionality. Give the range of psi its subalgebra structure locally, retaining its submodule addition and scalars. Prove multiplication closure using beta multiplicative, z central, and z³=beta omega*z and z⁴=beta omega*z², with coefficient factors in their original order. The three monomials lie in D and the range contains beta and z, yielding both inclusions. For injectivity use the exact kernel and ClassSumAnnihilators under regularity; use ScalarTorsionKernelWitness in the reverse direction. Keep the multiplication, range and injectivity arguments in separate symbolic checks."
+    },
+    {
+      "id": "CentralMonicDivision",
+      "deps": [
+        "CentralPolynomialEvaluation",
+        "WreathCommutatorSum"
+      ],
+      "available": [
+        {
+          "module": "Mathlib.Algebra.Polynomial.Div",
+          "declaration": "Polynomial.modByMonic_add_div",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/Algebra/Polynomial/Div.lean#L242-L266",
+          "use": "Over a Ring, the remainder plus f times the quotient on the left is the dividend."
+        },
+        {
+          "module": "Mathlib.Algebra.Polynomial.Div",
+          "declaration": "Polynomial.degree_modByMonic_lt",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/Algebra/Polynomial/Div.lean#L151-L173",
+          "use": "Under Nontrivial A use monicity for the strict bound in WithBot Nat."
+        },
+        {
+          "module": "Mathlib.Algebra.Polynomial.Degree.Operations",
+          "declaration": "Polynomial.Monic.degree_mul",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/Algebra/Polynomial/Degree/Operations.lean#L323-L326",
+          "use": "Over a semiring the right factor may be monic with arbitrary other factor. Use centrality if supplied a left multiple."
+        },
+        {
+          "module": "Mathlib.Algebra.Polynomial.Degree.Defs",
+          "declaration": "Polynomial.degree_X_pow",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/Algebra/Polynomial/Degree/Defs.lean#L510",
+          "use": "Over nontrivial coefficient semiring, the degree of X^3 is 3."
+        },
+        {
+          "module": "Mathlib.Algebra.Polynomial.Degree.Defs",
+          "declaration": "Polynomial.degree_C_mul_X_le",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/Algebra/Polynomial/Degree/Defs.lean#L209",
+          "use": "Bound the term subtracted from X^3 by degree 1."
+        },
+        {
+          "module": "Mathlib.Algebra.Polynomial.Degree.Operations",
+          "declaration": "Polynomial.degree_sub_eq_left_of_degree_lt",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/Algebra/Polynomial/Degree/Operations.lean#L574",
+          "use": "A strictly smaller subtrahend preserves the degree of the leading term."
+        },
+        {
+          "module": "Mathlib.Algebra.Polynomial.Degree.Defs",
+          "declaration": "Polynomial.degree_sub_le",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/Algebra/Polynomial/Degree/Defs.lean#L523",
+          "use": "Bound the difference of two remainders by their maximum degree."
+        }
+      ],
+      "approach": "Read centrality, monicity and the multiple characterization from CentralPolynomialEvaluation. Use the bound on C omega * X and exact degree of X^3 to prove degree f = 3. For a nonzero member of I write it as q*f. Then q≠0, so the degree formula gives at least 3. Take the monic remainder p %ₘ f; the identity gives p−r=f*(p /ₘ f). For uniqueness subtract two low-degree remainders, bound the degree of their difference by the maximum, and apply the nonzero-multiple lower bound. Keep all degree arguments in WithBot Nat to include the zero polynomial."
+    },
+    {
+      "id": "PresentationAndExactModularObstruction",
+      "deps": [
+        "ExactNormalFormKernel",
+        "CentralPolynomialEvaluation",
+        "CentralMonicDivision",
+        "WreathGeneratedAlgebra",
+        "WreathConjugacyClassSum",
+        "WreathCommutatorSum",
+        "CentralityCubicRelationAndCoefficients",
+        "WreathNormalFormMap"
+      ],
+      "available": [
+        {
+          "module": "Mathlib.Algebra.Polynomial.Eval.Defs",
+          "declaration": "Polynomial.eval₂_C",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/Algebra/Polynomial/Eval/Defs.lean#L68-L74",
+          "use": "The eval₂ computation on C and X takes values beta a and z, also for noncommutative coefficient semirings."
+        },
+        {
+          "module": "Mathlib.Algebra.Polynomial.Eval.Defs",
+          "declaration": "Polynomial.eval₂_X",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/Algebra/Polynomial/Eval/Defs.lean#L68-L74",
+          "use": "The eval₂ computation on C and X takes values beta a and z, also for noncommutative coefficient semirings."
+        },
+        {
+          "module": "Mathlib.Algebra.Polynomial.Basic",
+          "declaration": "Polynomial.induction_on'",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/Algebra/Polynomial/Basic.lean#L839-L869",
+          "use": "Build codomain restriction by closure under the image of C, the element z, and sums."
+        },
+        {
+          "module": "Mathlib.RingTheory.TwoSidedIdeal.Operations",
+          "declaration": "TwoSidedIdeal.span_le",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/RingTheory/TwoSidedIdeal/Operations.lean#L47-L94",
+          "use": "Prove the generating ideal is inside the kernel, using only E(f)=0."
+        },
+        {
+          "module": "Mathlib.RingTheory.TwoSidedIdeal.Basic",
+          "declaration": "TwoSidedIdeal.rel_iff",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/RingTheory/TwoSidedIdeal/Basic.lean#L86-L115",
+          "use": "Turn kernel containment into congruence containment, and representative equality into ideal membership of a difference."
+        },
+        {
+          "module": "Mathlib.RingTheory.TwoSidedIdeal.Basic",
+          "declaration": "TwoSidedIdeal.ringCon_le_iff",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/RingTheory/TwoSidedIdeal/Basic.lean#L86-L115",
+          "use": "Turn kernel containment into congruence containment, and representative equality into ideal membership of a difference."
+        },
+        {
+          "module": "Mathlib.RingTheory.TwoSidedIdeal.Kernel",
+          "declaration": "TwoSidedIdeal.mem_ker",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/RingTheory/TwoSidedIdeal/Kernel.lean#L26-L52",
+          "use": "Use zero evaluation to read membership and injectivity for the bottom-kernel equivalence."
+        },
+        {
+          "module": "Mathlib.RingTheory.TwoSidedIdeal.Kernel",
+          "declaration": "TwoSidedIdeal.ker_eq_bot",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/RingTheory/TwoSidedIdeal/Kernel.lean#L26-L52",
+          "use": "Use zero evaluation to read membership and injectivity for the bottom-kernel equivalence."
+        },
+        {
+          "module": "Mathlib.Algebra.Ring.Subsemiring.Basic",
+          "declaration": "RingHom.codRestrict",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/Algebra/Ring/Subsemiring/Basic.lean#L740",
+          "use": "Restrict E to the subtype D using its closure and a proof of image membership."
+        },
+        {
+          "module": "Mathlib.RingTheory.Congruence.Hom",
+          "declaration": "RingCon.lift",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/RingTheory/Congruence/Hom.lean#L149-L204",
+          "use": "Lift the restricted ring hom through the congruence, specifying the exact value on mk."
+        },
+        {
+          "module": "Mathlib.RingTheory.Congruence.Hom",
+          "declaration": "RingCon.lift_mk'",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/RingTheory/Congruence/Hom.lean#L149-L204",
+          "use": "Lift the restricted ring hom through the congruence, specifying the exact value on mk."
+        },
+        {
+          "module": "Mathlib.RingTheory.Congruence.Hom",
+          "declaration": "RingCon.lift_surjective_of_surjective",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/RingTheory/Congruence/Hom.lean#L149-L204",
+          "use": "Lift the restricted ring hom through the congruence, specifying the exact value on mk."
+        },
+        {
+          "module": "Mathlib.RingTheory.Congruence.Defs",
+          "declaration": "RingCon.mk'_surjective",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/RingTheory/Congruence/Defs.lean#L504",
+          "use": "Choose polynomial representatives of all classes."
+        },
+        {
+          "module": "Mathlib.RingTheory.Congruence.Defs",
+          "declaration": "RingCon.eq",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/RingTheory/Congruence/Defs.lean#L219",
+          "use": "Identify equality of quotient representatives with the defining relation."
+        },
+        {
+          "module": "Mathlib.Algebra.Ring.Equiv",
+          "declaration": "RingEquiv.ofBijective",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/Algebra/Ring/Equiv.lean#L418-L445",
+          "use": "Upgrade the already constructed evaluation lift with the same forward map."
+        },
+        {
+          "module": "Mathlib.Algebra.Polynomial.Degree.Defs",
+          "declaration": "Polynomial.natDegree_lt_iff_degree_lt",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/Algebra/Polynomial/Degree/Defs.lean#L142",
+          "use": "For a nonzero polynomial convert a strict degree bound to a natDegree bound."
+        },
+        {
+          "module": "Mathlib.Algebra.Polynomial.Degree.Support",
+          "declaration": "Polynomial.as_sum_range_C_mul_X_pow'",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/Algebra/Polynomial/Degree/Support.lean#L84-L92",
+          "use": "For a nonzero polynomial use natDegree < n and expand on Finset.range n. Treat zero separately."
+        },
+        {
+          "module": "Mathlib.Algebra.Polynomial.Coeff",
+          "declaration": "Polynomial.coeff_C_mul_X_pow",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/Algebra/Polynomial/Coeff.lean#L132",
+          "use": "Read each coordinate of a polynomial supported in degrees 0, 1 and 2."
+        },
+        {
+          "module": "Mathlib.LinearAlgebra.Basis.Defs",
+          "declaration": "Module.Basis.ofEquivFun",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/LinearAlgebra/Basis/Defs.lean#L270",
+          "use": "Turn the inverse Fin 3 coefficient linear equivalence into the exact basis."
+        },
+        {
+          "module": "Mathlib.LinearAlgebra.Basis.Prod",
+          "declaration": "Module.Basis.prod",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/LinearAlgebra/Basis/Prod.lean#L43",
+          "use": "Take three copies of the R-group basis on the normal-form triple."
+        },
+        {
+          "module": "Mathlib.Algebra.Module.RingHom",
+          "declaration": "Module.compHom",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/Algebra/Module/RingHom.lean#L57",
+          "use": "The scalar action is restriction along the constructed betaD or its opposite hom."
+        },
+        {
+          "module": "Mathlib.Algebra.Module.Opposite",
+          "declaration": "Semiring.toOppositeModule",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/Algebra/Module/Opposite.lean#L32",
+          "use": "The opposite scalar action on the ring itself is right multiplication before restriction."
+        },
+        {
+          "module": "Mathlib.Algebra.MonoidAlgebra.Module",
+          "declaration": "MonoidAlgebra.basis",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/Algebra/MonoidAlgebra/Module.lean#L183-L194",
+          "use": "For any index type the group algebra has its singleton basis over the coefficient semiring."
+        },
+        {
+          "module": "Mathlib.LinearAlgebra.Dimension.StrongRankCondition",
+          "declaration": "Module.finrank_eq_card_basis",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/LinearAlgebra/Dimension/StrongRankCondition.lean#L433-L441",
+          "use": "Compute finrank from the cardinality of the transported finite basis. A nontrivial commutative ring supplies StrongRankCondition."
+        },
+        {
+          "module": "Mathlib.LinearAlgebra.FreeModule.Basic",
+          "declaration": "Module.Free.of_basis",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/LinearAlgebra/FreeModule/Basic.lean#L66",
+          "use": "Package the transported R-basis as freeness."
+        }
+      ],
+      "approach": "From CentralPolynomialEvaluation use hcomm and the two generator evaluations. The exact cubic in CentralityCubicRelationAndCoefficients is the missing E(f)=0 input. Use monomial induction and RingHom.codRestrict to restrict evaluation to D, identifying the inline branch with beta, and use ExactNormalFormKernel’s range assertion and the evaluated three-term representatives for surjectivity. Factor the resulting RingHom via the two-sided span congruence. Push each class to its unique degree <3 representative from CentralMonicDivision, and prove the bijection between these representatives and triples by polynomial coefficient extraction. Evaluation of a triple is the reviewed psi. Its exact kernel is precisely the stated annihilators with b=0 and a=−N • c, giving (X²−C(algebraMap R A N))*C c. Identify injectivity with injectivity of psi via the two bijections, and prove ker E=I iff injective by quotient surjectivity and mk p=0 iff p∈I. For the bases, split the three claims into named internal proofs. Use the regular-case bijection with triples, and label its three arguments by Fin 3. Over A use left coefficients via z commuting with beta; over Aᵐᵒᵖ use functions into Aᵐᵒᵖ and right coefficients via unop. Check scalar compatibility for the exact two Module.compHom instances before making LinearEquiv and Basis.ofEquivFun. Over R transport the product of three group bases and count their indices. Keep Ebar folded in these checks."
+    },
+    {
+      "id": "PowersIntegralAndFieldCoefficients",
+      "deps": [
+        "CentralityCubicRelationAndCoefficients",
+        "PresentationAndExactModularObstruction",
+        "ScalarTorsionKernelWitness",
+        "FreeRootSwapOrbit",
+        "BinaryWreathTower",
+        "RootSwapOrbitSum",
+        "WreathCommutatorSum",
+        "WreathGeneratedAlgebra",
+        "WreathNormalFormMap"
+      ],
+      "available": [
+        {
+          "module": "Mathlib.Algebra.CharP.Defs",
+          "declaration": "CharP.cast_eq_zero_iff",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/Algebra/CharP/Defs.lean#L45-L49",
+          "use": "Over any coefficient field of characteristic p, N casts to zero exactly when p divides N."
+        },
+        {
+          "module": "Mathlib.Algebra.CharZero.Defs",
+          "declaration": "Nat.cast_ne_zero",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/Algebra/CharZero/Defs.lean#L75",
+          "use": "In Int and C the positive group order has nonzero cast."
+        },
+        {
+          "module": "Mathlib.Algebra.Polynomial.Eval.Defs",
+          "declaration": "Polynomial.eval₂_C",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/Algebra/Polynomial/Eval/Defs.lean#L68-L74",
+          "use": "The eval₂ computation on C and X takes values beta a and z, also for noncommutative coefficient semirings."
+        },
+        {
+          "module": "Mathlib.Algebra.Polynomial.Eval.Defs",
+          "declaration": "Polynomial.eval₂_X",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/Algebra/Polynomial/Eval/Defs.lean#L68-L74",
+          "use": "The eval₂ computation on C and X takes values beta a and z, also for noncommutative coefficient semirings."
+        }
+      ],
+      "approach": "Make four small local lemmas for the four reviewed conjuncts. For powers induct on j by multiplying on the right by z², using z³=beta omega*z for the odd formula and its product with z for the even formula. Over Int, N is positive and its cast is nonzero; the domain multiplication law gives regularity. Obtain the exact ring equivalence, kernel and bases from PresentationAndExactModularObstruction and substitute its forward hom before reusing the module structures. Over a field, CharP.cast_eq_zero_iff and the field multiplication law identify regularity with the stated nondivisibility, including p=0. If p divides N, apply ScalarTorsionKernelWitness at r=1. The image of mk(X²*C J) is psi(0,0,J)=0; the unique triple representative clause from PresentationAndExactModularObstruction makes that class nonzero since (0,0,J)≠(0,0,0). For C and n≥1, project the finite/nontrivial and source sum/adjoin equalities from FreeRootSwapOrbit using the reviewed tower instances. Specialize the regular case to C and retain its exact map. Elaborate the four local proofs before assembling the large tuple expression."
+    },
+    {
+      "id": "InductionFiniteOrbitBasis",
+      "deps": [],
+      "available": [
+        {
+          "module": "Proofs.InductionBimoduleOrbitSumBasis",
+          "declaration": "InductionBimoduleOrbitSumBasis",
+          "revision": "e365e037251b6961dd46aad7dd37066d28745dcf",
+          "url": "https://github.com/Alphabeta-Math/mackey-bimodule-diagrams-lean/blob/e365e037251b6961dd46aad7dd37066d28745dcf/Proofs/InductionBimoduleOrbitSumBasis.lean#L318-L355",
+          "use": "Exact type match under the ambient Group, two subgroup arguments, two conjugators and both inclusion proofs; finite orbit-sum basis is over Complex and realization takes Finite H. Checked directly from the cached module."
+        }
+      ],
+      "approach": "Once the item import is connected, use the retained translator Check.lean verbatim for the proof term InductionBimoduleOrbitSumBasis. The wrapper has the exact reviewed type, and a shared-slot replay on the pinned cache returned only propext, Classical.choice and Quot.sound. The two conjugation inclusion hypotheses are arguments of the endpoint, and Finite H is needed only for the diagram-realization conjunct. This theorem is independent of all wreath-specific results."
+    },
+    {
+      "id": "RightMultiplicationAntihomomorphism",
+      "deps": [],
+      "available": [
+        {
+          "module": "Mathlib.Algebra.Module.LinearMap.End",
+          "declaration": "RingEquiv.moduleEndSelf",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/Algebra/Module/LinearMap/End.lean#L286-L294",
+          "use": "At the regular left A-module, op a gives x ↦ x*a. Composition is the multiplication of endomorphisms."
+        },
+        {
+          "module": "MackeyDiagrams.Identities",
+          "declaration": "MackeyDiagrams.Diagram.eval_vertical_apply",
+          "revision": "e365e037251b6961dd46aad7dd37066d28745dcf",
+          "url": "https://github.com/Alphabeta-Math/mackey-bimodule-diagrams-lean/blob/e365e037251b6961dd46aad7dd37066d28745dcf/MackeyDiagrams/Identities.lean#L80-L84",
+          "use": "For the two Complex diagrams on the same strand apply the exact d-then-e evaluation rule; the input is x.coeff. Checked from the cached module."
+        }
+      ],
+      "approach": "Once MackeyDiagrams.Identities is connected, reuse the exact checked retained translator EndpointCheck.lean proof. The first calculation is definitional for moduleEndSelf, the second is map_mul with the opposite order, and the last rewrites by eval_vertical_apply and the two given pointwise evaluation hypotheses in order, then mul_assoc. The two translations between group-algebra elements and diagram coefficient vectors are the ones in the statement. The retained proof replay passed with only standard axioms. This item is independent of every other planned proof."
+    },
+    {
+      "id": "WreathGeneratorDiagramRealization",
+      "deps": [
+        "FreeRootSwapOrbit",
+        "RootSwapOrbitSum",
+        "InductionFiniteOrbitBasis",
+        "BinaryWreathCoordinates"
+      ],
+      "available": [
+        {
+          "module": "Proofs.FiniteOrbitSumDiagram",
+          "declaration": "FiniteOrbitSumDiagram",
+          "revision": "e365e037251b6961dd46aad7dd37066d28745dcf",
+          "url": "https://github.com/Alphabeta-Math/mackey-bimodule-diagrams-lean/blob/e365e037251b6961dd46aad7dd37066d28745dcf/Proofs/FiniteOrbitSumDiagram.lean#L263-L353",
+          "use": "The finite-H conjunct gives evaluation of the exact cupped diagram on the sum indexed by inverse first-branch conjugators and relates it to the stabilizer-scaled orbit sum. Use the third conjunct after projecting the basis witness."
+        },
+        {
+          "module": "Proofs.GroupElementDotCriterion",
+          "declaration": "GroupElementDotCriterion",
+          "revision": "e365e037251b6961dd46aad7dd37066d28745dcf",
+          "url": "https://github.com/Alphabeta-Math/mackey-bimodule-diagrams-lean/blob/e365e037251b6961dd46aad7dd37066d28745dcf/Proofs/GroupElementDotCriterion.lean#L9-L40",
+          "use": "For equal identity conjugators use the intertwining/existence equivalence and the up-dot right-multiplication formula over Complex."
+        },
+        {
+          "module": "Mathlib.Algebra.Group.Subgroup.Ker",
+          "declaration": "MonoidHom.ofInjective",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/Algebra/Group/Subgroup/Ker.lean#L203-L212",
+          "use": "Identify H with the range of the specific reviewed first-branch hom after proving injectivity by coordinates."
+        },
+        {
+          "module": "Mathlib.Algebra.Group.Subgroup.Lattice",
+          "declaration": "Subgroup.topEquiv",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/Algebra/Group/Subgroup/Lattice.lean#L122-L129",
+          "use": "Use the exact transport from the reviewed statement."
+        },
+        {
+          "module": "Mathlib.Algebra.MonoidAlgebra.Basic",
+          "declaration": "MonoidAlgebra.domCongr",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/Algebra/MonoidAlgebra/Basic.lean#L296-L311",
+          "use": "Use the exact coefficient transfer across the top-subgroup group equivalence."
+        },
+        {
+          "module": "Mathlib.Algebra.MonoidAlgebra.Basic",
+          "declaration": "MonoidAlgebra.coeff_domCongr",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/Algebra/MonoidAlgebra/Basic.lean#L296-L311",
+          "use": "Use the exact coefficient transfer across the top-subgroup group equivalence."
+        },
+        {
+          "module": "Mathlib.Algebra.MonoidAlgebra.Basic",
+          "declaration": "MonoidAlgebra.domCongr_single",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/Algebra/MonoidAlgebra/Basic.lean#L318",
+          "use": "Compute the forward or inverse transport on each singleton."
+        },
+        {
+          "module": "Mathlib.Algebra.BigOperators.Group.Finset.Defs",
+          "declaration": "Equiv.sum_comp",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/Algebra/BigOperators/Group/Finset/Defs.lean#L742-L744",
+          "use": "Reindex the finite sum over the image subgroup and remove the inversions on the orbit parameter."
+        },
+        {
+          "module": "Mathlib.SetTheory.Cardinal.Finite",
+          "declaration": "Nat.card_unique",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/SetTheory/Cardinal/Finite.lean#L203",
+          "use": "A nonempty subsingleton stabilizer subtype has Nat.card 1."
+        }
+      ],
+      "approach": "Use the generic conjunct of FreeRootSwapOrbit for the first three conclusions, identifying the reviewed left hom with its coordinate function. Then work over Complex with L=range left, U=top and both conjugators 1. Use MonoidHom.ofInjective on the reviewed left to reindex L by H, and simplify toHom at 1 to subgroup inclusion. Instantiate FiniteOrbitSumDiagram at the swap label and use its unscaled evaluation on the exact typed composite; the finite premise follows from the range of finite H. Compare its explicit sum over t∈L to transport.symm z by reindexing t via inversion and the range equivalence, followed by the defining root sum. Equivalently, the action fibre at swap is a singleton by FreeRootSwapOrbit and the transported distinct-orbit sum is z, giving order 1. For each right-branch element use the intertwining criterion and up-dot evaluation from GroupElementDotCriterion; compare the transported singleton explicitly. For no ordinary dot choose the root swap summand h=1, apply the singleton-orbit criterion from InductionFiniteOrbitBasis, and exhibit a distinct conjugate using a nonidentity first-branch element. First check equality of the diagram parameters and the evaluation conjunct with the owner expression while d stays a let-bound diagram. Keep the finite sum comparison and right-dot claims in separate small lemmas."
+    }
+  ],
+  "repairs": [],
+  "holds": [
+    {
+      "id": "InductionFiniteOrbitBasis",
+      "reason": "The cached Proofs.InductionBimoduleOrbitSumBasis import is verified in the assigned native environment, but the current engine input has no non-Mathlib imports for this item. Configure input.itemImports.InductionFiniteOrbitBasis = [\"Proofs.InductionBimoduleOrbitSumBasis\"] in the engine, then queue the exact retained wrapper for the usual compile and axiom audit. No upstream build is needed."
+    },
+    {
+      "id": "RightMultiplicationAntihomomorphism",
+      "reason": "The cached MackeyDiagrams.Identities import and exact retained endpoint proof are verified in the native environment. The current engine input supplies no non-Mathlib import for this item. Configure input.itemImports.RightMultiplicationAntihomomorphism = [\"MackeyDiagrams.Identities\"], then queue the retained proof for the usual compile and axiom audit."
+    },
+    {
+      "id": "WreathGeneratorDiagramRealization",
+      "reason": "The existing dependencies cannot import the exact explicit composite theorem. Configure input.itemImports.WreathGeneratorDiagramRealization = [\"Proofs.FiniteOrbitSumDiagram\", \"Proofs.GroupElementDotCriterion\"] with the native pinned cache, then resume after the existing InductionFiniteOrbitBasis and FreeRootSwapOrbit prerequisites. The current engine only accepts Mathlib modules in an author proposal’s mathlibImports."
+    }
+  ]
+}

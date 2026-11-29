@@ -1,0 +1,362 @@
+{
+  "recordedAtUTC": "2026-11-29T19:20:36.155941+00:00",
+  "scope": "Completed native Steps2\u20134 for one one-step wreath-algebra problem; Step5 is deferred.",
+  "lean": "leanprover/lean4:v4.36.0-rc2",
+  "mathlib": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+  "ownerLibrary": "e365e037251b6961dd46aad7dd37066d28745dcf",
+  "nativeStep4GraphVerified": true,
+  "nativeGraphInputHash": "9943c0a8ee92ccbfa37d1663d656f367f7018e1bf1fc0cc79673da2b52a07ff3",
+  "nativeStateComplete": false,
+  "deferCloseout": true,
+  "aggregateImportReceipt": "evidence/aggregate-import-check.json",
+  "aggregateSourceSha256": "d64a0a453937334a9e10d35e2e47f05a62d3a795e51bdd2467e180f5ebc49076",
+  "items": [
+    {
+      "id": "BinaryWreathCoordinates",
+      "kind": "definition",
+      "source": "WreathPresentation/BinaryWreathCoordinates.lean",
+      "sourceSha256": "fecc6cad2d757cb2af66fc00930e103fac87bb8947be7eeaa18697394cacc281",
+      "compilerReceipt": "evidence/BinaryWreathCoordinates-compile.json",
+      "compilerReceiptSha256": "f8eed4b72c447fa888db6ab215c51de42115d76b42efb50159eeccea06702c5e",
+      "oleanSha256": "86c89bc20244207f5bd9535fe54e5c664321c2683e7388f9c2009c867ce0128c",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "id": "RootSwapOrbitSum",
+      "kind": "definition",
+      "source": "WreathPresentation/RootSwapOrbitSum.lean",
+      "sourceSha256": "0f0b7e2a941af24372ffee61ca68216ceb74b8357bd4b5a74593f4bdb25e5102",
+      "compilerReceipt": "evidence/RootSwapOrbitSum-compile.json",
+      "compilerReceiptSha256": "7aef829978f36d47c28a0a9a93d14899896364e6af32e52bcd71e00a8017c5ea",
+      "oleanSha256": "82b105ebfe7edf106dcffa4d2cb9efb4a98d1a4e49bf68d04c14d097825c5a7f",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "id": "WreathCommutatorSum",
+      "kind": "definition",
+      "source": "WreathPresentation/WreathCommutatorSum.lean",
+      "sourceSha256": "a4ec43ccfd91220d9259d3a6140afbb7e2ec1553033f27344db2fe4b742d88e0",
+      "compilerReceipt": "evidence/WreathCommutatorSum-compile.json",
+      "compilerReceiptSha256": "3172dc960f772eb38b668df9ab20e88dfa3282a2466279e7692699ab9b1d9d0e",
+      "oleanSha256": "2b7b6da1ad5325b54f6e737201446dbac6bb4d3aba5aae1f5f5076ad4ec24080",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "id": "WreathGeneratedAlgebra",
+      "kind": "definition",
+      "source": "WreathPresentation/WreathGeneratedAlgebra.lean",
+      "sourceSha256": "a974108b9513cc0e59a10f8d3abb31b8b76c7ae485aa7d51598f24ca563db658",
+      "compilerReceipt": "evidence/WreathGeneratedAlgebra-compile.json",
+      "compilerReceiptSha256": "3bad2c8ef6a7ed1f63e6a61da0ff4dc91ab0166a14dcf7d195f194f51ebdf110",
+      "oleanSha256": "b16394822d1af2a4c2d954f1bc4b83e01f5cedc4509050f9f828e2c09636fd0b",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "id": "WreathNormalFormMap",
+      "kind": "definition",
+      "source": "WreathPresentation/WreathNormalFormMap.lean",
+      "sourceSha256": "5dd6c9ca44dabdb936c88c1cc7f28adc59ea9282f3f5c9e18b944b1f45ceb7b3",
+      "compilerReceipt": "evidence/WreathNormalFormMap-compile.json",
+      "compilerReceiptSha256": "c404bce5ea13fe1e4ae9b8ee7a3c6528aa99552b4f6ba2d60d0bd135326a3e9a",
+      "oleanSha256": "723e0f75f67aa0d26b16f17b66350065c1a059bf8c1905829ae9e6953cfc127b",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "id": "WreathConjugacyClassSum",
+      "kind": "definition",
+      "source": "WreathPresentation/WreathConjugacyClassSum.lean",
+      "sourceSha256": "a90d2d5b513b2a5ce70eec39d654682b3fd3d38eedf2cf7894d2576faee32c2d",
+      "compilerReceipt": "evidence/WreathConjugacyClassSum-compile.json",
+      "compilerReceiptSha256": "596cbc912c812650f89b06c6b64a03178eab0f936464692af9035609c7d0f168",
+      "oleanSha256": "c079b3236e0a6c93d945aa2ef41a82cbf14e49de44e7283fe670f454240f0029",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "id": "BinaryWreathTower",
+      "kind": "definition",
+      "source": "WreathPresentation/BinaryWreathTower.lean",
+      "sourceSha256": "f7f8e9cf43decc9bc9ac8bcc37c630bd04b0aa595ffdf6d7c67fb5687debf2dc",
+      "compilerReceipt": "evidence/BinaryWreathTower-compile.json",
+      "compilerReceiptSha256": "bd03d76dc46ebfc8f9d9e515fdbc2f9dcabb19ccbb1ccc53cfb789aa6d0a4089",
+      "oleanSha256": "4d23e54672737c82d3fa94ab7c62458465dce1fc950a85c4b43f9bf4982f2271",
+      "axioms": []
+    },
+    {
+      "id": "InductionFiniteOrbitBasis",
+      "kind": "theorem",
+      "source": "WreathPresentation/InductionFiniteOrbitBasis.lean",
+      "sourceSha256": "83160b38d67fdedbf71c825861a77b6726f566123e6263b399e0b9361f718008",
+      "compilerReceipt": "evidence/InductionFiniteOrbitBasis-compile.json",
+      "compilerReceiptSha256": "ed3340532dad61f796dbfce4cd1667d91af6780cf47370ac821cb8cc4a55de41",
+      "oleanSha256": "953720f196007440ae5c3162278d648632aa09130b662727b47588e6a7969f0a",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "id": "CentralityCubicRelationAndCoefficients",
+      "kind": "theorem",
+      "source": "WreathPresentation/CentralityCubicRelationAndCoefficients.lean",
+      "sourceSha256": "3b4a1fe6a756cbb0bd355cbab0aa41268d595d2fe3a3f587acb8dbc3e5a44d26",
+      "compilerReceipt": "evidence/CentralityCubicRelationAndCoefficients-compile.json",
+      "compilerReceiptSha256": "5cfea62c883cec9f5f6c33a29a981b3299c29cfdcb996ab0eb574642517b316f",
+      "oleanSha256": "1a784ed8da400ce9e6140535d7212bcbccac7231d7799d9185719400df9c6774",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "id": "SwapSummandConjugation",
+      "kind": "theorem",
+      "source": "WreathPresentation/SwapSummandConjugation.lean",
+      "sourceSha256": "d5619ed8c89bcaff338ef9089a058138f7a021da9ff1f0e40909da3bf628947e",
+      "compilerReceipt": "evidence/SwapSummandConjugation-compile.json",
+      "compilerReceiptSha256": "8b6e6fcdbedaa166eac2f6115bda44a52b494d6f421eaa9142b05cb4da5398e1",
+      "oleanSha256": "71c39eaea8596d76e3f2fcc1e042799bf6515553e224456ee5efac889f65a2a2",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "id": "SquareExpansionAndConjugationFibres",
+      "kind": "theorem",
+      "source": "WreathPresentation/SquareExpansionAndConjugationFibres.lean",
+      "sourceSha256": "bc9073b8f51fbeb1c65b8548254e85499f054f5c53775344ee2c91521b6f96c5",
+      "compilerReceipt": "evidence/SquareExpansionAndConjugationFibres-compile.json",
+      "compilerReceiptSha256": "91beeadb2ebf529ff040862cdb57c50ea354bc6d271bf5d0668fe9be54393040",
+      "oleanSha256": "5a39b4a1a0abcd0e8e73c209492c54c2d3203cdd7f0e8b635b2664d504483ac4",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "id": "CubicCoefficientCount",
+      "kind": "theorem",
+      "source": "WreathPresentation/CubicCoefficientCount.lean",
+      "sourceSha256": "eefe6dad817379c6a75691b99975db53cbfc027fb8e194b5763b3e580f6326ca",
+      "compilerReceipt": "evidence/CubicCoefficientCount-compile.json",
+      "compilerReceiptSha256": "6a43badffd2bb299c84fb4439fd8b1f0d171cda59d4a1d7afeb187569d106ad5",
+      "oleanSha256": "dbabef6383cc4a1efe6ce85d13b0694c815a7833ef9462846ca7d04ffe35577c",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "id": "ClassSumAnnihilators",
+      "kind": "theorem",
+      "source": "WreathPresentation/ClassSumAnnihilators.lean",
+      "sourceSha256": "be8a280b8d1bb63711364359e0909d632ac803fd9c57ad5721136684a3d3bb57",
+      "compilerReceipt": "evidence/ClassSumAnnihilators-compile.json",
+      "compilerReceiptSha256": "fde587525ec6130cf15016228db2396ae08e73860a25494b54bc56688e4e8282",
+      "oleanSha256": "ef71e66183897a83952db87c0c4cb336acd19305d6854db2fa9bdb46ae68c39d",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "id": "InverseClassSumProduct",
+      "kind": "theorem",
+      "source": "WreathPresentation/InverseClassSumProduct.lean",
+      "sourceSha256": "704bf866f76f24acdf1d440d1c7d5e7a11ea42597b1a1fa56a183fcdb2a6b410",
+      "compilerReceipt": "evidence/InverseClassSumProduct-compile.json",
+      "compilerReceiptSha256": "4a1fae141ceab48fa18750d1a3dde4b2b9e445d94548a982854c30e8ab122539",
+      "oleanSha256": "25a899095cf4dba3bcdb30bb23fc5a34c7f1c85bb191508e563318563664fd12",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "id": "ExactNormalFormKernel",
+      "kind": "theorem",
+      "source": "WreathPresentation/ExactNormalFormKernel.lean",
+      "sourceSha256": "6b2a05b37b9e840981b17edb4eb10c89bf9c4c5601dbe24fe88335e80ffd912d",
+      "compilerReceipt": "evidence/ExactNormalFormKernel-compile.json",
+      "compilerReceiptSha256": "9e06e2f345f01fa4ffcba3a958f07cf7b69cae6bbdff5810dac6378ae89b91ae",
+      "oleanSha256": "a1ac291a2a0f99d61eb32e9e319930bf2b11ab31d559e14de6e2acfb7576d48f",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "id": "ScalarTorsionKernelWitness",
+      "kind": "theorem",
+      "source": "WreathPresentation/ScalarTorsionKernelWitness.lean",
+      "sourceSha256": "efefbf9631cc4ed0594b8b8cc935cbdaf872251eabaea28882cc9ff8893977a6",
+      "compilerReceipt": "evidence/ScalarTorsionKernelWitness-compile.json",
+      "compilerReceiptSha256": "ca9dd0804ae3ad445bbfc64cb247bc6b0d4dc323d80d443f662c5a48723c097f",
+      "oleanSha256": "eceb5f9f8d849ed0f6e1a64818ae1f20bff68eeb898a88831eecf17d9f6bcabc",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "id": "CentralPolynomialEvaluation",
+      "kind": "theorem",
+      "source": "WreathPresentation/CentralPolynomialEvaluation.lean",
+      "sourceSha256": "4cc5fc46267a178017f6ab6a0034f7c67f65008f3ec85d1573322ba0b3bf3112",
+      "compilerReceipt": "evidence/CentralPolynomialEvaluation-compile.json",
+      "compilerReceiptSha256": "882b05da40e5bad867aba40f5ffb524e0158d641ab249ac11fd197d7dd46963c",
+      "oleanSha256": "4ed8b44e131481a90318d0f0e39dfc08a4f051c012e37682f30082dceeb2aea7",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "id": "PresentationAndExactModularObstruction",
+      "kind": "theorem",
+      "source": "WreathPresentation/PresentationAndExactModularObstruction.lean",
+      "sourceSha256": "b18362847ff6f1a012de709178684517476283ef6044683dceafd169f20c2427",
+      "compilerReceipt": "evidence/PresentationAndExactModularObstruction-compile.json",
+      "compilerReceiptSha256": "a22bbc760af240f15b03dfa8c1a21283d871f4e73e3c24c7aa1098f2967a95c4",
+      "oleanSha256": "8c39610692905cc7a747fe32829b09a2e92950dacfa77c604e7e3a11b7ebaaf5",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "id": "CentralMonicDivision",
+      "kind": "theorem",
+      "source": "WreathPresentation/CentralMonicDivision.lean",
+      "sourceSha256": "1f0ce71011e739941d016ba9d43883844b888a6d5bfc50fa8929be46342c083c",
+      "compilerReceipt": "evidence/CentralMonicDivision-compile.json",
+      "compilerReceiptSha256": "1764ec2a8b88953cdc23479f57c4f918302ebc7f5637715a150fbbc817731552",
+      "oleanSha256": "2ce4ddffbbf5aad669738bedef7484761df2c296d3d6bcda4a37877c7305e2f9",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "id": "PowersIntegralAndFieldCoefficients",
+      "kind": "theorem",
+      "source": "WreathPresentation/PowersIntegralAndFieldCoefficients.lean",
+      "sourceSha256": "675f129f9f463bdca5cd6a90a17114db7d0a6c431c167f2b56b42fadfca4e8f8",
+      "compilerReceipt": "evidence/PowersIntegralAndFieldCoefficients-compile.json",
+      "compilerReceiptSha256": "5a296e0cd6f30d54b956f437d5b36d0f16218f75665026177e9d318a00873741",
+      "oleanSha256": "b11c29b30d92769d9cff078619f7f8563c13f4017e73201fde912e61057a64e1",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "id": "FreeRootSwapOrbit",
+      "kind": "theorem",
+      "source": "WreathPresentation/FreeRootSwapOrbit.lean",
+      "sourceSha256": "a4022215a1013ce7bccdc3e2bbc196789881f523b11b0895df54325d678797a4",
+      "compilerReceipt": "evidence/FreeRootSwapOrbit-compile.json",
+      "compilerReceiptSha256": "94f84788048840bcea4a87e7a85e65554097cab59efc8d113220851fa3185771",
+      "oleanSha256": "6270933cc629e047262ebe1c528da16fc8bbadfbe8aee9e67568fcb2b73d62f2",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "id": "TrivialGroupBoundary",
+      "kind": "theorem",
+      "source": "WreathPresentation/TrivialGroupBoundary.lean",
+      "sourceSha256": "d7db9e18733d6bfa4119737d904589fe023988eb132d893dde5d75db88639e77",
+      "compilerReceipt": "evidence/TrivialGroupBoundary-compile.json",
+      "compilerReceiptSha256": "440b5e11a8f79f50c8f63b418c1e38c8fb739ebe5f7a8bf25d79a9eaebb0b9a7",
+      "oleanSha256": "18eb2ba81e5901a25c1d8044fc2106aa726bda0acde50a4d4d359d2fc152f9fa",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "id": "WreathGeneratorDiagramRealization",
+      "kind": "theorem",
+      "source": "WreathPresentation/WreathGeneratorDiagramRealization.lean",
+      "sourceSha256": "1347d68654bdf9bf9c20ee747028216f53ecc8a43f152ada3b157d5dc73ada50",
+      "compilerReceipt": "evidence/WreathGeneratorDiagramRealization-compile.json",
+      "compilerReceiptSha256": "3fcf30aaa91f9581193fe9a051ad88d22b4c50197a8fcd64dc09bcb26e11f3b4",
+      "oleanSha256": "e5b03911571cb5610d17ae45bc3ce84c651e533a6271445f8e22311d5e9779d7",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "id": "RightMultiplicationAntihomomorphism",
+      "kind": "theorem",
+      "source": "WreathPresentation/RightMultiplicationAntihomomorphism.lean",
+      "sourceSha256": "df43a0af78122f37ac8b062eda2a520a25d438bc0784b0d6225439fbee7ee8d6",
+      "compilerReceipt": "evidence/RightMultiplicationAntihomomorphism-compile.json",
+      "compilerReceiptSha256": "d752ee6423e2fb862408681baf5390cd76f304f03aa6de4da02ee38d25bef268",
+      "oleanSha256": "727d1fa67bacc12513bfd507219be0ac009cb86170ba82fd8af6cc2040efc1bb",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    }
+  ],
+  "translationReviewIndex": "evidence/translation-review-index.json",
+  "reviewPolicyHistory": "All24 endpoints received three independent reviews before proof authoring; the owner subsequently changed future workflow translation review to two. Historical review evidence is preserved.",
+  "englishPublication": {
+    "sha256": {
+      "english/wreath-one-step-presentation.tex": "5ea11ef38f0e05943c2c12013408f1ac1ff4acbc36537d53c4f1efeaa9a8be92",
+      "english/wreath-one-step-presentation.pdf": "8d1a167b8d2b7bab811bf51b859055658a7c7861b9aae1ba8fa945bcc738b43e"
+    },
+    "pages": 5,
+    "pdfAuthor": "Ian Xiao",
+    "latexBuild": "scripts/build-english.sh (two successful pdflatex passes)",
+    "mathematicalBodyUnchangedFromReviewedSource": true,
+    "editorialDiff": "evidence/english-final-editorial-diff.patch"
+  },
+  "workflowEngineRunRevision": "5fb57f95d8cc073672a98cc1fb8aa6af9bc94978",
+  "workflowEngineCurrentRevision": "b021f496f06a635aaa09f1dcfe6387a1b0f22926"
+}

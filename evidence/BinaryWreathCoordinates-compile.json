@@ -1,0 +1,34 @@
+{
+  "source_sha256": "fecc6cad2d757cb2af66fc00930e103fac87bb8947be7eeaa18697394cacc281",
+  "commands": [
+    [
+      "bash",
+      "/home/lazyinspirit/Projects/workflow-engines/tools/lean-workflow/compile-with-slot.sh",
+      "/run/user/1000/leanworkflow-2accf0ced4c8a57e.compile.lock",
+      "/home/lazyinspirit/.elan/toolchains/leanprover--lean4---v4.36.0-rc2/bin/lean",
+      "-j1",
+      "-o",
+      ".lake/build/lib/lean/WreathPresentation/BinaryWreathCoordinates.olean",
+      "WreathPresentation/BinaryWreathCoordinates.lean"
+    ],
+    [
+      "bash",
+      "/home/lazyinspirit/Projects/workflow-engines/tools/lean-workflow/compile-with-slot.sh",
+      "/run/user/1000/leanworkflow-2accf0ced4c8a57e.compile.lock",
+      "/home/lazyinspirit/.elan/toolchains/leanprover--lean4---v4.36.0-rc2/bin/lean",
+      "-j1",
+      "evidence/BinaryWreathCoordinates-axioms.lean"
+    ]
+  ],
+  "build": {
+    "code": 0,
+    "output": ""
+  },
+  "axioms": {
+    "code": 0,
+    "output": "'BinaryWreathCoordinates' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+  },
+  "ok": true,
+  "workspace_sha256": "16a3b218f111e1e2a3cec66f44f639b1244ac65f524f1d70bcae0d785826ffba",
+  "olean_sha256": "86c89bc20244207f5bd9535fe54e5c664321c2683e7388f9c2009c867ce0128c"
+}

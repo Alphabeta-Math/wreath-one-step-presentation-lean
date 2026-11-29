@@ -1,0 +1,25 @@
+{
+  "reason": "Native coordinator explicitly held these three endpoints because owner-library imports were absent from the per-item configuration. Add only those exact cached pinned imports; retain every accepted translation and proof hash. No upstream build or endpoint change.",
+  "itemImports": {
+    "InductionFiniteOrbitBasis": [
+      "Proofs.InductionBimoduleOrbitSumBasis"
+    ],
+    "RightMultiplicationAntihomomorphism": [
+      "MackeyDiagrams.Identities"
+    ],
+    "WreathGeneratorDiagramRealization": [
+      "Proofs.FiniteOrbitSumDiagram",
+      "Proofs.GroupElementDotCriterion"
+    ]
+  },
+  "beforeStateSha256": "370e09aef8d51eb4c673d41c068c4f1f338de2a08d424441ff873c416b53ea0d",
+  "afterStateSha256": "c27f8b62060af670a4789c5ee922b8fa02a31a1847ed4a0f8bb9f478a20e7f4b",
+  "registeredProofsPreserved": [
+    "WreathConjugacyClassSum",
+    "BinaryWreathCoordinates",
+    "WreathCommutatorSum",
+    "BinaryWreathTower",
+    "RootSwapOrbitSum"
+  ],
+  "recordedAtUTC": "2026-11-29T18:03:18.291453+00:00"
+}

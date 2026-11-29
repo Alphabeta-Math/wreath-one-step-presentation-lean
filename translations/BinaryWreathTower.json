@@ -1,0 +1,9 @@
+{
+  "type": "Nat → Type",
+  "value": "IteratedWreathProduct (Multiplicative (ZMod 2))",
+  "source": "article",
+  "sourceReason": "Ian Xiao’s §2, p. 4, Corollary 5 defines the tower from the trivial group with a regular wreath product by C₂ at every successor. This follows the owner’s clarification to use the pinned English article. The supplied defect-report URL redirects to the arXiv abstract, and the repository’s source notes give no correction to the tower definition. The base and successor equations compiled by definitional equality.",
+  "artifacts": [
+    "/home/lazyinspirit/Projects/wreath-one-step-presentation-lean/evidence/agent-work/translator-64f3ccee-8b41-4de7-b0df-92442144d069/CheckBinaryWreathTower.lean"
+  ]
+}

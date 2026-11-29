@@ -1,0 +1,2 @@
+import WreathPresentation.WreathNormalFormMap
+#print axioms WreathNormalFormMap

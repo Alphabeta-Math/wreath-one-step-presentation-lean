@@ -1,0 +1,12 @@
+{
+  "accepted": true,
+  "request": {
+    "endpoint": "01fb557944c2f1ef0a95fe9db11a1dc6f1313e7302f7ac787bbcfe1a699a7d1f",
+    "decision": {
+      "id": "InductionFiniteOrbitBasis",
+      "reason": "Reuse the exact reviewed endpoint wrapper already replayed by the native coordinator on the pinned cached owner module; source evidence/agent-work/proof-coordinator-18b02062-a357-431e-9550-a3bfbd3fcf65/ExistingInductionFiniteOrbitBasisCheck.lean SHA256 2c640d9816f601478d671f0fed32e513bb3809db4f922af31c57cbb7a3a50ecb. Compile and audit again through normal intake.",
+      "proof": "InductionBimoduleOrbitSumBasis",
+      "mathlibImports": []
+    }
+  }
+}

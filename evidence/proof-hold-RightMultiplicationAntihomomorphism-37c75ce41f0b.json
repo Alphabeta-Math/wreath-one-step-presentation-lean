@@ -1,0 +1,8 @@
+{
+  "previous": "The cached MackeyDiagrams.Identities import and exact retained endpoint proof are verified in the native environment. The current engine input supplies no non-Mathlib import for this item. Configure input.itemImports.RightMultiplicationAntihomomorphism = [\"MackeyDiagrams.Identities\"], then queue the retained proof for the usual compile and axiom audit.",
+  "decision": {
+    "id": "RightMultiplicationAntihomomorphism",
+    "action": "release",
+    "reason": "The exact pinned cached owner-library imports requested by the native coordinator are now configured in input.itemImports. Preserve endpoint and require normal compilation, axiom audit and coordinator verification."
+  }
+}

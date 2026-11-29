@@ -1,0 +1,10 @@
+{
+  "type": "∀ {R H : Type*} [_root_.CommRing R] [_root_.Nontrivial R]\n    [_root_.Group H] [_root_.Fintype H] [_root_.Nontrivial H],\n  let A := _root_.MonoidAlgebra R H\n  let T : _root_.Polynomial A := _root_.Polynomial.X\n  let f : _root_.Polynomial A := T ^ 3 - _root_.Polynomial.C (_root_.WreathCommutatorSum R H) * T\n  let I : _root_.TwoSidedIdeal (_root_.Polynomial A) :=\n    _root_.TwoSidedIdeal.span (_root_.Set.singleton f)\n  T ∈ _root_.Subring.center (_root_.Polynomial A) ∧\n  _root_.Polynomial.Monic f ∧\n  _root_.Polynomial.degree f = 3 ∧\n  f ∈ _root_.Subring.center (_root_.Polynomial A) ∧\n  (∀ p : _root_.Polynomial A,\n    (p ∈ I ↔ ∃ q : _root_.Polynomial A, p = q * f) ∧\n    (p ∈ I ↔ ∃ q : _root_.Polynomial A, p = f * q)) ∧\n  (∀ p : _root_.Polynomial A, p ∈ I → p ≠ 0 → 3 ≤ _root_.Polynomial.degree p) ∧\n  (∀ p : _root_.Polynomial A,\n    ∃! r : _root_.Polynomial A, _root_.Polynomial.degree r < 3 ∧ p - r ∈ I)",
+  "value": null,
+  "source": "article",
+  "sourceReason": "Ian Xiao’s pinned English article, §2, p. 4, first paragraph of the proof of Theorem 4 (thm:presentation), supplies this endpoint under the standing hypotheses on pp. 1–3. The owner’s source-scope clarification in input.request selects this coefficient-ring endpoint and requires monic division and two-sided multiples over the potentially noncommutative group algebra. The supplied defect-report URL redirects to the Im–Oğuz v2 abstract. A standalone report and any correction for Xiao’s monic-division endpoint were unavailable there. [Article](https://raw.githubusercontent.com/Alphabeta-Math/wreath-one-step-presentation-lean/a8b0f80b5ff6f2b396350995639dec4b47042dcb/english/wreath-one-step-presentation.pdf#page=4) [Defect-report URL](https://arxiv.org/abs/2106.07776v2/prerequisite-omissions-and-potential-defects)",
+  "artifacts": [
+    "/home/lazyinspirit/Projects/wreath-one-step-presentation-lean/evidence/agent-work/translator-334d3719-98ec-47ae-987c-d804a721c85a/EndpointCheck.lean",
+    "/home/lazyinspirit/Projects/wreath-one-step-presentation-lean/evidence/agent-work/translator-334d3719-98ec-47ae-987c-d804a721c85a/proposal.json"
+  ]
+}

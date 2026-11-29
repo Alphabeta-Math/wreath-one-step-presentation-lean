@@ -1,0 +1,10 @@
+{
+  "type": "∀ {R H : Type*} [_root_.CommRing R] [_root_.Nontrivial R]\n  [_root_.Group H] [_root_.Fintype H] [_root_.Nontrivial H],\n  let A := _root_.MonoidAlgebra R H\n  let N : R := (_root_.Fintype.card H : R)\n  let J : A := _root_.Finset.sum (_root_.Finset.univ : _root_.Finset H)\n    (fun h => _root_.MonoidAlgebra.single h (1 : R))\n  let psi := _root_.WreathNormalFormMap (R := R) (H := H)\n  ∀ r : R, r ≠ 0 → N * r = 0 →\n    let c : A := r • J\n    let witness : A × A × A := (0, 0, c)\n    witness ≠ 0 ∧ witness ∈ _root_.LinearMap.ker psi",
+  "value": null,
+  "source": "article",
+  "sourceReason": "Ian Xiao’s pinned English article, §1, p. 3, last paragraph of the proof of Theorem 3 (thm:kernel), supplies the explicit nonzero kernel witness under the setting on pp. 1–2. The source-scope clarification in input.request selects Xiao’s arbitrary-coefficient-ring endpoint with the right-branch normal-form map. The supplied defect-report URL redirected to the Im–Oğuz v2 abstract. The separate report and any correction for this witness were unavailable at that address. [Article](https://raw.githubusercontent.com/Alphabeta-Math/wreath-one-step-presentation-lean/a8b0f80b5ff6f2b396350995639dec4b47042dcb/english/wreath-one-step-presentation.pdf#page=3) [Defect-report URL](https://arxiv.org/abs/2106.07776v2/prerequisite-omissions-and-potential-defects)",
+  "artifacts": [
+    "/home/lazyinspirit/Projects/wreath-one-step-presentation-lean/evidence/agent-work/translator-8e1a89a0-2f72-409f-91b4-c2d0f7ebf34d/EndpointCheck.lean",
+    "/home/lazyinspirit/Projects/wreath-one-step-presentation-lean/evidence/agent-work/translator-8e1a89a0-2f72-409f-91b4-c2d0f7ebf34d/proposal.json"
+  ]
+}

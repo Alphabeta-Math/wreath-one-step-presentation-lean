@@ -1,0 +1,2 @@
+import WreathPresentation.BinaryWreathTower
+#print axioms BinaryWreathTower

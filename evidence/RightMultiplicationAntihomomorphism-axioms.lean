@@ -1,0 +1,2 @@
+import WreathPresentation.RightMultiplicationAntihomomorphism
+#print axioms RightMultiplicationAntihomomorphism

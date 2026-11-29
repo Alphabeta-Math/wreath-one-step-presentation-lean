@@ -1,0 +1,12 @@
+import Proofs.InductionBimoduleOrbitSumBasis
+import Proofs.FiniteOrbitSumDiagram
+import Proofs.GroupElementDotCriterion
+import MackeyDiagrams.Identities
+#check InductionBimoduleOrbitSumBasis
+#check FiniteOrbitSumDiagram
+#check GroupElementDotCriterion
+#check MackeyDiagrams.Diagram.eval_vertical_apply
+#print axioms InductionBimoduleOrbitSumBasis
+#print axioms FiniteOrbitSumDiagram
+#print axioms GroupElementDotCriterion
+#print axioms MackeyDiagrams.Diagram.eval_vertical_apply

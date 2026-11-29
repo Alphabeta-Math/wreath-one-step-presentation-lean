@@ -1,0 +1,34 @@
+{
+  "source_sha256": "83160b38d67fdedbf71c825861a77b6726f566123e6263b399e0b9361f718008",
+  "commands": [
+    [
+      "bash",
+      "/home/lazyinspirit/Projects/workflow-engines/tools/lean-workflow/compile-with-slot.sh",
+      "/run/user/1000/leanworkflow-2accf0ced4c8a57e.compile.lock",
+      "/home/lazyinspirit/.elan/toolchains/leanprover--lean4---v4.36.0-rc2/bin/lean",
+      "-j1",
+      "-o",
+      ".lake/build/lib/lean/WreathPresentation/InductionFiniteOrbitBasis.olean",
+      "WreathPresentation/InductionFiniteOrbitBasis.lean"
+    ],
+    [
+      "bash",
+      "/home/lazyinspirit/Projects/workflow-engines/tools/lean-workflow/compile-with-slot.sh",
+      "/run/user/1000/leanworkflow-2accf0ced4c8a57e.compile.lock",
+      "/home/lazyinspirit/.elan/toolchains/leanprover--lean4---v4.36.0-rc2/bin/lean",
+      "-j1",
+      "evidence/InductionFiniteOrbitBasis-axioms.lean"
+    ]
+  ],
+  "build": {
+    "code": 0,
+    "output": ""
+  },
+  "axioms": {
+    "code": 0,
+    "output": "'InductionFiniteOrbitBasis' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+  },
+  "ok": true,
+  "workspace_sha256": "16a3b218f111e1e2a3cec66f44f639b1244ac65f524f1d70bcae0d785826ffba",
+  "olean_sha256": "953720f196007440ae5c3162278d648632aa09130b662727b47588e6a7969f0a"
+}

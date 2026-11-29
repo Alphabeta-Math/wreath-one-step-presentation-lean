@@ -1,0 +1,841 @@
+{
+  "scope": "Native Step 3 endpoint translation review; proof verification remains Step 4.",
+  "recordedAtUTC": "2026-11-29T17:48:37.062162+00:00",
+  "article": "https://raw.githubusercontent.com/Alphabeta-Math/wreath-one-step-presentation-lean/a8b0f80b5ff6f2b396350995639dec4b47042dcb/english/wreath-one-step-presentation.pdf",
+  "lean": "leanprover/lean4:v4.36.0-rc2",
+  "mathlib": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+  "englishTexSha256": "b953539e018346754106560a0f2a78b061e51fa178d14f0792bbc141cbc445f3",
+  "englishPdfSha256": "6a780ca931efe72115fb15f3a9e0064d3aa7f693b8c1c006b9f0e995fe0774de",
+  "items": [
+    {
+      "id": "BinaryWreathCoordinates",
+      "translation": {
+        "type": "{H : Type u} → [Group H] →\n  { coords : (H × H × ZMod 2) ≃ RegularWreathProduct H (Multiplicative (ZMod 2)) //\n    (∀ (p q a b : H) (δ : ZMod 2),\n      coords (p, q, 0) * coords (a, b, δ) = coords (p * a, q * b, δ)) ∧\n    (∀ (p q a b : H) (δ : ZMod 2),\n      coords (p, q, 1) * coords (a, b, δ) = coords (p * b, q * a, 1 + δ)) }",
+        "value": "fun {H} [Group H] =>\n  let swap : Multiplicative (ZMod 2) := Multiplicative.ofAdd 1\n  have swap_ne_one : swap ≠ 1 := by decide\n  have index_cases : ∀ k : Multiplicative (ZMod 2), k = 1 ∨ k = swap := by decide\n  have swap_inv : swap⁻¹ = swap := by decide\n  have swap_mul_swap : swap * swap = 1 := by decide\n  let coords : (H × H × ZMod 2) ≃ RegularWreathProduct H (Multiplicative (ZMod 2)) :=\n    { toFun := fun (p, q, e) => ⟨fun k => if k = 1 then p else q, Multiplicative.ofAdd e⟩\n      invFun := fun g => (g.left 1, g.left swap, Multiplicative.toAdd g.right)\n      left_inv := by\n        rintro ⟨p, q, e⟩\n        simp [swap_ne_one]\n      right_inv := by\n        intro g\n        apply RegularWreathProduct.ext\n        · funext k\n          rcases index_cases k with rfl | rfl <;> simp [swap_ne_one]\n        · rfl }\n  ⟨coords,\n    show\n      (∀ (p q a b : H) (δ : ZMod 2),\n        coords (p, q, 0) * coords (a, b, δ) = coords (p * a, q * b, δ)) ∧\n      (∀ (p q a b : H) (δ : ZMod 2),\n        coords (p, q, 1) * coords (a, b, δ) = coords (p * b, q * a, 1 + δ))\n    from by\n      constructor\n      · intro p q a b δ\n        apply RegularWreathProduct.ext\n        · funext k\n          change (if k = 1 then p else q) * (if 1⁻¹ * k = 1 then a else b) =\n            (if k = 1 then p * a else q * b)\n          by_cases h : k = 1 <;> simp [h]\n        · exact congrArg Multiplicative.ofAdd (zero_add δ)\n      · intro p q a b δ\n        apply RegularWreathProduct.ext\n        · funext k\n          change (if k = 1 then p else q) * (if swap⁻¹ * k = 1 then a else b) =\n            (if k = 1 then p * b else q * a)\n          rcases index_cases k with rfl | rfl <;> simp [swap_inv, swap_mul_swap, swap_ne_one]\n        · rfl⟩",
+        "source": "portal",
+        "sourceReason": "The plan gives the group and coordinate multiplication only in Alphabeta Math item BinaryWreathCoordinates, with article null. The selected definition uses the regular wreath product with parity in ZMod 2 and specifies both products on the constructed coordinate equivalence. The owner request defines the one-step algebra by its actual generators and treats the trivial group separately for the presentation. The same coordinate definition applies at that boundary, and the selected portal display has no finiteness, nontriviality or coefficient-ring hypothesis. The supplied defect-report URL redirects to the Im–Oğuz arXiv v2 abstract, so no standalone report was available at that address. [Alphabeta Math portal item, Ian Xiao, A one-step wreath algebra: integral presentation and modular kernel, §1, p. 1, defining displays for the group and its coordinates.](https://raw.githubusercontent.com/Alphabeta-Math/wreath-one-step-presentation-lean/a8b0f80b5ff6f2b396350995639dec4b47042dcb/english/wreath-one-step-presentation.pdf#page=1)",
+        "artifacts": [
+          "/home/lazyinspirit/Projects/wreath-one-step-presentation-lean/evidence/agent-work/translator-f447ac1f-3bf1-4752-adf5-b5973562b11c/Check.lean",
+          "/home/lazyinspirit/Projects/wreath-one-step-presentation-lean/evidence/agent-work/translator-f447ac1f-3bf1-4752-adf5-b5973562b11c/proposal.json"
+        ]
+      },
+      "translationSha256": "570a69bd2c96c36907cfc27c0490379d4f0a90d496355841ef05b3e34be22cd1",
+      "reviews": [
+        {
+          "role": "reviewer-1",
+          "path": "evidence/reviewer-1-b28bf9dd-9aa9-4681-b14e-3a0725add878.json",
+          "sha256": "df47ed651e9cef5aebe3e51d3072344c66bd5c48e6330b2340e693609716e0ea",
+          "accept": true
+        },
+        {
+          "role": "reviewer-2",
+          "path": "evidence/reviewer-2-21abdbcc-06b6-49e5-87a0-0bd6cfdad045.json",
+          "sha256": "74b442384b9037bc9058c8e0cb4ed39a68c716296242f24705ec48d072072940",
+          "accept": true
+        },
+        {
+          "role": "reviewer-3",
+          "path": "evidence/reviewer-3-c4417f89-a7b5-4a7d-8889-e227673917cc.json",
+          "sha256": "e1e287078ed0c76f167811c639e30a6010fcddb37bc472bec1876209837c47a7",
+          "accept": true
+        }
+      ]
+    },
+    {
+      "id": "RootSwapOrbitSum",
+      "translation": {
+        "type": "∀ {R H : Type*} [CommRing R] [Nontrivial R] [Group H] [Fintype H],\n  MonoidAlgebra R (RegularWreathProduct H (Multiplicative (ZMod 2)))",
+        "value": "fun {R H} [CommRing R] [Nontrivial R] [Group H] [Fintype H] =>\n  Finset.sum Finset.univ fun x : H =>\n    MonoidAlgebra.single\n      ((_root_.BinaryWreathCoordinates (H := H)).1 (x, x⁻¹, (1 : ZMod 2))) (1 : R)",
+        "source": "portal",
+        "sourceReason": "Alphabeta Math item RootSwapOrbitSum supplies the exact definition because the plan lists article as null. The owner request uses the sum as a generator of the actual generated subalgebra over a nonzero commutative ring. The same definition covers the owner's separate trivial-group boundary. The supplied defect-report URL redirected to the Im–Oğuz arXiv v2 abstract, where a standalone report was unavailable. [Alphabeta Math item RootSwapOrbitSum, Ian Xiao, A one-step wreath algebra: integral presentation and modular kernel, §1, p. 1](https://raw.githubusercontent.com/Alphabeta-Math/wreath-one-step-presentation-lean/a8b0f80b5ff6f2b396350995639dec4b47042dcb/english/wreath-one-step-presentation.pdf#page=1) [Defect report](https://arxiv.org/abs/2106.07776v2/prerequisite-omissions-and-potential-defects)",
+        "artifacts": [
+          "/home/lazyinspirit/Projects/wreath-one-step-presentation-lean/evidence/agent-work/translator-8fbdb10f-2d51-4fa9-93f2-9afd3250e33c/Check.lean",
+          "/home/lazyinspirit/Projects/wreath-one-step-presentation-lean/evidence/agent-work/translator-8fbdb10f-2d51-4fa9-93f2-9afd3250e33c/proposal.json"
+        ]
+      },
+      "translationSha256": "64cd4cec3b108cfd5c1ca9ffe0bec49ad0b42415efa05fe72619104023c980f9",
+      "reviews": [
+        {
+          "role": "reviewer-1",
+          "path": "evidence/reviewer-1-a0c4ded3-c16d-4508-9fc8-e7eca86192f0.json",
+          "sha256": "0f2d565af070271d4f05569bae2344a3cf04a941f3fbd4c48650af4026d758f7",
+          "accept": true
+        },
+        {
+          "role": "reviewer-2",
+          "path": "evidence/reviewer-2-c1560e96-1c0d-4771-97da-11051b577de0.json",
+          "sha256": "b6871b68272bd3c489aa462ca90257edbe21a81c9b2b3350eca452c3f7b2a634",
+          "accept": true
+        },
+        {
+          "role": "reviewer-3",
+          "path": "evidence/reviewer-3-72e2a53d-5e81-4544-9408-4e5960fe43ed.json",
+          "sha256": "3cc6352b9349d31ed5bf42f0cb64283cf107cc35032358b68ab02d4d8309d844",
+          "accept": true
+        }
+      ]
+    },
+    {
+      "id": "WreathCommutatorSum",
+      "translation": {
+        "type": "∀ (R : Type*) (H : Type*) [CommRing R] [Nontrivial R] [Group H] [Fintype H] [Nontrivial H], MonoidAlgebra R H",
+        "value": "fun R H [CommRing R] [Nontrivial R] [Group H] [Fintype H] [Nontrivial H] => Finset.sum (Finset.univ : Finset H) (fun u => Finset.sum (Finset.univ : Finset H) (fun v => MonoidAlgebra.single (v⁻¹ * u⁻¹ * v * u) (1 : R)))",
+        "source": "portal",
+        "sourceReason": "The plan has article: null and selects the Alphabeta Math item WreathCommutatorSum, Ian Xiao, A one-step wreath algebra: integral presentation and modular kernel, §1, p. 1, second line of the display defining z, ω and J. The owner's source-scope clarification in input.request attributes the arbitrary-coefficient-ring setting to Xiao's extension and specifies the actual algebra generated by the right branch and the swap orbit sum. The defect-report URL returned the Im–Oğuz v2 abstract page, so the separate report could not be read. The repository's source notes flag the spanning-set and tensor-factorization claims in Im–Oğuz §4.3. This definition uses only the ordered-pair sum. https://raw.githubusercontent.com/Alphabeta-Math/wreath-one-step-presentation-lean/a8b0f80b5ff6f2b396350995639dec4b47042dcb/english/wreath-one-step-presentation.pdf#page=1",
+        "artifacts": [
+          "/home/lazyinspirit/Projects/wreath-one-step-presentation-lean/evidence/agent-work/translator-32a2c496-91c5-4215-b5cd-7c31033c459f/Check.lean"
+        ]
+      },
+      "translationSha256": "38f10f8d58eb5d242cd33287a85b8d91214c282429ddbc2e3834d1b5bccf670c",
+      "reviews": [
+        {
+          "role": "reviewer-1",
+          "path": "evidence/reviewer-1-feb9cf7a-577f-467d-87ca-d74d6ec6b9cf.json",
+          "sha256": "d9349a3abcf5f7016f752428c60dbfdb191a640ea915056b068bd1c45c08f362",
+          "accept": true
+        },
+        {
+          "role": "reviewer-2",
+          "path": "evidence/reviewer-2-52336922-1522-47be-90d5-f30155e607e9.json",
+          "sha256": "d9e0b1f6edd905fc5cb1acc876c3e5a7e73cb65f395139f89bb77db61789a984",
+          "accept": true
+        },
+        {
+          "role": "reviewer-3",
+          "path": "evidence/reviewer-3-2db6840e-98e4-4ece-ba35-720541477c1c.json",
+          "sha256": "a0346d80686f8745e26d68352b3df6898440c638c26874d0000ede12f3062b01",
+          "accept": true
+        }
+      ]
+    },
+    {
+      "id": "WreathGeneratedAlgebra",
+      "translation": {
+        "type": "∀ {R H : Type*} [_root_.CommRing R] [_root_.Nontrivial R] [_root_.Group H] [_root_.Fintype H],\n  _root_.Subalgebra R\n    (_root_.MonoidAlgebra R (_root_.RegularWreathProduct H (_root_.Multiplicative (_root_.ZMod 2))))",
+        "value": "fun {R H} [_root_.CommRing R] [_root_.Nontrivial R] [_root_.Group H] [_root_.Fintype H] =>\n  let right : H → _root_.RegularWreathProduct H (_root_.Multiplicative (_root_.ZMod 2)) :=\n    fun h => ⟨fun q => if q = 1 then 1 else h, 1⟩\n  let rightHom : H →* _root_.RegularWreathProduct H (_root_.Multiplicative (_root_.ZMod 2)) :=\n    { toFun := right\n      map_one' := by ext q <;> simp [right]\n      map_mul' := by\n        intro a b\n        ext q <;> simp [right, _root_.RegularWreathProduct.mul_left]\n        split <;> simp_all }\n  let β := _root_.MonoidAlgebra.mapDomainAlgHom R R rightHom\n  _root_.Algebra.adjoin R\n    (_root_.Set.range (⇑β) ∪ {_root_.RootSwapOrbitSum (R := R) (H := H)})",
+        "source": "article",
+        "sourceReason": "Ian Xiao’s §1, p. 2 defines the subalgebra over a nonzero commutative ring using the right-branch image and the swap orbit sum, as clarified in input.request. The finite-group definition also applies to the trivial group, where §2, p. 4 uses the same subalgebra for the separate rank-two boundary. [Definition](https://raw.githubusercontent.com/Alphabeta-Math/wreath-one-step-presentation-lean/a8b0f80b5ff6f2b396350995639dec4b47042dcb/english/wreath-one-step-presentation.pdf#page=2) [Trivial-group boundary](https://raw.githubusercontent.com/Alphabeta-Math/wreath-one-step-presentation-lean/a8b0f80b5ff6f2b396350995639dec4b47042dcb/english/wreath-one-step-presentation.pdf#page=4)\n\nThe project’s source notes identify defects in the surrounding spanning-set and tensor-decomposition claims in Im–Oğuz §4.3, p. 17. The generated-subalgebra definition is coherent as stated. The supplied defect-report URL redirected to the Im–Oğuz v2 abstract, so a standalone report and any correction there for this endpoint were unavailable. [Defect-report URL](https://arxiv.org/abs/2106.07776v2/prerequisite-omissions-and-potential-defects)\n\nThe local right-branch algebra map was checked by definitional equality against the pinned WreathCubic.rightAlg.",
+        "artifacts": [
+          "/home/lazyinspirit/Projects/wreath-one-step-presentation-lean/evidence/agent-work/translator-5da65bca-d4b4-436a-b390-9b0a2fd3f871/Check.lean",
+          "/home/lazyinspirit/Projects/wreath-one-step-presentation-lean/evidence/agent-work/translator-5da65bca-d4b4-436a-b390-9b0a2fd3f871/proposal.json"
+        ]
+      },
+      "translationSha256": "770ce0b705836f8ed577443748a9ae14f168950ab1488d0099e2f4a2cee4a800",
+      "reviews": [
+        {
+          "role": "reviewer-1",
+          "path": "evidence/reviewer-1-2aa6106f-b345-48d2-8b13-0669b9e2ea55.json",
+          "sha256": "62c5f13ddb12e80822ca119ff36f20c40f4f7ac82ba448208f9972d815c2cd7f",
+          "accept": true
+        },
+        {
+          "role": "reviewer-2",
+          "path": "evidence/reviewer-2-b7cecda9-e274-4d6d-bf3c-5ae1a412da37.json",
+          "sha256": "be90816dad15b043dfd329df62fcc5bda08c466c8008a2579f4d9f844d782481",
+          "accept": true
+        },
+        {
+          "role": "reviewer-3",
+          "path": "evidence/reviewer-3-7507d34c-b1cc-45b2-a90d-6c4e3743e1bd.json",
+          "sha256": "147d2baa9ad2cc79fce2aad70641acf6f3bdf5da418b30c4fbf865237c467c2d",
+          "accept": true
+        }
+      ]
+    },
+    {
+      "id": "WreathNormalFormMap",
+      "translation": {
+        "type": "∀ {R H : Type*} [CommRing R] [Nontrivial R] [Group H] [Fintype H] [Nontrivial H],\n  (MonoidAlgebra R H × MonoidAlgebra R H × MonoidAlgebra R H) →ₗ[R]\n    MonoidAlgebra R (RegularWreathProduct H (Multiplicative (ZMod 2)))",
+        "value": "fun {R H} [CommRing R] [Nontrivial R] [Group H] [Fintype H] [Nontrivial H] =>\n  let A := MonoidAlgebra R H\n  let beta := AlgHom.toLinearMap (WreathCubic.rightAlg (k := R) (H := H))\n  let z := _root_.RootSwapOrbitSum (R := R) (H := H)\n  let tail := LinearMap.snd R A (A × A)\n  let mulBeta := fun w => LinearMap.comp (LinearMap.mulLeft R w) beta\n  LinearMap.comp beta (LinearMap.fst R A (A × A)) +\n    LinearMap.comp (mulBeta z) (LinearMap.comp (LinearMap.fst R A A) tail) +\n    LinearMap.comp (mulBeta (z ^ 2)) (LinearMap.comp (LinearMap.snd R A A) tail)",
+        "source": "portal",
+        "sourceReason": "Alphabeta Math item WreathNormalFormMap supplies the exact definition because the plan has no article entry for this endpoint. The owner clarification in input.request keeps Xiao’s arbitrary coefficient-ring setting and defines the one-step algebra by the right-branch image and the swap orbit sum. The displayed linear map has the ambient wreath group algebra as its codomain. The supplied defect-report URL redirected to the Im–Oğuz arXiv v2 abstract, which was the only content available there. The repository source notes identify the spanning-set and tensor-factorization claims in Im–Oğuz §4.3 as historical context. [Ian Xiao, A one-step wreath algebra: integral presentation and modular kernel, §1, p. 2, display defining the normal-form map.](https://raw.githubusercontent.com/Alphabeta-Math/wreath-one-step-presentation-lean/a8b0f80b5ff6f2b396350995639dec4b47042dcb/english/wreath-one-step-presentation.pdf#page=2) [Defect-report URL](https://arxiv.org/abs/2106.07776v2/prerequisite-omissions-and-potential-defects)",
+        "artifacts": [
+          "/home/lazyinspirit/Projects/wreath-one-step-presentation-lean/evidence/agent-work/translator-a4b5bb4b-caac-4c27-9c3a-cefcbe59c1dd/Check.lean",
+          "/home/lazyinspirit/Projects/wreath-one-step-presentation-lean/evidence/agent-work/translator-a4b5bb4b-caac-4c27-9c3a-cefcbe59c1dd/proposal.json"
+        ]
+      },
+      "translationSha256": "f39809dc8e97a8dbb059b22a843760b2c321b86f22e1471c35d60ef1d3f57f61",
+      "reviews": [
+        {
+          "role": "reviewer-1",
+          "path": "evidence/reviewer-1-d2ef6880-cb76-4495-b4c9-f34794882b50.json",
+          "sha256": "9c5377e4e88a7b51307653fb7049a8c34fc7f223734b0fa3b5746c115566b2b1",
+          "accept": true
+        },
+        {
+          "role": "reviewer-2",
+          "path": "evidence/reviewer-2-e04994ed-7e12-4fa8-9f85-ef1453e12995.json",
+          "sha256": "f43e9b130d51644ef23364ca1d5b0360c684ad3c9c6b12dc0b0ca8bf339e286f",
+          "accept": true
+        },
+        {
+          "role": "reviewer-3",
+          "path": "evidence/reviewer-3-1903d673-a783-40b3-a20e-76e7e3158679.json",
+          "sha256": "91a58ffd709dbedf1393a0218e51c86f331bc9cc2da5cffc94fe9caf12cc01de",
+          "accept": true
+        }
+      ]
+    },
+    {
+      "id": "WreathConjugacyClassSum",
+      "translation": {
+        "type": "∀ {R H : Type*} [CommRing R] [Nontrivial R] [Group H] [Fintype H] [Nontrivial H],\n    (ConjClasses H → MonoidAlgebra R H) × (H → ConjClasses H) × (H → Nat)",
+        "value": "fun {R H} _ _ _ _ _ => by\n    classical\n    exact\n      (fun C => Finset.sum\n        (Finset.filter (fun h : H => h ∈ ConjClasses.carrier C) Finset.univ)\n        (fun h => MonoidAlgebra.single h (1 : R)),\n       ConjClasses.mk,\n       fun h => Nat.card ↥(Subgroup.centralizer (Set.singleton h)))",
+        "source": "portal",
+        "sourceReason": "Alphabeta Math item WreathConjugacyClassSum. Ian Xiao, A one-step wreath algebra: integral presentation and modular kernel, §1, p. 2, paragraph immediately before Lemma 1. The plan supplies the exact definition in the portal entry. The owner request specifies a finite nontrivial group and a nonzero commutative coefficient ring. The supplied defect-report URL redirects to the Im–Oğuz arXiv abstract, which provides no standalone defect report. https://raw.githubusercontent.com/Alphabeta-Math/wreath-one-step-presentation-lean/a8b0f80b5ff6f2b396350995639dec4b47042dcb/english/wreath-one-step-presentation.pdf#page=2",
+        "artifacts": [
+          "/home/lazyinspirit/Projects/wreath-one-step-presentation-lean/evidence/agent-work/translator-979e0267-5745-4798-8537-96a888a24fab/Check.lean",
+          "/home/lazyinspirit/Projects/wreath-one-step-presentation-lean/evidence/agent-work/translator-979e0267-5745-4798-8537-96a888a24fab/proposal.json"
+        ]
+      },
+      "translationSha256": "c1e2d15ef9307ecade18db2234ee54525bc99dd7cc255b01bd4c9b2d5fa435c9",
+      "reviews": [
+        {
+          "role": "reviewer-1",
+          "path": "evidence/reviewer-1-30100ccc-188b-49fb-b160-d4ea56c8c497.json",
+          "sha256": "4b5f4d304b4186614ed0974afb09d055c7d1dd0e663aac179b6dcf75361b018d",
+          "accept": true
+        },
+        {
+          "role": "reviewer-2",
+          "path": "evidence/reviewer-2-b9a4face-99e0-4268-9187-93f26d3394e2.json",
+          "sha256": "34f9cc92363eb57abc0ef1c23a036a12a464b9e061e8ad8036b0eeee119d7c8e",
+          "accept": true
+        },
+        {
+          "role": "reviewer-3",
+          "path": "evidence/reviewer-3-69d640b5-6602-4680-9f00-6f0db4accbec.json",
+          "sha256": "0bcc914fd37774ee63fb2822ed2d6c17b1b2cf4a908f958ead83a34b03f41768",
+          "accept": true
+        }
+      ]
+    },
+    {
+      "id": "BinaryWreathTower",
+      "translation": {
+        "type": "Nat → Type",
+        "value": "IteratedWreathProduct (Multiplicative (ZMod 2))",
+        "source": "article",
+        "sourceReason": "Ian Xiao’s §2, p. 4, Corollary 5 defines the tower from the trivial group with a regular wreath product by C₂ at every successor. This follows the owner’s clarification to use the pinned English article. The supplied defect-report URL redirects to the arXiv abstract, and the repository’s source notes give no correction to the tower definition. The base and successor equations compiled by definitional equality.",
+        "artifacts": [
+          "/home/lazyinspirit/Projects/wreath-one-step-presentation-lean/evidence/agent-work/translator-64f3ccee-8b41-4de7-b0df-92442144d069/CheckBinaryWreathTower.lean"
+        ]
+      },
+      "translationSha256": "84f6038ec67a4c9c0680c7fe466af0e7bc9c2a32880a393e51c17d2114b7e121",
+      "reviews": [
+        {
+          "role": "reviewer-1",
+          "path": "evidence/reviewer-1-d6b1296b-20cf-475f-94d9-60063f09da75.json",
+          "sha256": "d58ce7c27394852aa49fd008f4ce292f452a1ebee6c0252d514004c97340254a",
+          "accept": true
+        },
+        {
+          "role": "reviewer-2",
+          "path": "evidence/reviewer-2-05786a77-6918-4ef8-916d-6fc0ea4573a3.json",
+          "sha256": "12f493db2867e7b64f54818fd211b037e2bb3da280e219bff4933991842b8f33",
+          "accept": true
+        },
+        {
+          "role": "reviewer-3",
+          "path": "evidence/reviewer-3-d06abd06-c18b-4f83-baf1-aa02389ea9dc.json",
+          "sha256": "a355d9edfcf3938aa632912a3aef25b3fce3d29aea188908d02a7347ef07f55a",
+          "accept": true
+        }
+      ]
+    },
+    {
+      "id": "InductionFiniteOrbitBasis",
+      "translation": {
+        "type": "∀ {U : Type*} [Group U] (H G : Subgroup U) (α β : U)\n  (hα : ∀ h : H, α * (h : U) * α⁻¹ ∈ G)\n  (hβ : ∀ h : H, β * (h : U) * β⁻¹ ∈ G),\n  let A := MonoidAlgebra Complex H\n  let B := MonoidAlgebra Complex G\n  let a := MackeyDiagrams.ConjEmbedding.ofConjugator α hα\n  let b := MackeyDiagrams.ConjEmbedding.ofConjugator β hβ\n  let φ := MonoidAlgebra.mapDomainAlgHom Complex Complex (MackeyDiagrams.ConjEmbedding.toHom a)\n  let ψ := MonoidAlgebra.mapDomainAlgHom Complex Complex (MackeyDiagrams.ConjEmbedding.toHom b)\n  let orbit := fun g : G =>\n    Set.range (fun h : H =>\n      MackeyDiagrams.ConjEmbedding.toHom a h * g * (MackeyDiagrams.ConjEmbedding.toHom b h)⁻¹)\n  let OrbitIndex := {s : Finset G // ∃ g : G, (s : Set G) = orbit g}\n  let orbitSum := fun i : OrbitIndex =>\n    Finset.sum (Subtype.val i) (fun g => MonoidAlgebra.single g (1 : Complex))\n  let HomSpace : Submodule Complex (LinearMap (RingHom.id Complex) B B) :=\n    { carrier := { f |\n        (∀ s x : B, f (s * x) = s * f x) ∧\n        (∀ (r : A) (x : B), f (x * φ r) = f x * ψ r) }\n      zero_mem' := by\n        simp\n      add_mem' := by\n        rintro f g ⟨hfL, hfR⟩ ⟨hgL, hgR⟩\n        exact ⟨fun s x => by simp [hfL, hgL, mul_add],\n          fun r x => by simp [hfR, hgR, add_mul]⟩\n      smul_mem' := by\n        rintro c f ⟨hfL, hfR⟩\n        exact ⟨fun s x => by simp [hfL],\n          fun r x => by simp [hfR]⟩ }\n  ∃ basis : Module.Basis OrbitIndex Complex HomSpace,\n    (∀ (i : OrbitIndex) (x : B), Subtype.val (basis i) x = x * orbitSum i) ∧\n    (∀ g : G, (∃ d : MackeyDiagrams.Dot a b, MackeyDiagrams.Dot.element d = g) ↔ orbit g = {g}) ∧\n    (Finite H → ∀ i : OrbitIndex,\n      ∃ d : MackeyDiagrams.Diagram Complex (MackeyDiagrams.Word.up a) (MackeyDiagrams.Word.up b),\n        ∀ x : B,\n          MackeyDiagrams.Biset.Hom.toLinearMap (MackeyDiagrams.Diagram.eval d) (MonoidAlgebra.coeff x) =\n            MonoidAlgebra.coeff (Subtype.val (basis i) x))",
+        "value": null,
+        "source": "portal",
+        "sourceReason": "Alphabeta Math item InductionFiniteOrbitBasis selects Ian Xiao’s Bimodule String Diagrams and the Generalized Mackey Decomposition, web Proposition 3.5 (archived PDF Proposition 3.3, p. 10, and current published PDF Proposition 3.7, p. 16). The portal’s induction strands use complex group algebras, with two conjugation embeddings of H into G in an ambient group U. The basis and singleton-dot criterion have no finiteness hypothesis on H. Diagram realization assumes Finite H. The owner clarification in input.request directs reuse of the pinned diagram library and defines D by the right-branch generators and swap orbit sum. The coefficient-ring presentation has its own scope. No amendment request ID was supplied for this portal proposition. The supplied defect-report URL redirects to the Im–Oğuz arXiv v2 abstract, so a standalone report could not be read there. The Lean type was checked against the pinned InductionBimoduleOrbitSumBasis declaration using the existing compiled library. https://getcurious.cc/articles/math-bimodule-string-diagrams#prop:orbit-hom",
+        "artifacts": [
+          "/home/lazyinspirit/Projects/wreath-one-step-presentation-lean/evidence/agent-work/translator-8ed35c49-9b09-45b6-a0b4-ef8ceece1783/Check.lean",
+          "/home/lazyinspirit/Projects/wreath-one-step-presentation-lean/evidence/agent-work/translator-8ed35c49-9b09-45b6-a0b4-ef8ceece1783/proposal.json"
+        ]
+      },
+      "translationSha256": "6e97b426b591318f24e03a679da0c75ffc8dfcc42ed271869f6b3def7048a73e",
+      "reviews": [
+        {
+          "role": "reviewer-1",
+          "path": "evidence/reviewer-1-3ad663ef-1dd7-46a4-9f31-e96fbb3eb900.json",
+          "sha256": "b05f976e44b6e03b07f5bc405e87be8d2456caade17a4d2bc5c6eb9cb1246e01",
+          "accept": true
+        },
+        {
+          "role": "reviewer-2",
+          "path": "evidence/reviewer-2-c5968f4c-4981-4fac-acb5-6adbec38fcfe.json",
+          "sha256": "6252c846bc57275e5ecb6d944ecbd6d2d15adff78c03f080bab5e21041cb7937",
+          "accept": true
+        },
+        {
+          "role": "reviewer-3",
+          "path": "evidence/reviewer-3-e493fa82-1c4e-4393-bfee-63880e10e8b7.json",
+          "sha256": "c3c71cbb3b28e0a734473caf0132b98b0afbafffd329a4d8ad22c31c26cc9794",
+          "accept": true
+        }
+      ]
+    },
+    {
+      "id": "CentralityCubicRelationAndCoefficients",
+      "translation": {
+        "type": "∀ {R H : Type*} [_root_.CommRing R] [_root_.Nontrivial R]\n  [_root_.Group H] [_root_.Fintype H] [_root_.Nontrivial H],\n  letI : _root_.DecidableEq H := _root_.Classical.decEq H\n  let A := _root_.MonoidAlgebra R H\n  let G := _root_.RegularWreathProduct H (_root_.Multiplicative (_root_.ZMod 2))\n  let B := _root_.MonoidAlgebra R G\n  let coord := (_root_.BinaryWreathCoordinates (H := H)).1\n  let beta := _root_.WreathCubic.rightAlg (k := R) (H := H)\n  let z := _root_.RootSwapOrbitSum (R := R) (H := H)\n  let omega := _root_.WreathCommutatorSum R H\n  let psi := _root_.WreathNormalFormMap (R := R) (H := H)\n  let classData := _root_.WreathConjugacyClassSum (R := R) (H := H)\n  let classSum := classData.1\n  let classOf := classData.2.1\n  let centralizerOrder := classData.2.2\n  z ∈ _root_.Subring.center B ∧\n  omega ∈ _root_.Subring.center A ∧\n  z ^ 3 = beta omega * z ∧\n  (∀ (a b c : A) (p q : H),\n    _root_.MonoidAlgebra.coeff (psi (a, b, c)) (coord (p, q, 0)) =\n      (if p = 1 then _root_.MonoidAlgebra.coeff a q else 0) +\n        _root_.Finset.sum _root_.Finset.univ (fun x : H =>\n          _root_.MonoidAlgebra.coeff c (x⁻¹ * p * x * q)) ∧\n    _root_.MonoidAlgebra.coeff (psi (a, b, c)) (coord (p, q, 1)) =\n      _root_.MonoidAlgebra.coeff b (q * p)) ∧\n  (∀ (c : A) (p : H),\n    let slice :=\n      (_root_.Finset.sum _root_.Finset.univ (fun x : H =>\n        _root_.MonoidAlgebra.single (x⁻¹ * p⁻¹ * x) (1 : R))) * c\n    slice = ((centralizerOrder p : R) • classSum (classOf p⁻¹)) * c ∧\n    ∀ q : H,\n      _root_.MonoidAlgebra.coeff (z ^ 2 * beta c) (coord (p, q, 0)) =\n        _root_.MonoidAlgebra.coeff slice q)",
+        "value": null,
+        "source": "article",
+        "sourceReason": "Ian Xiao’s pinned English article, §1, p. 2, Lemma 1 (lem:coefficients), supplies the endpoint under the setting on pp. 1–2. The source-scope clarification in input.request selects Xiao’s arbitrary-coefficient-ring result and uses the actual subalgebra generated by the right branch and the swap orbit sum. The repository’s historical defect notes concern Im–Oğuz §4.3. The supplied defect-report URL redirected to the Im–Oğuz v2 abstract, where a standalone report and any correction for Xiao’s Lemma 1 were unavailable. [Article](https://raw.githubusercontent.com/Alphabeta-Math/wreath-one-step-presentation-lean/a8b0f80b5ff6f2b396350995639dec4b47042dcb/english/wreath-one-step-presentation.pdf#page=2) [Defect-report URL](https://arxiv.org/abs/2106.07776v2/prerequisite-omissions-and-potential-defects)",
+        "artifacts": [
+          "/home/lazyinspirit/Projects/wreath-one-step-presentation-lean/evidence/agent-work/translator-4435fbe1-ba7d-49f6-81b6-c4fb586eae5a/EndpointCheck.lean",
+          "/home/lazyinspirit/Projects/wreath-one-step-presentation-lean/evidence/agent-work/translator-4435fbe1-ba7d-49f6-81b6-c4fb586eae5a/proposal.json"
+        ]
+      },
+      "translationSha256": "ca65063a4f84e70f9d1dd7ae037ff98e64193a23091743825400f14dd475fca9",
+      "reviews": [
+        {
+          "role": "reviewer-1",
+          "path": "evidence/reviewer-1-f3d50478-736c-434c-954d-f76d7f6faf88.json",
+          "sha256": "e4dd885dee60d44ff96b1f572a6f027dd04cf12bb4bbff751ec098db248fe19a",
+          "accept": true
+        },
+        {
+          "role": "reviewer-2",
+          "path": "evidence/reviewer-2-6d0ac229-cadc-4928-b533-275c9f41869f.json",
+          "sha256": "8c54ca0b0103706e69ea9abbaf572d340d1bb1357f667fe303f3451ca3c27feb",
+          "accept": true
+        },
+        {
+          "role": "reviewer-3",
+          "path": "evidence/reviewer-3-35809c25-6876-4395-8fc9-bf7e949a9a1b.json",
+          "sha256": "d7380551bd2c8a598d01a5898bcf2e17254fbe2bdae57738da7287db4e0cd16e",
+          "accept": true
+        }
+      ]
+    },
+    {
+      "id": "SwapSummandConjugation",
+      "translation": {
+        "type": "∀ {R H : Type*} [_root_.CommRing R] [_root_.Nontrivial R]\n  [_root_.Group H] [_root_.Fintype H] [_root_.Nontrivial H],\n  let G := _root_.RegularWreathProduct H (_root_.Multiplicative (_root_.ZMod 2))\n  let coord := (_root_.BinaryWreathCoordinates (H := H)).1\n  let basis := _root_.MonoidAlgebra.of R G\n  let summand := fun x : H => basis (coord (x, x⁻¹, 1))\n  let swap := coord (1, 1, 1)\n  (∀ a b x : H,\n    let even := coord (a, b, 0)\n    basis even * summand x * basis even⁻¹ = summand (a * x * b⁻¹)) ∧\n  (∀ x : H, basis swap * summand x * basis swap⁻¹ = summand x⁻¹)",
+        "value": null,
+        "source": "article",
+        "sourceReason": "Ian Xiao’s article gives both conjugation identities in the first paragraph of the proof of Lemma 1 on p. 2, under the hypotheses on p. 1. The owner’s source-scope clarification in input.request selects Xiao’s coefficient-ring endpoint and defines D by the right branch and swap orbit sum. The supplied defect-report URL redirected to the Im–Oğuz arXiv v2 abstract, so no standalone report or correction for this endpoint was available there. [Article](https://raw.githubusercontent.com/Alphabeta-Math/wreath-one-step-presentation-lean/a8b0f80b5ff6f2b396350995639dec4b47042dcb/english/wreath-one-step-presentation.pdf#page=2) [Defect-report URL](https://arxiv.org/abs/2106.07776v2/prerequisite-omissions-and-potential-defects)",
+        "artifacts": [
+          "/home/lazyinspirit/Projects/wreath-one-step-presentation-lean/evidence/agent-work/translator-7c7e4229-2fd7-47be-9638-6e9b4d94cfe3/Check.lean",
+          "/home/lazyinspirit/Projects/wreath-one-step-presentation-lean/evidence/agent-work/translator-7c7e4229-2fd7-47be-9638-6e9b4d94cfe3/proposal.json"
+        ]
+      },
+      "translationSha256": "db0f8c71f1e337df9935c25e3d91b3a519a06a5eb22a9588abd402608abc5601",
+      "reviews": [
+        {
+          "role": "reviewer-1",
+          "path": "evidence/reviewer-1-142def25-0794-4ce3-85e2-189b3e079188.json",
+          "sha256": "7d9a9239175f11457f170f7ee790f69e5faee4dc5475a829d2c40ffd4093b3d7",
+          "accept": true
+        },
+        {
+          "role": "reviewer-2",
+          "path": "evidence/reviewer-2-8e7376b4-264f-4ae4-a912-07e8ee56171d.json",
+          "sha256": "b4aa205368aea0e141036c0c91108dbba874b41c13b729623c5452102a31a6af",
+          "accept": true
+        },
+        {
+          "role": "reviewer-3",
+          "path": "evidence/reviewer-3-44dfaa00-9331-4091-aef4-1a84e2d0f7bd.json",
+          "sha256": "bbd54c4390ecc2b9ffa2358c2dfb4f61acc4e30591387a2ee1e2d7a07d6051de",
+          "accept": true
+        }
+      ]
+    },
+    {
+      "id": "SquareExpansionAndConjugationFibres",
+      "translation": {
+        "type": "∀ {R H : Type*} [_root_.CommRing R] [_root_.Nontrivial R]\n  [_root_.Group H] [_root_.Fintype H] [_root_.Nontrivial H],\n  let A := _root_.MonoidAlgebra R H\n  let coord := (_root_.BinaryWreathCoordinates (H := H)).1\n  let beta := _root_.WreathCubic.rightAlg (k := R) (H := H)\n  let z := _root_.RootSwapOrbitSum (R := R) (H := H)\n  let classData := _root_.WreathConjugacyClassSum (R := R) (H := H)\n  let classSum := classData.1\n  let classOf := classData.2.1\n  let centralizerOrder := classData.2.2\n  let conjugate := fun p x : H => x⁻¹ * p⁻¹ * x\n  let conjugationSum := fun p : H =>\n    _root_.Finset.sum _root_.Finset.univ (fun x : H =>\n      _root_.MonoidAlgebra.single (conjugate p x) (1 : R))\n  z ^ 2 = _root_.Finset.sum _root_.Finset.univ (fun h : H =>\n    _root_.Finset.sum _root_.Finset.univ (fun x : H =>\n      _root_.MonoidAlgebra.single (coord (h, conjugate h x, 0)) (1 : R))) ∧\n  (∀ p : H,\n    let inverseClass := _root_.ConjClasses.carrier (classOf p⁻¹)\n    _root_.Set.range (conjugate p) = inverseClass ∧\n      ∀ q : H, q ∈ inverseClass →\n        _root_.Nat.card {x : H // conjugate p x = q} = centralizerOrder p) ∧\n  (∀ (c : A) (p : H),\n    let slice := conjugationSum p * c\n    slice = ((centralizerOrder p : R) • classSum (classOf p⁻¹)) * c ∧\n      ∀ q : H,\n        _root_.MonoidAlgebra.coeff (z ^ 2 * beta c) (coord (p, q, 0)) =\n          _root_.MonoidAlgebra.coeff slice q ∧\n        _root_.MonoidAlgebra.coeff slice q =\n          _root_.Finset.sum _root_.Finset.univ (fun x : H =>\n            _root_.MonoidAlgebra.coeff c (x⁻¹ * p * x * q))) ∧\n  (∀ (b : A) (p q : H),\n    _root_.MonoidAlgebra.coeff (z * beta b) (coord (p, q, 1)) =\n      _root_.MonoidAlgebra.coeff b (q * p))",
+        "value": null,
+        "source": "article",
+        "sourceReason": "Ian Xiao’s pinned English article, §1, p. 2, Lemma 1, final display and second proof paragraph, gives the square expansion, the conjugation image and fibre cardinalities, and the even and odd coefficient identities. The source-scope clarification in input.request selects Xiao’s coefficient-ring endpoint and specifies the right branch and swap orbit sum as the generators of the actual one-step algebra. The supplied defect-report URL redirected to the Im–Oğuz arXiv v2 abstract, where a standalone report and any correction for this endpoint were unavailable. The repository’s source notes address the historical Im–Oğuz spanning-set and tensor-factorization claims. [Article](https://raw.githubusercontent.com/Alphabeta-Math/wreath-one-step-presentation-lean/a8b0f80b5ff6f2b396350995639dec4b47042dcb/english/wreath-one-step-presentation.pdf#page=2) [Defect-report URL](https://arxiv.org/abs/2106.07776v2/prerequisite-omissions-and-potential-defects)",
+        "artifacts": [
+          "/home/lazyinspirit/Projects/wreath-one-step-presentation-lean/evidence/agent-work/translator-b970edbf-061c-4785-8922-11e798292d26/Check.lean",
+          "/home/lazyinspirit/Projects/wreath-one-step-presentation-lean/evidence/agent-work/translator-b970edbf-061c-4785-8922-11e798292d26/proposal.json"
+        ]
+      },
+      "translationSha256": "57b732c23aa49dc81633e50d365c0e05456964f9fdc0a02b082b6bbab4d94ae6",
+      "reviews": [
+        {
+          "role": "reviewer-1",
+          "path": "evidence/reviewer-1-4aa6044c-49b1-4c13-9985-ace377c9a990.json",
+          "sha256": "f77f587688c7748f45fa045c364ab0184e69d997fd31e829d924389e27cec56a",
+          "accept": true
+        },
+        {
+          "role": "reviewer-2",
+          "path": "evidence/reviewer-2-a25043d0-2761-4f5f-a306-23be72a80bca.json",
+          "sha256": "4dd01d27ebd78f8c1222b2f97eb36049d0f463955e5ae9eb6cca84fc2e2ab1c9",
+          "accept": true
+        },
+        {
+          "role": "reviewer-3",
+          "path": "evidence/reviewer-3-0ff41a72-ab73-41e8-a346-449d2b3dcd4b.json",
+          "sha256": "b36ac8172c5246a3d52d1577283ce41a8001dfb1bdff711b51f4c7e00553d143",
+          "accept": true
+        }
+      ]
+    },
+    {
+      "id": "CubicCoefficientCount",
+      "translation": {
+        "type": "∀ {R H : Type*} [_root_.CommRing R] [_root_.Nontrivial R]\n  [_root_.Group H] [_root_.Fintype H] [_root_.Nontrivial H],\n  let coord := (_root_.BinaryWreathCoordinates (H := H)).1\n  let beta := _root_.WreathCubic.rightAlg (k := R) (H := H)\n  let z := _root_.RootSwapOrbitSum (R := R) (H := H)\n  let omega := _root_.WreathCommutatorSum R H\n  (∀ p q : H,\n    let count : R := (_root_.Nat.card {hy : H × H //\n      hy.2⁻¹ * hy.1⁻¹ * hy.2 * p⁻¹ * hy.1 * p = q * p} : R)\n    _root_.MonoidAlgebra.coeff (z ^ 3) (coord (p, q, 1)) = count ∧\n    _root_.MonoidAlgebra.coeff (z * beta omega) (coord (p, q, 1)) = count) ∧\n  (∀ p q : H,\n    _root_.MonoidAlgebra.coeff (z ^ 3) (coord (p, q, 0)) = 0 ∧\n    _root_.MonoidAlgebra.coeff (z * beta omega) (coord (p, q, 0)) = 0)",
+        "value": null,
+        "source": "article",
+        "sourceReason": "Ian Xiao’s pinned English article, §1, p. 2, third paragraph of the proof of Lemma 1, gives the common odd coefficient count and the vanishing even coefficients under the hypotheses on p. 1. The source-scope clarification in input.request selects Xiao’s arbitrary-coefficient-ring endpoint and uses the right-branch embedding and the swap orbit sum. The supplied defect-report URL redirected to the Im–Oğuz arXiv v2 abstract. A standalone report and any correction for this exact endpoint were unavailable there. [Article](https://raw.githubusercontent.com/Alphabeta-Math/wreath-one-step-presentation-lean/a8b0f80b5ff6f2b396350995639dec4b47042dcb/english/wreath-one-step-presentation.pdf#page=2) [Defect-report URL](https://arxiv.org/abs/2106.07776v2/prerequisite-omissions-and-potential-defects)",
+        "artifacts": [
+          "/home/lazyinspirit/Projects/wreath-one-step-presentation-lean/evidence/agent-work/translator-62f5bac7-43ed-4c50-a557-3dcde751e17a/Check.lean",
+          "/home/lazyinspirit/Projects/wreath-one-step-presentation-lean/evidence/agent-work/translator-62f5bac7-43ed-4c50-a557-3dcde751e17a/proposal.json"
+        ]
+      },
+      "translationSha256": "21eedc8272085ea32a0d655ac121c32884665f03498231c2fb3d3868c7da1605",
+      "reviews": [
+        {
+          "role": "reviewer-1",
+          "path": "evidence/reviewer-1-c07b9571-cb24-4ef0-905a-39b4b3f31ce5.json",
+          "sha256": "3a7ee34af35ed716a0d8305e775b254b8392ff81557ad744a22dac9fe05410b7",
+          "accept": true
+        },
+        {
+          "role": "reviewer-2",
+          "path": "evidence/reviewer-2-7ffd21e9-e0a3-42a6-903a-311f720843c7.json",
+          "sha256": "54ba6c1c694de5449e2fab6d234b2b82037d5c22f554a3defa4d96fe438df109",
+          "accept": true
+        },
+        {
+          "role": "reviewer-3",
+          "path": "evidence/reviewer-3-94f49f1e-3efa-4bfa-a3ca-3f8d49c12879.json",
+          "sha256": "801a70940973c7be9cb6f96559b5d6a7a106e07c014e73c1da7704955e6a99ff",
+          "accept": true
+        }
+      ]
+    },
+    {
+      "id": "ClassSumAnnihilators",
+      "translation": {
+        "type": "∀ {R H : Type*} [_root_.CommRing R] [_root_.Nontrivial R]\n  [_root_.Group H] [_root_.Fintype H] [_root_.Nontrivial H],\n  let N : R := (_root_.Fintype.card H : R)\n  let classData := _root_.WreathConjugacyClassSum (R := R) (H := H)\n  let classSum := classData.1\n  let classOf := classData.2.1\n  let centralizerOrder := classData.2.2\n  (∀ r : R, N * r = 0 → r = 0) →\n    ∀ c : _root_.MonoidAlgebra R H,\n      (∀ h : H, h ≠ 1 →\n        (centralizerOrder h : R) • (classSum (classOf h⁻¹) * c) = 0) →\n      c = 0",
+        "value": null,
+        "source": "article",
+        "sourceReason": "The owner’s source-scope clarification in input.request selects Ian Xiao’s English article for this coefficient-ring endpoint. The supplied defect-report URL redirected to the Im–Oğuz arXiv v2 abstract, so no standalone report or correction for this lemma was available there. Ian Xiao, A one-step wreath algebra, §1, Lemma 2, p. 2. https://raw.githubusercontent.com/Alphabeta-Math/wreath-one-step-presentation-lean/a8b0f80b5ff6f2b396350995639dec4b47042dcb/english/wreath-one-step-presentation.pdf#page=2",
+        "artifacts": [
+          "/home/lazyinspirit/Projects/wreath-one-step-presentation-lean/evidence/agent-work/translator-a66533e0-0d82-46a2-a838-c9cc810db18e/EndpointCheck.lean",
+          "/home/lazyinspirit/Projects/wreath-one-step-presentation-lean/evidence/agent-work/translator-a66533e0-0d82-46a2-a838-c9cc810db18e/proposal.json"
+        ]
+      },
+      "translationSha256": "9ca34e79781aa8773a3bd0ec57f60ee507ef710c9b563293e8bc6e3c7c9cb869",
+      "reviews": [
+        {
+          "role": "reviewer-1",
+          "path": "evidence/reviewer-1-ed16e2ab-aff7-4cad-a205-343f9a45906e.json",
+          "sha256": "7b898635e410ce1b3395f25c206f43396f84e03f091044ad9dabfaad9dc7392f",
+          "accept": true
+        },
+        {
+          "role": "reviewer-2",
+          "path": "evidence/reviewer-2-e5272a25-a78c-4c74-bb27-1a5a24d819bd.json",
+          "sha256": "eae520dc6662caf0a4f983af2163705f8519ccf5fff606154604398f748766ad",
+          "accept": true
+        },
+        {
+          "role": "reviewer-3",
+          "path": "evidence/reviewer-3-42e585f9-ffdd-497b-8624-c5b63b50979e.json",
+          "sha256": "e2a17dc4c713db860a6f04d634c56cbd18ed897caf8cc4758bc0da200bf78ce3",
+          "accept": true
+        }
+      ]
+    },
+    {
+      "id": "InverseClassSumProduct",
+      "translation": {
+        "type": "∀ {R H : Type*} [CommRing R] [Nontrivial R] [Group H] [Fintype H] [Nontrivial H],\n  let classData := WreathConjugacyClassSum (R := R) (H := H)\n  let classSum := classData.1\n  let classOf := classData.2.1\n  ∀ (h : H), h ≠ 1 →\n    let C := classOf h\n    let product := classSum C * classSum (classOf h⁻¹)\n    let size : R := (Nat.card ↥(ConjClasses.carrier C) : R)\n    product ∈ Subring.center (MonoidAlgebra R H) ∧\n      product.coeff 1 = size ∧\n      (∀ x y : H, classOf x = classOf y → product.coeff x = product.coeff y) ∧\n      ∃ weights : {D : ConjClasses H // D ≠ classOf 1} →₀ R,\n        product = size • MonoidAlgebra.single (1 : H) (1 : R) +\n          Finsupp.linearCombination R\n            (fun D : {D : ConjClasses H // D ≠ classOf 1} => classSum D.val) weights",
+        "value": null,
+        "source": "article",
+        "sourceReason": "The source-scope clarification in input.request selects Ian Xiao’s pinned English article for this coefficient-ring endpoint. The statement uses a representative h ≠ 1 of the chosen nonidentity conjugacy class and the class of h⁻¹ for its inverse. The supplied defect-report URL redirects to the Im–Oğuz arXiv v2 abstract, so no standalone report or correction for this endpoint was available there. Ian Xiao, A one-step wreath algebra: integral presentation and modular kernel, §1, p. 3, proof of Lemma 2, second paragraph. https://raw.githubusercontent.com/Alphabeta-Math/wreath-one-step-presentation-lean/a8b0f80b5ff6f2b396350995639dec4b47042dcb/english/wreath-one-step-presentation.pdf#page=3",
+        "artifacts": [
+          "/home/lazyinspirit/Projects/wreath-one-step-presentation-lean/evidence/agent-work/translator-4528a3cb-68c9-4068-ad2f-45e8f2aa0148/EndpointCheck.lean",
+          "/home/lazyinspirit/Projects/wreath-one-step-presentation-lean/evidence/agent-work/translator-4528a3cb-68c9-4068-ad2f-45e8f2aa0148/proposal.json"
+        ]
+      },
+      "translationSha256": "82022d385e7bf7f84678b34ec26ce00fe101f1ec9656e0e5c222baaa6fcf8528",
+      "reviews": [
+        {
+          "role": "reviewer-1",
+          "path": "evidence/reviewer-1-7e4bb246-1ba5-4b6c-87c7-473a4d89c8d0.json",
+          "sha256": "eb999bbd037534e6a9f2328cec4f429ace36e1d8836d6942717650621650789e",
+          "accept": true
+        },
+        {
+          "role": "reviewer-2",
+          "path": "evidence/reviewer-2-2d1561f9-8a3d-452f-a37d-e3099fd935ba.json",
+          "sha256": "77612fdf7c5ab99c9ac651ef244a53d994304ff7fadfdbad9e4388cf0040ec61",
+          "accept": true
+        },
+        {
+          "role": "reviewer-3",
+          "path": "evidence/reviewer-3-6abfc8f5-291c-4319-9366-19bcd23808d6.json",
+          "sha256": "8148ec958762ac3083f7141f8bcaca16a2aace8f9394b109fd6054ffe8a44d24",
+          "accept": true
+        }
+      ]
+    },
+    {
+      "id": "ExactNormalFormKernel",
+      "translation": {
+        "type": "∀ {R H : Type*} [_root_.CommRing R] [_root_.Nontrivial R]\n  [_root_.Group H] [_root_.Fintype H] [_root_.Nontrivial H],\n  let A := _root_.MonoidAlgebra R H\n  let B := _root_.MonoidAlgebra R\n    (_root_.RegularWreathProduct H (_root_.Multiplicative (_root_.ZMod 2)))\n  let N : R := (_root_.Fintype.card H : R)\n  let psi := _root_.WreathNormalFormMap (R := R) (H := H)\n  let D := _root_.WreathGeneratedAlgebra (R := R) (H := H)\n  let classData := _root_.WreathConjugacyClassSum (R := R) (H := H)\n  let classSum := classData.1\n  let classOf := classData.2.1\n  let centralizerOrder := classData.2.2\n  (∀ a b c : A, psi (a, b, c) = 0 ↔\n    b = 0 ∧ a = -(N • c) ∧\n      (∀ h : H, h ≠ 1 →\n        (centralizerOrder h : R) • (classSum (classOf h⁻¹) * c) = 0)) ∧\n  _root_.Set.range (⇑psi) = (D : _root_.Set B) ∧\n  (_root_.Function.Injective (⇑psi) ↔ ∀ r : R, N * r = 0 → r = 0)",
+        "value": null,
+        "source": "article",
+        "sourceReason": "Ian Xiao’s pinned English article, §1, p. 3, Theorem 3 (thm:kernel), supplies the exact normal-form kernel, range, and regularity equivalence under the setting on pp. 1–2. The source-scope clarification in input.request selects Xiao’s arbitrary-coefficient-ring endpoint and takes D_R(H) to be the subalgebra generated by the right-branch image and the swap orbit sum. The repository’s historical defect notes concern Im–Oğuz §4.3. The supplied defect-report URL redirected to the Im–Oğuz v2 abstract, where the standalone report and any correction for Xiao’s Theorem 3 were unavailable. [Article](https://raw.githubusercontent.com/Alphabeta-Math/wreath-one-step-presentation-lean/a8b0f80b5ff6f2b396350995639dec4b47042dcb/english/wreath-one-step-presentation.pdf#page=3) [Defect-report URL](https://arxiv.org/abs/2106.07776v2/prerequisite-omissions-and-potential-defects)",
+        "artifacts": [
+          "/home/lazyinspirit/Projects/wreath-one-step-presentation-lean/evidence/agent-work/translator-b4d616ad-2c85-4685-890d-0a355d11b53e/EndpointCheck.lean",
+          "/home/lazyinspirit/Projects/wreath-one-step-presentation-lean/evidence/agent-work/translator-b4d616ad-2c85-4685-890d-0a355d11b53e/proposal.json"
+        ]
+      },
+      "translationSha256": "7c46c5191058e3312c95aa2b99b68735860c9ef6e753099b6e5059b5e9a68565",
+      "reviews": [
+        {
+          "role": "reviewer-1",
+          "path": "evidence/reviewer-1-09b91126-98de-4f25-8b5b-ad57f0f24357.json",
+          "sha256": "cba2d650f4abf9f715889739774f4bc52ec7c899718bcf14c0c4e638cc67d4ec",
+          "accept": true
+        },
+        {
+          "role": "reviewer-2",
+          "path": "evidence/reviewer-2-eecf3103-ab10-41bb-8ece-5bec5a00edde.json",
+          "sha256": "ca32425fc8a5b4ac68fdb41a8d85e6d62264db68dcf59b5ebe918bf7b0d19749",
+          "accept": true
+        },
+        {
+          "role": "reviewer-3",
+          "path": "evidence/reviewer-3-837127bf-e477-418b-9213-6dff950eccb7.json",
+          "sha256": "3fd88321b51a91a1587bb9dbfbbbf45ec1bf044bc19a40227b3042bd1d004270",
+          "accept": true
+        }
+      ]
+    },
+    {
+      "id": "ScalarTorsionKernelWitness",
+      "translation": {
+        "type": "∀ {R H : Type*} [_root_.CommRing R] [_root_.Nontrivial R]\n  [_root_.Group H] [_root_.Fintype H] [_root_.Nontrivial H],\n  let A := _root_.MonoidAlgebra R H\n  let N : R := (_root_.Fintype.card H : R)\n  let J : A := _root_.Finset.sum (_root_.Finset.univ : _root_.Finset H)\n    (fun h => _root_.MonoidAlgebra.single h (1 : R))\n  let psi := _root_.WreathNormalFormMap (R := R) (H := H)\n  ∀ r : R, r ≠ 0 → N * r = 0 →\n    let c : A := r • J\n    let witness : A × A × A := (0, 0, c)\n    witness ≠ 0 ∧ witness ∈ _root_.LinearMap.ker psi",
+        "value": null,
+        "source": "article",
+        "sourceReason": "Ian Xiao’s pinned English article, §1, p. 3, last paragraph of the proof of Theorem 3 (thm:kernel), supplies the explicit nonzero kernel witness under the setting on pp. 1–2. The source-scope clarification in input.request selects Xiao’s arbitrary-coefficient-ring endpoint with the right-branch normal-form map. The supplied defect-report URL redirected to the Im–Oğuz v2 abstract. The separate report and any correction for this witness were unavailable at that address. [Article](https://raw.githubusercontent.com/Alphabeta-Math/wreath-one-step-presentation-lean/a8b0f80b5ff6f2b396350995639dec4b47042dcb/english/wreath-one-step-presentation.pdf#page=3) [Defect-report URL](https://arxiv.org/abs/2106.07776v2/prerequisite-omissions-and-potential-defects)",
+        "artifacts": [
+          "/home/lazyinspirit/Projects/wreath-one-step-presentation-lean/evidence/agent-work/translator-8e1a89a0-2f72-409f-91b4-c2d0f7ebf34d/EndpointCheck.lean",
+          "/home/lazyinspirit/Projects/wreath-one-step-presentation-lean/evidence/agent-work/translator-8e1a89a0-2f72-409f-91b4-c2d0f7ebf34d/proposal.json"
+        ]
+      },
+      "translationSha256": "4973801d2df0e3fd2dd4291d087e9fcec246ec12e047a4d55f7c7483b17d33a4",
+      "reviews": [
+        {
+          "role": "reviewer-1",
+          "path": "evidence/reviewer-1-5ecf40be-606a-45fd-969e-e526bfc483d0.json",
+          "sha256": "abd97b9f1c79259bd7438d88181e20a787166ad0ac7de8bc083de48cd1df2305",
+          "accept": true
+        },
+        {
+          "role": "reviewer-2",
+          "path": "evidence/reviewer-2-787d6914-a60d-4897-a986-ff00a5c0b936.json",
+          "sha256": "72939d09f3a9c4c6035858cb9fc44f31fc69e82d8d23739b23b1066d78c55ec1",
+          "accept": true
+        },
+        {
+          "role": "reviewer-3",
+          "path": "evidence/reviewer-3-b6de90dc-84cf-47fe-8e00-adf008e6fbe9.json",
+          "sha256": "54e2618f75f6e64abbe9192bd47100fef53bc94934c9c2f4539a9d1a8e943b9d",
+          "accept": true
+        }
+      ]
+    },
+    {
+      "id": "CentralPolynomialEvaluation",
+      "translation": {
+        "type": "∀ {R H : Type*} [_root_.CommRing R] [_root_.Nontrivial R]\n    [_root_.Group H] [_root_.Fintype H] [_root_.Nontrivial H],\n  let A := _root_.MonoidAlgebra R H\n  let G := _root_.RegularWreathProduct H (_root_.Multiplicative (_root_.ZMod 2))\n  let B := _root_.MonoidAlgebra R G\n  let beta : _root_.AlgHom R A B := _root_.WreathCubic.rightAlg (k := R) (H := H)\n  let z := _root_.RootSwapOrbitSum (R := R) (H := H)\n  let omega := _root_.WreathCommutatorSum R H\n  let T : _root_.Polynomial A := _root_.Polynomial.X\n  let f : _root_.Polynomial A := T ^ 3 - _root_.Polynomial.C omega * T\n  let I : _root_.TwoSidedIdeal (_root_.Polynomial A) :=\n    _root_.TwoSidedIdeal.span (_root_.Set.singleton f)\n  T ∈ _root_.Subring.center (_root_.Polynomial A) ∧\n  (∃ hcomm : ∀ a : A, _root_.Commute (beta a) z,\n    let E : _root_.RingHom (_root_.Polynomial A) B :=\n      _root_.Polynomial.eval₂RingHom' (_root_.AlgHom.toRingHom beta) z hcomm\n    E T = z ∧ ∀ a : A, E (_root_.Polynomial.C a) = beta a) ∧\n  _root_.Polynomial.Monic f ∧\n  f ∈ _root_.Subring.center (_root_.Polynomial A) ∧\n  (∀ p : _root_.Polynomial A,\n    (p ∈ I ↔ ∃ q : _root_.Polynomial A, p = q * f) ∧\n    (p ∈ I ↔ ∃ q : _root_.Polynomial A, p = f * q))",
+        "value": null,
+        "source": "article",
+        "sourceReason": "Ian Xiao’s pinned English article supplies the exact endpoint in §2, p. 3, in the opening paragraph before Theorem 4, with the setting on pp. 1–2. The owner’s source-scope clarification in input.request selects Xiao’s arbitrary-coefficient-ring result and calls for Polynomial.eval₂RingHom' over the possibly noncommutative group algebra, using the commutation of z with the right-branch image. The supplied defect-report URL redirected to the Im–Oğuz v2 abstract, where a standalone defect report and any correction for this endpoint were unavailable. [Article](https://raw.githubusercontent.com/Alphabeta-Math/wreath-one-step-presentation-lean/a8b0f80b5ff6f2b396350995639dec4b47042dcb/english/wreath-one-step-presentation.pdf#page=3) [Defect-report URL](https://arxiv.org/abs/2106.07776v2/prerequisite-omissions-and-potential-defects)",
+        "artifacts": [
+          "/home/lazyinspirit/Projects/wreath-one-step-presentation-lean/evidence/agent-work/translator-dddcfc30-181a-44df-96b3-414318edebdf/Check.lean",
+          "/home/lazyinspirit/Projects/wreath-one-step-presentation-lean/evidence/agent-work/translator-dddcfc30-181a-44df-96b3-414318edebdf/proposal.json"
+        ]
+      },
+      "translationSha256": "1a3645655037d057a9bd46cdb9fefac8175dda7950bdbb2074626e90e9388ded",
+      "reviews": [
+        {
+          "role": "reviewer-1",
+          "path": "evidence/reviewer-1-8733ab44-3b52-49bd-9c47-a10b39a6088c.json",
+          "sha256": "8430027177669167cd00177d06e5b73a7a199800af7593fcc36865a2b90f9867",
+          "accept": true
+        },
+        {
+          "role": "reviewer-2",
+          "path": "evidence/reviewer-2-53e030f5-ce6c-485d-9d29-84a3987413c5.json",
+          "sha256": "86101d4699e56bca1ea5102b69f9101ef082398eef189260876cab25112d32c9",
+          "accept": true
+        },
+        {
+          "role": "reviewer-3",
+          "path": "evidence/reviewer-3-882952ec-86c3-4b73-9a9e-b897362595c0.json",
+          "sha256": "983a3d7d162ddb7e717e79a15c65163030beb1060992b4f292e2c0da637dcf36",
+          "accept": true
+        }
+      ]
+    },
+    {
+      "id": "PresentationAndExactModularObstruction",
+      "translation": {
+        "type": "∀ {R H : Type*} [_root_.CommRing R] [_root_.Nontrivial R]\n    [_root_.Group H] [_root_.Fintype H] [_root_.Nontrivial H],\n  let A := _root_.MonoidAlgebra R H\n  let G := _root_.RegularWreathProduct H (_root_.Multiplicative (_root_.ZMod 2))\n  let B := _root_.MonoidAlgebra R G\n  let beta : _root_.AlgHom R A B := _root_.WreathCubic.rightAlg (k := R) (H := H)\n  let z : B := _root_.RootSwapOrbitSum (R := R) (H := H)\n  let omega : A := _root_.WreathCommutatorSum R H\n  let D := _root_.WreathGeneratedAlgebra (R := R) (H := H)\n  let N : R := (_root_.Fintype.card H : R)\n  let regular := ∀ r : R, N * r = 0 → r = 0\n  let classData := _root_.WreathConjugacyClassSum (R := R) (H := H)\n  let P := _root_.Polynomial A\n  let C : _root_.RingHom A P := _root_.Polynomial.C\n  let T : P := _root_.Polynomial.X\n  let f : P := T ^ 3 - C omega * T\n  let I : _root_.TwoSidedIdeal P := _root_.TwoSidedIdeal.span (_root_.Set.singleton f)\n  let Q := _root_.RingCon.Quotient (_root_.TwoSidedIdeal.ringCon I)\n  let mk : _root_.RingHom P Q := _root_.RingCon.mk' (_root_.TwoSidedIdeal.ringCon I)\n  ∃ hcomm : ∀ a : A, _root_.Commute (beta a) z,\n    let E : _root_.RingHom P B :=\n      _root_.Polynomial.eval₂RingHom' (_root_.AlgHom.toRingHom beta) z hcomm\n    ∃ Ebar : _root_.RingHom Q D,\n      (∀ p : P, (Ebar (mk p) : B) = E p) ∧\n      _root_.Function.Surjective Ebar ∧\n      (∀ q : Q, ∃! abc : A × A × A,\n        mk (C abc.1 + T * C abc.2.1 + T ^ 2 * C abc.2.2) = q) ∧\n      (∀ q : Q, q ∈ _root_.TwoSidedIdeal.ker Ebar ↔\n        ∃ c : A, q = mk ((T ^ 2 - C (_root_.Algebra.algebraMap R A N)) * C c) ∧\n          ∀ h : H, h ≠ 1 →\n            (classData.2.2 h : R) • (classData.1 (classData.2.1 h⁻¹) * c) = 0) ∧\n      ((∃ e : _root_.RingEquiv Q D, _root_.RingEquiv.toRingHom e = Ebar) ↔ regular) ∧\n      (_root_.TwoSidedIdeal.ker E = I ↔ regular) ∧\n      (regular →\n        let betaD : _root_.RingHom A D :=\n          _root_.RingHom.comp Ebar (_root_.RingHom.comp mk C)\n        let zD : D := Ebar (mk T)\n        letI : _root_.Module A D := _root_.Module.compHom D betaD\n        letI : _root_.Module (_root_.MulOpposite A) D :=\n          _root_.Module.compHom D (_root_.RingHom.op betaD)\n        (∃ leftBasis : _root_.Module.Basis (_root_.Fin 3) A D,\n          ∃ rightBasis : _root_.Module.Basis (_root_.Fin 3) (_root_.MulOpposite A) D,\n            ∀ i : _root_.Fin 3,\n              leftBasis i = zD ^ i.val ∧ rightBasis i = zD ^ i.val) ∧\n        _root_.Module.Free R D ∧ _root_.Module.finrank R D = 3 * _root_.Fintype.card H)",
+        "value": null,
+        "source": "article",
+        "sourceReason": "Ian Xiao’s pinned English article, §2, p. 3, Theorem 4 (thm:presentation), supplies this endpoint under the setting on pp. 1–3. The owner’s source-scope clarification in input.request selects Xiao’s arbitrary-coefficient-ring presentation, with D generated by the right-branch image and the swap orbit sum. Evaluation uses Polynomial.eval₂RingHom' over the potentially noncommutative coefficient algebra. The supplied defect-report URL redirected to the Im–Oğuz v2 abstract. A standalone report and any correction for Xiao’s Theorem 4 were unavailable there. [Article](https://raw.githubusercontent.com/Alphabeta-Math/wreath-one-step-presentation-lean/a8b0f80b5ff6f2b396350995639dec4b47042dcb/english/wreath-one-step-presentation.pdf#page=3) [Defect-report URL](https://arxiv.org/abs/2106.07776v2/prerequisite-omissions-and-potential-defects)",
+        "artifacts": [
+          "/home/lazyinspirit/Projects/wreath-one-step-presentation-lean/evidence/agent-work/translator-b9563e73-d836-4cb2-b4e5-4704b17a2bee/EndpointCheck.lean",
+          "/home/lazyinspirit/Projects/wreath-one-step-presentation-lean/evidence/agent-work/translator-b9563e73-d836-4cb2-b4e5-4704b17a2bee/proposal.json"
+        ]
+      },
+      "translationSha256": "bd97c1fab71d67b49c2e809082f4fb97b2d70bde97905c52c1f949a56a59ddd0",
+      "reviews": [
+        {
+          "role": "reviewer-1",
+          "path": "evidence/reviewer-1-e19abffc-2a48-43af-a63a-108a34fa68e6.json",
+          "sha256": "cb7f02c519c9f1bb8c3b057ae68a8a2c399f84ef55f3fd179625beabb3dbbf0f",
+          "accept": true
+        },
+        {
+          "role": "reviewer-2",
+          "path": "evidence/reviewer-2-71bbd4d2-c8c2-478d-ba4c-3cffd58e0d77.json",
+          "sha256": "608ae13cbbc75ab7416c5737d2b4cfaf540923d1c3b5d5318f8c480a6ae65719",
+          "accept": true
+        },
+        {
+          "role": "reviewer-3",
+          "path": "evidence/reviewer-3-b3080bb4-3ef9-4e8f-9145-e3e0d882ee41.json",
+          "sha256": "15a20c95615f19052e858c85df53f2faf459c18140a8d7029e97e0ba4d0ea8b1",
+          "accept": true
+        }
+      ]
+    },
+    {
+      "id": "CentralMonicDivision",
+      "translation": {
+        "type": "∀ {R H : Type*} [_root_.CommRing R] [_root_.Nontrivial R]\n    [_root_.Group H] [_root_.Fintype H] [_root_.Nontrivial H],\n  let A := _root_.MonoidAlgebra R H\n  let T : _root_.Polynomial A := _root_.Polynomial.X\n  let f : _root_.Polynomial A := T ^ 3 - _root_.Polynomial.C (_root_.WreathCommutatorSum R H) * T\n  let I : _root_.TwoSidedIdeal (_root_.Polynomial A) :=\n    _root_.TwoSidedIdeal.span (_root_.Set.singleton f)\n  T ∈ _root_.Subring.center (_root_.Polynomial A) ∧\n  _root_.Polynomial.Monic f ∧\n  _root_.Polynomial.degree f = 3 ∧\n  f ∈ _root_.Subring.center (_root_.Polynomial A) ∧\n  (∀ p : _root_.Polynomial A,\n    (p ∈ I ↔ ∃ q : _root_.Polynomial A, p = q * f) ∧\n    (p ∈ I ↔ ∃ q : _root_.Polynomial A, p = f * q)) ∧\n  (∀ p : _root_.Polynomial A, p ∈ I → p ≠ 0 → 3 ≤ _root_.Polynomial.degree p) ∧\n  (∀ p : _root_.Polynomial A,\n    ∃! r : _root_.Polynomial A, _root_.Polynomial.degree r < 3 ∧ p - r ∈ I)",
+        "value": null,
+        "source": "article",
+        "sourceReason": "Ian Xiao’s pinned English article, §2, p. 4, first paragraph of the proof of Theorem 4 (thm:presentation), supplies this endpoint under the standing hypotheses on pp. 1–3. The owner’s source-scope clarification in input.request selects this coefficient-ring endpoint and requires monic division and two-sided multiples over the potentially noncommutative group algebra. The supplied defect-report URL redirects to the Im–Oğuz v2 abstract. A standalone report and any correction for Xiao’s monic-division endpoint were unavailable there. [Article](https://raw.githubusercontent.com/Alphabeta-Math/wreath-one-step-presentation-lean/a8b0f80b5ff6f2b396350995639dec4b47042dcb/english/wreath-one-step-presentation.pdf#page=4) [Defect-report URL](https://arxiv.org/abs/2106.07776v2/prerequisite-omissions-and-potential-defects)",
+        "artifacts": [
+          "/home/lazyinspirit/Projects/wreath-one-step-presentation-lean/evidence/agent-work/translator-334d3719-98ec-47ae-987c-d804a721c85a/EndpointCheck.lean",
+          "/home/lazyinspirit/Projects/wreath-one-step-presentation-lean/evidence/agent-work/translator-334d3719-98ec-47ae-987c-d804a721c85a/proposal.json"
+        ]
+      },
+      "translationSha256": "78d2b5b8edf54d3a2dfebbf3888b27ae4fa1634ed283fc8072e135af901c2077",
+      "reviews": [
+        {
+          "role": "reviewer-1",
+          "path": "evidence/reviewer-1-92e8362c-9451-410a-8352-a262e81c36aa.json",
+          "sha256": "017b0b3c50421a73ce9316ca4711cc079057d7e4c7f632c0869f879181620c4f",
+          "accept": true
+        },
+        {
+          "role": "reviewer-2",
+          "path": "evidence/reviewer-2-6d0a551c-595b-4cff-b8fb-db9aca2e626b.json",
+          "sha256": "03ddf4fd6fc93910b58d5195b541c307513e5bf74b957ab9e7b8d480efd409cc",
+          "accept": true
+        },
+        {
+          "role": "reviewer-3",
+          "path": "evidence/reviewer-3-6951b2c2-b6c0-49d4-996a-24a20e459483.json",
+          "sha256": "a24eeb857d8fbc37520a4a69db02e189bf816fd93f3fc787fcf36d781cdad8dc",
+          "accept": true
+        }
+      ]
+    },
+    {
+      "id": "PowersIntegralAndFieldCoefficients",
+      "translation": {
+        "type": "(∀ {R H : Type*} [_root_.CommRing R] [_root_.Nontrivial R]\n    [_root_.Group H] [_root_.Fintype H] [_root_.Nontrivial H],\n  let A := _root_.MonoidAlgebra R H\n  let G := _root_.RegularWreathProduct H (_root_.Multiplicative (_root_.ZMod 2))\n  let B := _root_.MonoidAlgebra R G\n  let beta : _root_.AlgHom R A B := _root_.WreathCubic.rightAlg (k := R) (H := H)\n  let z : B := _root_.RootSwapOrbitSum (R := R) (H := H)\n  let omega : A := _root_.WreathCommutatorSum R H\n  ∀ j : _root_.Nat,\n    z ^ (2 * j + 1) = (beta omega) ^ j * z ∧\n    z ^ (2 * j + 2) = (beta omega) ^ j * z ^ 2) ∧\n(∀ {H : Type*} [_root_.Group H] [_root_.Fintype H] [_root_.Nontrivial H],\n  let A := _root_.MonoidAlgebra _root_.Int H\n  let G := _root_.RegularWreathProduct H (_root_.Multiplicative (_root_.ZMod 2))\n  let B := _root_.MonoidAlgebra _root_.Int G\n  let beta : _root_.AlgHom _root_.Int A B := _root_.WreathCubic.rightAlg (k := _root_.Int) (H := H)\n  let z : B := _root_.RootSwapOrbitSum (R := _root_.Int) (H := H)\n  let omega : A := _root_.WreathCommutatorSum _root_.Int H\n  let D := _root_.WreathGeneratedAlgebra (R := _root_.Int) (H := H)\n  let P := _root_.Polynomial A\n  let C : _root_.RingHom A P := _root_.Polynomial.C\n  let T : P := _root_.Polynomial.X\n  let f : P := T ^ 3 - C omega * T\n  let I : _root_.TwoSidedIdeal P := _root_.TwoSidedIdeal.span (_root_.Set.singleton f)\n  let Q := _root_.RingCon.Quotient (_root_.TwoSidedIdeal.ringCon I)\n  let mk : _root_.RingHom P Q := _root_.RingCon.mk' (_root_.TwoSidedIdeal.ringCon I)\n  ∃ hcomm : ∀ a : A, _root_.Commute (beta a) z,\n    let E : _root_.RingHom P B :=\n      _root_.Polynomial.eval₂RingHom' (_root_.AlgHom.toRingHom beta) z hcomm\n    ∃ e : _root_.RingEquiv Q D,\n      (∀ p : P, (e (mk p) : B) = E p) ∧\n      _root_.TwoSidedIdeal.ker E = I ∧\n      let Ebar := _root_.RingEquiv.toRingHom e\n      let betaD : _root_.RingHom A D :=\n        _root_.RingHom.comp Ebar (_root_.RingHom.comp mk C)\n      let zD : D := Ebar (mk T)\n      letI : _root_.Module A D := _root_.Module.compHom D betaD\n      letI : _root_.Module (_root_.MulOpposite A) D :=\n        _root_.Module.compHom D (_root_.RingHom.op betaD)\n      (∃ leftBasis : _root_.Module.Basis (_root_.Fin 3) A D,\n        ∃ rightBasis : _root_.Module.Basis (_root_.Fin 3) (_root_.MulOpposite A) D,\n          ∀ i : _root_.Fin 3, leftBasis i = zD ^ i.val ∧ rightBasis i = zD ^ i.val) ∧\n      _root_.Module.Free _root_.Int D ∧ _root_.Module.finrank _root_.Int D = 3 * _root_.Fintype.card H) ∧\n(∀ {K H : Type*} [_root_.Field K] [_root_.Group H] [_root_.Fintype H] [_root_.Nontrivial H]\n    (p : _root_.Nat) [_root_.CharP K p],\n  let A := _root_.MonoidAlgebra K H\n  let G := _root_.RegularWreathProduct H (_root_.Multiplicative (_root_.ZMod 2))\n  let B := _root_.MonoidAlgebra K G\n  let beta : _root_.AlgHom K A B := _root_.WreathCubic.rightAlg (k := K) (H := H)\n  let z : B := _root_.RootSwapOrbitSum (R := K) (H := H)\n  let omega : A := _root_.WreathCommutatorSum K H\n  let D := _root_.WreathGeneratedAlgebra (R := K) (H := H)\n  let P := _root_.Polynomial A\n  let C : _root_.RingHom A P := _root_.Polynomial.C\n  let T : P := _root_.Polynomial.X\n  let f : P := T ^ 3 - C omega * T\n  let I : _root_.TwoSidedIdeal P := _root_.TwoSidedIdeal.span (_root_.Set.singleton f)\n  let Q := _root_.RingCon.Quotient (_root_.TwoSidedIdeal.ringCon I)\n  let mk : _root_.RingHom P Q := _root_.RingCon.mk' (_root_.TwoSidedIdeal.ringCon I)\n  let N := _root_.Fintype.card H\n  let J : A := _root_.Finset.sum (_root_.Finset.univ : _root_.Finset H)\n    (fun h => _root_.MonoidAlgebra.single h (1 : K))\n  ∃ hcomm : ∀ a : A, _root_.Commute (beta a) z,\n    let E : _root_.RingHom P B :=\n      _root_.Polynomial.eval₂RingHom' (_root_.AlgHom.toRingHom beta) z hcomm\n    ∃ Ebar : _root_.RingHom Q D,\n      (∀ q : P, (Ebar (mk q) : B) = E q) ∧\n      _root_.Function.Surjective Ebar ∧\n      ((∃ e : _root_.RingEquiv Q D, _root_.RingEquiv.toRingHom e = Ebar) ↔ ¬ p ∣ N) ∧\n      (_root_.TwoSidedIdeal.ker E = I ↔ ¬ p ∣ N) ∧\n      (¬ p ∣ N →\n        let betaD : _root_.RingHom A D :=\n          _root_.RingHom.comp Ebar (_root_.RingHom.comp mk C)\n        let zD : D := Ebar (mk T)\n        letI : _root_.Module A D := _root_.Module.compHom D betaD\n        letI : _root_.Module (_root_.MulOpposite A) D :=\n          _root_.Module.compHom D (_root_.RingHom.op betaD)\n        (∃ leftBasis : _root_.Module.Basis (_root_.Fin 3) A D,\n          ∃ rightBasis : _root_.Module.Basis (_root_.Fin 3) (_root_.MulOpposite A) D,\n            ∀ i : _root_.Fin 3, leftBasis i = zD ^ i.val ∧ rightBasis i = zD ^ i.val) ∧\n        _root_.Module.Free K D ∧ _root_.Module.finrank K D = 3 * _root_.Fintype.card H) ∧\n      (0 < p → p ∣ N →\n        let witness := mk (T ^ 2 * C J)\n        witness ≠ 0 ∧ Ebar witness = 0)) ∧\n(∀ n : _root_.Nat, 1 ≤ n →\n  let H := _root_.BinaryWreathTower n\n  let C₂ := _root_.Multiplicative (_root_.ZMod 2)\n  letI : _root_.Group H :=\n    _root_.inferInstanceAs (_root_.Group (_root_.IteratedWreathProduct C₂ n))\n  letI : _root_.Finite H :=\n    _root_.inferInstanceAs (_root_.Finite (_root_.IteratedWreathProduct C₂ n))\n  letI : _root_.Fintype H := _root_.Fintype.ofFinite H\n  ∃ hH : _root_.Nontrivial H,\n    letI : _root_.Nontrivial H := hH\n    let A := _root_.MonoidAlgebra _root_.Complex H\n    let G := _root_.RegularWreathProduct H (_root_.Multiplicative (_root_.ZMod 2))\n    let B := _root_.MonoidAlgebra _root_.Complex G\n    let beta : _root_.AlgHom _root_.Complex A B := _root_.WreathCubic.rightAlg (k := _root_.Complex) (H := H)\n    let z : B := _root_.RootSwapOrbitSum (R := _root_.Complex) (H := H)\n    let omega : A := _root_.WreathCommutatorSum _root_.Complex H\n    let D := _root_.WreathGeneratedAlgebra (R := _root_.Complex) (H := H)\n    let P := _root_.Polynomial A\n    let C : _root_.RingHom A P := _root_.Polynomial.C\n    let T : P := _root_.Polynomial.X\n    let f : P := T ^ 3 - C omega * T\n    let I : _root_.TwoSidedIdeal P := _root_.TwoSidedIdeal.span (_root_.Set.singleton f)\n    let Q := _root_.RingCon.Quotient (_root_.TwoSidedIdeal.ringCon I)\n    let mk : _root_.RingHom P Q := _root_.RingCon.mk' (_root_.TwoSidedIdeal.ringCon I)\n    let coord := (_root_.BinaryWreathCoordinates (H := H)).1\n    let left := fun h : H => coord (h, 1, 0)\n    let right := fun h : H => coord (1, h, 0)\n    let swap := coord (1, 1, 1)\n    let towerGenerators : (m : _root_.Nat) → _root_.Set (_root_.BinaryWreathTower m) :=\n      _root_.Nat.rec (motive := fun m => _root_.Set (_root_.BinaryWreathTower m))\n        ∅ (fun m old =>\n          letI : _root_.Group (_root_.BinaryWreathTower m) :=\n            _root_.inferInstanceAs (_root_.Group (_root_.IteratedWreathProduct C₂ m))\n          let coords := (_root_.BinaryWreathCoordinates (H := _root_.BinaryWreathTower m)).1\n          _root_.Set.image (fun h => coords (h, 1, 0)) old ∪ {coords (1, 1, 1)})\n    let orbit := @_root_.Finset.image H G (_root_.Classical.decEq G)\n      (fun h => left h * swap * (left h)⁻¹) _root_.Finset.univ\n    let sourceSum := _root_.Finset.sum orbit\n      (fun g => _root_.MonoidAlgebra.single g (1 : _root_.Complex))\n    let sourceD := _root_.Algebra.adjoin _root_.Complex\n      (_root_.Set.image (fun h => _root_.MonoidAlgebra.single (right h) (1 : _root_.Complex))\n        (towerGenerators n) ∪ {sourceSum})\n    sourceSum = z ∧ sourceD = D ∧\n    _root_.Module.finrank _root_.Complex D = 3 * _root_.Fintype.card H ∧\n    ∃ hcomm : ∀ a : A, _root_.Commute (beta a) z,\n      let E : _root_.RingHom P B :=\n        _root_.Polynomial.eval₂RingHom' (_root_.AlgHom.toRingHom beta) z hcomm\n      ∃ e : _root_.RingEquiv Q D, ∀ p : P, (e (mk p) : B) = E p)",
+        "value": null,
+        "source": "article",
+        "sourceReason": "Ian Xiao’s pinned English article, §2, p. 4, Corollary 5 (cor:powers), supplies the endpoint with the setting on pp. 1–3 and the cubic presentation of Theorem 4. The owner’s source-scope clarification in input.request selects this coefficient-ring result and the actual generated subalgebra. The tower clause uses Im–Oğuz’s right-branch generators and distinct root-swap orbit sum. The supplied defect-report URL redirected to the Im–Oğuz v2 abstract. The separate report and any correction for Xiao’s Corollary 5 were unavailable at that URL. [Xiao article](https://raw.githubusercontent.com/Alphabeta-Math/wreath-one-step-presentation-lean/a8b0f80b5ff6f2b396350995639dec4b47042dcb/english/wreath-one-step-presentation.pdf#page=4) [Im–Oğuz §4.3](https://arxiv.org/pdf/2106.07776v2#page=17) [Defect-report URL](https://arxiv.org/abs/2106.07776v2/prerequisite-omissions-and-potential-defects)",
+        "artifacts": [
+          "/home/lazyinspirit/Projects/wreath-one-step-presentation-lean/evidence/agent-work/translator-30f99ba0-bc62-476b-95f3-ebcb19e2cf4b/EndpointCheck.lean",
+          "/home/lazyinspirit/Projects/wreath-one-step-presentation-lean/evidence/agent-work/translator-30f99ba0-bc62-476b-95f3-ebcb19e2cf4b/proposal.json"
+        ]
+      },
+      "translationSha256": "254beb65fe3261f8141a49d88d9f63deac096fffa1cb2c57beff0a23cc7e1f61",
+      "reviews": [
+        {
+          "role": "reviewer-1",
+          "path": "evidence/reviewer-1-f4d245f1-e2af-4f52-bd75-e30d4d30a7d4.json",
+          "sha256": "2afc0aed127f0bffd29abfab7db7bf73bc3252defea17c7c0ef41cc653760540",
+          "accept": true
+        },
+        {
+          "role": "reviewer-2",
+          "path": "evidence/reviewer-2-de9e8cf6-6fb6-4ec0-97c7-c90c3cc1d895.json",
+          "sha256": "3637ec9a9205da048ff38bc8d95e83b5940a9c79f8a041dec1e737caa2a2a41e",
+          "accept": true
+        },
+        {
+          "role": "reviewer-3",
+          "path": "evidence/reviewer-3-e9d54097-5797-4b77-a6d8-7018dbad9188.json",
+          "sha256": "b4abae33a128f62ca5e5f8d0397f635fd851731739a2bd33533be1482e64738a",
+          "accept": true
+        }
+      ]
+    },
+    {
+      "id": "FreeRootSwapOrbit",
+      "translation": {
+        "type": "(∀ {R H : Type*} [_root_.CommRing R] [_root_.Nontrivial R]\n    [_root_.Group H] [_root_.Fintype H] [_root_.Nontrivial H],\n  let G := _root_.RegularWreathProduct H (_root_.Multiplicative (_root_.ZMod 2))\n  let coord := (_root_.BinaryWreathCoordinates (H := H)).1\n  let left := fun h : H => coord (h, 1, 0)\n  let right := fun h : H => coord (1, h, 0)\n  let swap := coord (1, 1, 1)\n  let orbitMap := fun h : H => left h * swap * (left h)⁻¹\n  let orbit := @_root_.Finset.image H G (_root_.Classical.decEq G)\n    orbitMap _root_.Finset.univ\n  (∀ h : H, orbitMap h = coord (h, h⁻¹, 1)) ∧\n  (∀ h : H, orbitMap h = swap ↔ h = 1) ∧\n  _root_.Finset.sum orbit (fun g => _root_.MonoidAlgebra.single g (1 : R)) =\n    _root_.RootSwapOrbitSum (R := R) (H := H) ∧\n  (∀ h k : H, _root_.Commute (left h) (right k))) ∧\n(∀ n : _root_.Nat, 1 ≤ n →\n  let H := _root_.BinaryWreathTower n\n  let C₂ := _root_.Multiplicative (_root_.ZMod 2)\n  letI : _root_.Group H := _root_.inferInstanceAs (_root_.Group (_root_.IteratedWreathProduct C₂ n))\n  letI : _root_.Finite H := _root_.inferInstanceAs (_root_.Finite (_root_.IteratedWreathProduct C₂ n))\n  letI : _root_.Fintype H := _root_.Fintype.ofFinite H\n  let G := _root_.RegularWreathProduct H C₂\n  let coord := (_root_.BinaryWreathCoordinates (H := H)).1\n  let left := fun h : H => coord (h, 1, 0)\n  let right := fun h : H => coord (1, h, 0)\n  let swap := coord (1, 1, 1)\n  let towerGenerators : (m : _root_.Nat) → _root_.Set (_root_.BinaryWreathTower m) :=\n    _root_.Nat.rec (motive := fun m => _root_.Set (_root_.BinaryWreathTower m))\n      ∅ (fun m old =>\n        letI : _root_.Group (_root_.BinaryWreathTower m) :=\n          _root_.inferInstanceAs (_root_.Group (_root_.IteratedWreathProduct C₂ m))\n        let coords := (_root_.BinaryWreathCoordinates (H := _root_.BinaryWreathTower m)).1\n        _root_.Set.image (fun h => coords (h, 1, 0)) old ∪ {coords (1, 1, 1)})\n  let orbit := @_root_.Finset.image H G (_root_.Classical.decEq G)\n    (fun h => left h * swap * (left h)⁻¹) _root_.Finset.univ\n  let sourceSum := _root_.Finset.sum orbit (fun g => _root_.MonoidAlgebra.single g (1 : _root_.Complex))\n  _root_.Finite H ∧ _root_.Nontrivial H ∧\n  sourceSum = _root_.RootSwapOrbitSum (R := _root_.Complex) (H := H) ∧\n  _root_.Algebra.adjoin _root_.Complex\n    (_root_.Set.image (fun h => _root_.MonoidAlgebra.single (right h) (1 : _root_.Complex))\n      (towerGenerators n) ∪ {sourceSum}) =\n    _root_.WreathGeneratedAlgebra (R := _root_.Complex) (H := H))",
+        "value": null,
+        "source": "article",
+        "sourceReason": "Ian Xiao’s pinned English article gives the tower identification in the closing sentences of the proof of Corollary 5 and the general free-orbit and branch-commutation statements at the start of §3, all on p. 4 under the hypotheses on pp. 1–2. The source-scope clarification in input.request selects this article and specifies the actual subalgebra generated by the right branch and swap orbit sum. The tower clause uses the right-branch images of the iterated root-swap generators specified by Im–Oğuz. The sum indexes the finite image of the conjugation map, so each distinct orbit element contributes once. The supplied defect-report URL redirected to the Im–Oğuz v2 abstract. The standalone report and any correction for this endpoint at that address were unavailable. [Xiao article](https://raw.githubusercontent.com/Alphabeta-Math/wreath-one-step-presentation-lean/a8b0f80b5ff6f2b396350995639dec4b47042dcb/english/wreath-one-step-presentation.pdf#page=4) [Im–Oğuz tower generators](https://arxiv.org/pdf/2106.07776v2#page=6) [Im–Oğuz orbit convention](https://arxiv.org/pdf/2106.07776v2#page=11) [Im–Oğuz one-step algebra](https://arxiv.org/pdf/2106.07776v2#page=17) [Defect-report URL](https://arxiv.org/abs/2106.07776v2/prerequisite-omissions-and-potential-defects)",
+        "artifacts": [
+          "/home/lazyinspirit/Projects/wreath-one-step-presentation-lean/evidence/agent-work/translator-12eeab94-5813-4a80-8fb5-66baec2a461d/Check.lean",
+          "/home/lazyinspirit/Projects/wreath-one-step-presentation-lean/evidence/agent-work/translator-12eeab94-5813-4a80-8fb5-66baec2a461d/proposal.json"
+        ]
+      },
+      "translationSha256": "ebff95bfe7f8996fb55ef58b1f2182ee82329e199773189749dd4fc5421705b7",
+      "reviews": [
+        {
+          "role": "reviewer-1",
+          "path": "evidence/reviewer-1-942d107a-647d-4ac3-80a4-9a77d4a042c7.json",
+          "sha256": "fe00a18574d16a075c7074928f5159e18489b45bc6d54c1de6615c24d301ec0c",
+          "accept": true
+        },
+        {
+          "role": "reviewer-2",
+          "path": "evidence/reviewer-2-3cb6e430-c281-4001-b2e4-d97875d549d9.json",
+          "sha256": "df1d7b75c09605c211eda78b255d894f197db04e60d4d7a69f7ed4fc9c517789",
+          "accept": true
+        },
+        {
+          "role": "reviewer-3",
+          "path": "evidence/reviewer-3-6989ec46-2731-4705-8846-46018197de03.json",
+          "sha256": "d1c9a6f719565fc905d4a3c792c700846783d8d993d7ca71a5fba137e6a358d3",
+          "accept": true
+        }
+      ]
+    },
+    {
+      "id": "TrivialGroupBoundary",
+      "translation": {
+        "type": "∀ {R : Type*} [_root_.CommRing R] [_root_.Nontrivial R],\n  (∀ {H : Type*} [_root_.Group H] [_root_.Fintype H] [_root_.Subsingleton H],\n    let s := _root_.Multiplicative.ofAdd (1 : _root_.ZMod 2)\n    let z := _root_.RootSwapOrbitSum (R := R) (H := H)\n    let D := _root_.WreathGeneratedAlgebra (R := R) (H := H)\n    let I := _root_.Ideal.span\n      {((_root_.Polynomial.X : _root_.Polynomial R) ^ 2 - 1)}\n    z = _root_.MonoidAlgebra.single (_root_.RegularWreathProduct.inl s) (1 : R) ∧\n    D = ⊤ ∧\n    (∃ (e : ↥D ≃ₐ[R] _root_.MonoidAlgebra R (_root_.Multiplicative (_root_.ZMod 2)))\n        (q : (_root_.Polynomial R ⧸ I) ≃ₐ[R] ↥D),\n      (∀ d : ↥D, e d = _root_.MonoidAlgebra.mapDomainAlgHom R R\n        _root_.RegularWreathProduct.rightHom d.val) ∧\n      (q (_root_.Ideal.Quotient.mk I _root_.Polynomial.X)).val = z) ∧\n    (∃ b : _root_.Module.Basis (_root_.Fin 2) R ↥D, (b 0).val = 1 ∧ (b 1).val = z)) ∧\n  (letI : _root_.Group (_root_.BinaryWreathTower 0) :=\n      _root_.inferInstanceAs (_root_.Group (_root_.IteratedWreathProduct\n        (_root_.Multiplicative (_root_.ZMod 2)) 0));\n    letI : _root_.Fintype (_root_.BinaryWreathTower 0) :=\n      _root_.inferInstanceAs (_root_.Fintype _root_.PUnit);\n    _root_.Module.finrank R\n      ↥(_root_.WreathGeneratedAlgebra (R := R) (H := _root_.BinaryWreathTower 0)) = 2)",
+        "value": null,
+        "source": "article",
+        "sourceReason": "Ian Xiao’s §2, p. 4, immediately after Corollary 5 gives the separate trivial-group boundary over every nonzero commutative ring with identity. The owner clarification in input.request selects this coefficient-ring endpoint and uses the actual subalgebra generated by the right copy and the swap orbit sum. The cyclic group algebra is identified by the wreath projection, and the quadratic quotient sends the class of T to the swap sum. [Article](https://raw.githubusercontent.com/Alphabeta-Math/wreath-one-step-presentation-lean/a8b0f80b5ff6f2b396350995639dec4b47042dcb/english/wreath-one-step-presentation.pdf#page=4)\n\nThe supplied defect-report URL redirected to the Im–Oğuz v2 abstract. A standalone report was unavailable, and the repository’s source notes supply no correction to this endpoint. [Defect-report URL](https://arxiv.org/abs/2106.07776v2/prerequisite-omissions-and-potential-defects)",
+        "artifacts": [
+          "/home/lazyinspirit/Projects/wreath-one-step-presentation-lean/evidence/agent-work/translator-fbec078a-cd8b-4903-b478-31e60f34fbc3/EndpointCheck.lean",
+          "/home/lazyinspirit/Projects/wreath-one-step-presentation-lean/evidence/agent-work/translator-fbec078a-cd8b-4903-b478-31e60f34fbc3/proposal.json"
+        ]
+      },
+      "translationSha256": "039eb728495ab5f99d95a2dabe2ab636cc33cf58fd69df9f8ad6206878d60684",
+      "reviews": [
+        {
+          "role": "reviewer-1",
+          "path": "evidence/reviewer-1-2686622e-f8e2-4763-9f47-91d5f4557383.json",
+          "sha256": "25c16f9f5b67602d280e5c1f86bf8e5f0c892757db1b468b3e60826330598fad",
+          "accept": true
+        },
+        {
+          "role": "reviewer-2",
+          "path": "evidence/reviewer-2-d57bfcdd-ebe5-494f-b400-4ebbd8d22a62.json",
+          "sha256": "ac7b3c4f2862214e05960553c470015773d7c240d9798dc252b1352d81bc05b8",
+          "accept": true
+        },
+        {
+          "role": "reviewer-3",
+          "path": "evidence/reviewer-3-d7eacd71-1fb5-4e0b-a2ab-0c56a3d643aa.json",
+          "sha256": "580cdbab20fb7145fa798d954d1868163edb0b78fddb2a33e4452f5623effe37",
+          "accept": true
+        }
+      ]
+    },
+    {
+      "id": "WreathGeneratorDiagramRealization",
+      "translation": {
+        "type": "∀ {R H : Type*} [_root_.CommRing R] [_root_.Nontrivial R]\n    [_root_.Group H] [_root_.Fintype H] [_root_.Nontrivial H],\n  let G := _root_.RegularWreathProduct H (_root_.Multiplicative (_root_.ZMod 2))\n  let coord := (_root_.BinaryWreathCoordinates (H := H)).1\n  let left : H →* G :=\n    { toFun := fun h => coord (h, 1, 0)\n      map_one' := by\n        change coord (1, 1, 0) = 1\n        apply _root_.mul_right_cancel (b := coord (1, 1, 0))\n        simpa only [_root_.one_mul] using\n          (_root_.BinaryWreathCoordinates (H := H)).2.1 1 1 1 1 0\n      map_mul' := by\n        intro h k\n        simpa only [_root_.one_mul] using\n          ((_root_.BinaryWreathCoordinates (H := H)).2.1 h 1 k 1 0).symm }\n  let right := fun h : H => coord (1, h, 0)\n  let swap := coord (1, 1, 1)\n  let conjugate := fun h : H => left h * swap * (left h)⁻¹\n  let orbit := @_root_.Finset.image H G (_root_.Classical.decEq G)\n    conjugate _root_.Finset.univ\n  (∀ h : H, conjugate h = swap ↔ h = 1) ∧\n  _root_.Finset.sum orbit (fun g => _root_.MonoidAlgebra.single g (1 : R)) =\n    _root_.RootSwapOrbitSum (R := R) (H := H) ∧\n  (∀ h k : H, _root_.Commute (left h) (right k)) ∧\n  (let L := _root_.MonoidHom.range left\n   let U : _root_.Subgroup G := ⊤\n   let T : _root_.Subgroup G := ⊥\n   letI : _root_.Finite L :=\n     _root_.Finite.of_surjective (_root_.MonoidHom.rangeRestrict left)\n       (_root_.MonoidHom.rangeRestrict_surjective left)\n   let incl : _root_.MackeyDiagrams.ConjEmbedding L U :=\n     _root_.MackeyDiagrams.ConjEmbedding.ofConjugator (1 : G)\n       (fun _ => _root_.Subgroup.mem_top _)\n   let j : _root_.MackeyDiagrams.ConjEmbedding T L :=\n     _root_.MackeyDiagrams.ConjEmbedding.ofConjugator (1 : G) (by\n       intro t\n       have ht : (t : G) = 1 := _root_.Subgroup.mem_bot.mp t.property\n       simp [ht])\n   let finiteIndex :\n       _root_.Subgroup.FiniteIndex\n         (_root_.MonoidHom.range (_root_.MackeyDiagrams.ConjEmbedding.toHom j)) :=\n     _root_.Subgroup.finiteIndex_of_finite\n   let strand := _root_.MackeyDiagrams.Word.up incl\n   let up := _root_.MackeyDiagrams.Word.up j\n   let down := _root_.MackeyDiagrams.Word.down j\n   let label : U := ⟨swap, _root_.Subgroup.mem_top _⟩\n   let dot : _root_.MackeyDiagrams.Dot (_root_.MackeyDiagrams.ConjEmbedding.comp incl j)\n       (_root_.MackeyDiagrams.ConjEmbedding.comp incl j) :=\n     { element := label\n       intertwines := by\n         intro t\n         have ht : t = 1 := _root_.Subtype.ext (_root_.Subgroup.mem_bot.mp t.property)\n         simp only [ht, _root_.map_one, _root_.one_mul, _root_.mul_one] }\n   let cup := _root_.MackeyDiagrams.Diagram.horizontal\n     (_root_.MackeyDiagrams.Diagram.id strand)\n     (_root_.MackeyDiagrams.Diagram.reverseCup (R := _root_.Complex) j finiteIndex)\n   let merge := _root_.MackeyDiagrams.Diagram.horizontal\n     (_root_.MackeyDiagrams.Diagram.mergeUp (R := _root_.Complex) incl j)\n     (_root_.MackeyDiagrams.Diagram.id down)\n   let dotStep := _root_.MackeyDiagrams.Diagram.horizontal\n     (_root_.MackeyDiagrams.Diagram.upDot (R := _root_.Complex) dot)\n     (_root_.MackeyDiagrams.Diagram.id down)\n   let split := _root_.MackeyDiagrams.Diagram.horizontal\n     (_root_.MackeyDiagrams.Diagram.splitUp (R := _root_.Complex) incl j)\n     (_root_.MackeyDiagrams.Diagram.id down)\n   let cap := _root_.MackeyDiagrams.Diagram.horizontal\n     (_root_.MackeyDiagrams.Diagram.id strand)\n     (_root_.MackeyDiagrams.Diagram.multiplicationCap (R := _root_.Complex) j)\n   let d : _root_.MackeyDiagrams.Diagram _root_.Complex strand strand :=\n     _root_.MackeyDiagrams.Diagram.vertical\n       (_root_.MackeyDiagrams.Diagram.insertRightUnit strand)\n       (_root_.MackeyDiagrams.Diagram.vertical cup\n         (_root_.MackeyDiagrams.Diagram.vertical\n           (_root_.MackeyDiagrams.Diagram.unassociate strand up down)\n           (_root_.MackeyDiagrams.Diagram.vertical merge\n             (_root_.MackeyDiagrams.Diagram.vertical dotStep\n               (_root_.MackeyDiagrams.Diagram.vertical split\n                 (_root_.MackeyDiagrams.Diagram.vertical\n                   (_root_.MackeyDiagrams.Diagram.associate strand up down)\n                   (_root_.MackeyDiagrams.Diagram.vertical cap\n                     (_root_.MackeyDiagrams.Diagram.rightUnit strand))))))))\n   let transport := _root_.MonoidAlgebra.domCongr _root_.Complex _root_.Complex\n     (_root_.Subgroup.topEquiv (G := G))\n   let z := _root_.RootSwapOrbitSum (R := _root_.Complex) (H := H)\n   (∀ x : _root_.MonoidAlgebra _root_.Complex U,\n     _root_.MackeyDiagrams.Biset.Hom.toLinearMap (_root_.MackeyDiagrams.Diagram.eval d)\n       (_root_.MonoidAlgebra.coeff x) =\n       _root_.MonoidAlgebra.coeff (x * transport.symm z)) ∧\n   (∀ h : H, ∃ t : _root_.MackeyDiagrams.Dot incl incl,\n     (_root_.MackeyDiagrams.Dot.element t : G) = right h ∧\n     ∀ x : _root_.MonoidAlgebra _root_.Complex U,\n       _root_.MackeyDiagrams.Biset.Hom.toLinearMap\n         (_root_.MackeyDiagrams.Diagram.eval\n           (_root_.MackeyDiagrams.Diagram.upDot (R := _root_.Complex) t))\n         (_root_.MonoidAlgebra.coeff x) =\n         _root_.MonoidAlgebra.coeff\n           (x * transport.symm (_root_.MonoidAlgebra.single (right h) (1 : _root_.Complex)))) ∧\n   (∃ h : H, ¬ ∃ t : _root_.MackeyDiagrams.Dot incl incl,\n     (_root_.MackeyDiagrams.Dot.element t : G) = coord (h, h⁻¹, 1)))",
+        "value": null,
+        "source": "article",
+        "sourceReason": "Ian Xiao’s pinned English article gives the selected generator realization in §3, p. 4, with the group and coefficient conventions in §1, p. 1. The free-orbit sum and branch commutation use the general coefficient-ring setting, and diagram evaluation uses complex coefficients and right multiplication. The composite uses the reverse cup, merge, root-swap dot at the trivial boundary, split, and multiplication cap from the cited orbit construction in Proposition 3.3, numbered Proposition 3.7 in the current diagram paper. [One-step article](https://raw.githubusercontent.com/Alphabeta-Math/wreath-one-step-presentation-lean/a8b0f80b5ff6f2b396350995639dec4b47042dcb/english/wreath-one-step-presentation.pdf#page=4) [Diagram paper](https://getcurious.cc/downloads/mackey-bimodules.pdf#page=16)\n\nThe source-scope clarification in input.request fixes D as the subalgebra generated by the right branch and the swap orbit sum, following the concrete generator definition in Im–Oğuz §4.3. [Im–Oğuz, p. 17](https://arxiv.org/pdf/2106.07776v2#page=17)\n\nThe supplied defect-report URL redirected to the Im–Oğuz v2 abstract. The standalone report and any correction for this exact endpoint were unavailable at that address. [Defect-report URL](https://arxiv.org/abs/2106.07776v2/prerequisite-omissions-and-potential-defects)",
+        "artifacts": [
+          "/home/lazyinspirit/Projects/wreath-one-step-presentation-lean/evidence/agent-work/translator-ea19385c-1d4f-44e4-bd83-2bd2958a7d43/EndpointCheck.lean",
+          "/home/lazyinspirit/Projects/wreath-one-step-presentation-lean/evidence/agent-work/translator-ea19385c-1d4f-44e4-bd83-2bd2958a7d43/proposal.json"
+        ]
+      },
+      "translationSha256": "aac0c91668d28e9af8f52ac5e11e40f741a8e7e41ced49e84524433836aff151",
+      "reviews": [
+        {
+          "role": "reviewer-1",
+          "path": "evidence/reviewer-1-ac07f8d7-d634-433a-9391-94320796a66d.json",
+          "sha256": "2ddb3d0e26e6894ebcdcba5e30f12703a34b1a4d9c057837b7621c25491a0220",
+          "accept": true
+        },
+        {
+          "role": "reviewer-2",
+          "path": "evidence/reviewer-2-66091f2c-60e6-46ab-997d-d0e1ccd785a6.json",
+          "sha256": "93f94c922c34054cda39ca948ed3d5204774a81ef5be8e4900bbe323dedc83a9",
+          "accept": true
+        },
+        {
+          "role": "reviewer-3",
+          "path": "evidence/reviewer-3-621e751e-244d-43ae-b9dd-c644f46286bf.json",
+          "sha256": "f990b2dad3235a6e91ecb9df91b5e075fff674884484f53534edfd9a39d5236d",
+          "accept": true
+        }
+      ]
+    },
+    {
+      "id": "RightMultiplicationAntihomomorphism",
+      "translation": {
+        "type": "∀ {R H : Type*} [CommRing R] [Nontrivial R] [Group H] [Fintype H] [Nontrivial H],\n  let G := RegularWreathProduct H (Multiplicative (ZMod 2))\n  let A := MonoidAlgebra R G\n  let rightMul := fun a : A => RingEquiv.moduleEndSelf (R := A) (MulOpposite.op a)\n  (∀ a x : A, rightMul a x = x * a) ∧\n  (∀ a b : A, LinearMap.comp (rightMul b) (rightMul a) = rightMul (a * b)) ∧\n  (∀ (K : Subgroup G) (i : MackeyDiagrams.ConjEmbedding K (⊤ : Subgroup G)),\n    let w := MackeyDiagrams.Word.up i\n    let B := MonoidAlgebra Complex (⊤ : Subgroup G)\n    let applyDiagram := fun (d : MackeyDiagrams.Diagram Complex w w) (x : B) =>\n      MackeyDiagrams.Biset.Hom.toLinearMap (MackeyDiagrams.Diagram.eval d)\n        (MonoidAlgebra.coeff x)\n    ∀ (a b : B) (d e : MackeyDiagrams.Diagram Complex w w),\n      (∀ x : B, applyDiagram d x = MonoidAlgebra.coeff (x * a)) →\n      (∀ x : B, applyDiagram e x = MonoidAlgebra.coeff (x * b)) →\n      ∀ x : B,\n        applyDiagram (MackeyDiagrams.Diagram.vertical d e) x =\n          MonoidAlgebra.coeff (x * (a * b)))",
+        "value": null,
+        "source": "article",
+        "sourceReason": "Ian Xiao, A one-step wreath algebra: integral presentation and modular kernel, §3, p. 4, first paragraph. The owner’s source-scope clarification in input.request selects the pinned English article for this endpoint. The regular endomorphisms use R[G], and the diagram clause uses the complex induction strand, representing G by its top subgroup. The supplied defect-report URL redirects to the Im–Oğuz arXiv abstract. The report was inaccessible, and the repository’s source notes give no correction to Xiao’s composition statement. https://raw.githubusercontent.com/Alphabeta-Math/wreath-one-step-presentation-lean/a8b0f80b5ff6f2b396350995639dec4b47042dcb/english/wreath-one-step-presentation.pdf#page=4",
+        "artifacts": [
+          "/home/lazyinspirit/Projects/wreath-one-step-presentation-lean/evidence/agent-work/translator-e1eec8e6-a43d-40b7-b897-258971f57755/EndpointCheck.lean",
+          "/home/lazyinspirit/Projects/wreath-one-step-presentation-lean/evidence/agent-work/translator-e1eec8e6-a43d-40b7-b897-258971f57755/proposal.json"
+        ]
+      },
+      "translationSha256": "096bb1329a86d2f6c64f3a9e7bee214442c41f600e2417f6d05393f4361bb3f7",
+      "reviews": [
+        {
+          "role": "reviewer-1",
+          "path": "evidence/reviewer-1-0522d1e4-b6d2-436e-8d6f-548b7431fa68.json",
+          "sha256": "520eb39d02882be2161e369a64d6ca546d3fd457da234d244d358ea13400efb8",
+          "accept": true
+        },
+        {
+          "role": "reviewer-2",
+          "path": "evidence/reviewer-2-7b34e6aa-a372-43ef-aa9c-89463489d70a.json",
+          "sha256": "aad8fbb24ede87ea587b96edd99cb29cbc5ef78d98171432de79492dbaad59e5",
+          "accept": true
+        },
+        {
+          "role": "reviewer-3",
+          "path": "evidence/reviewer-3-f28088a5-c62b-4f67-9904-984970b32383.json",
+          "sha256": "738dd2b975bf41a31def3724354c297db837e84779ef7787eba9e0563d4a4998",
+          "accept": true
+        }
+      ]
+    }
+  ],
+  "acceptedEndpointCount": 24,
+  "matchingAcceptDecisionCount": 72,
+  "modelInvocationLog": {
+    "path": "evidence/step3-reviewer-model-invocations.jsonl",
+    "sha256": "12d56ef8e365bdf710fac55f5754dd9dc1f5c60a734424e5d712fe5c53243149",
+    "reviewerStartCount": 75,
+    "reviewerEndCount": 75
+  },
+  "invalidResponsesExcluded": [
+    "evidence/reviewer-2-6df36bee-6c32-43e4-bee7-f457199a8f2c.json"
+  ],
+  "limitations": [
+    "Reviews assess source-to-Lean statements, hypotheses, conclusions and definitions, not mathematical proof steps.",
+    "Step 4 proof authoring, compilation, allowed-axiom audits and final graph verification remain pending at this checkpoint.",
+    "This index grants no proof credit and does not modify native state."
+  ]
+}

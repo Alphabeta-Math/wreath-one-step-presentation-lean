@@ -1,0 +1,10 @@
+{
+  "type": "∀ {R H : Type*} [CommRing R] [Nontrivial R] [Group H] [Fintype H] [Nontrivial H],\n  let G := RegularWreathProduct H (Multiplicative (ZMod 2))\n  let A := MonoidAlgebra R G\n  let rightMul := fun a : A => RingEquiv.moduleEndSelf (R := A) (MulOpposite.op a)\n  (∀ a x : A, rightMul a x = x * a) ∧\n  (∀ a b : A, LinearMap.comp (rightMul b) (rightMul a) = rightMul (a * b)) ∧\n  (∀ (K : Subgroup G) (i : MackeyDiagrams.ConjEmbedding K (⊤ : Subgroup G)),\n    let w := MackeyDiagrams.Word.up i\n    let B := MonoidAlgebra Complex (⊤ : Subgroup G)\n    let applyDiagram := fun (d : MackeyDiagrams.Diagram Complex w w) (x : B) =>\n      MackeyDiagrams.Biset.Hom.toLinearMap (MackeyDiagrams.Diagram.eval d)\n        (MonoidAlgebra.coeff x)\n    ∀ (a b : B) (d e : MackeyDiagrams.Diagram Complex w w),\n      (∀ x : B, applyDiagram d x = MonoidAlgebra.coeff (x * a)) →\n      (∀ x : B, applyDiagram e x = MonoidAlgebra.coeff (x * b)) →\n      ∀ x : B,\n        applyDiagram (MackeyDiagrams.Diagram.vertical d e) x =\n          MonoidAlgebra.coeff (x * (a * b)))",
+  "value": null,
+  "source": "article",
+  "sourceReason": "Ian Xiao, A one-step wreath algebra: integral presentation and modular kernel, §3, p. 4, first paragraph. The owner’s source-scope clarification in input.request selects the pinned English article for this endpoint. The regular endomorphisms use R[G], and the diagram clause uses the complex induction strand, representing G by its top subgroup. The supplied defect-report URL redirects to the Im–Oğuz arXiv abstract. The report was inaccessible, and the repository’s source notes give no correction to Xiao’s composition statement. https://raw.githubusercontent.com/Alphabeta-Math/wreath-one-step-presentation-lean/a8b0f80b5ff6f2b396350995639dec4b47042dcb/english/wreath-one-step-presentation.pdf#page=4",
+  "artifacts": [
+    "/home/lazyinspirit/Projects/wreath-one-step-presentation-lean/evidence/agent-work/translator-e1eec8e6-a43d-40b7-b897-258971f57755/EndpointCheck.lean",
+    "/home/lazyinspirit/Projects/wreath-one-step-presentation-lean/evidence/agent-work/translator-e1eec8e6-a43d-40b7-b897-258971f57755/proposal.json"
+  ]
+}

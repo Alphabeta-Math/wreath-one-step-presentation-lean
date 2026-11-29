@@ -1,0 +1,34 @@
+{
+  "source_sha256": "1f0ce71011e739941d016ba9d43883844b888a6d5bfc50fa8929be46342c083c",
+  "commands": [
+    [
+      "bash",
+      "/home/lazyinspirit/Projects/workflow-engines/tools/lean-workflow/compile-with-slot.sh",
+      "/run/user/1000/leanworkflow-2accf0ced4c8a57e.compile.lock",
+      "/home/lazyinspirit/.elan/toolchains/leanprover--lean4---v4.36.0-rc2/bin/lean",
+      "-j1",
+      "-o",
+      ".lake/build/lib/lean/WreathPresentation/CentralMonicDivision.olean",
+      "WreathPresentation/CentralMonicDivision.lean"
+    ],
+    [
+      "bash",
+      "/home/lazyinspirit/Projects/workflow-engines/tools/lean-workflow/compile-with-slot.sh",
+      "/run/user/1000/leanworkflow-2accf0ced4c8a57e.compile.lock",
+      "/home/lazyinspirit/.elan/toolchains/leanprover--lean4---v4.36.0-rc2/bin/lean",
+      "-j1",
+      "evidence/CentralMonicDivision-axioms.lean"
+    ]
+  ],
+  "build": {
+    "code": 0,
+    "output": ""
+  },
+  "axioms": {
+    "code": 0,
+    "output": "'CentralMonicDivision' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+  },
+  "ok": true,
+  "workspace_sha256": "16a3b218f111e1e2a3cec66f44f639b1244ac65f524f1d70bcae0d785826ffba",
+  "olean_sha256": "2ce4ddffbbf5aad669738bedef7484761df2c296d3d6bcda4a37877c7305e2f9"
+}

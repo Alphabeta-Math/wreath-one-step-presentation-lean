@@ -1,0 +1,34 @@
+{
+  "source_sha256": "4cc5fc46267a178017f6ab6a0034f7c67f65008f3ec85d1573322ba0b3bf3112",
+  "commands": [
+    [
+      "bash",
+      "/home/lazyinspirit/Projects/workflow-engines/tools/lean-workflow/compile-with-slot.sh",
+      "/run/user/1000/leanworkflow-2accf0ced4c8a57e.compile.lock",
+      "/home/lazyinspirit/.elan/toolchains/leanprover--lean4---v4.36.0-rc2/bin/lean",
+      "-j1",
+      "-o",
+      ".lake/build/lib/lean/WreathPresentation/CentralPolynomialEvaluation.olean",
+      "WreathPresentation/CentralPolynomialEvaluation.lean"
+    ],
+    [
+      "bash",
+      "/home/lazyinspirit/Projects/workflow-engines/tools/lean-workflow/compile-with-slot.sh",
+      "/run/user/1000/leanworkflow-2accf0ced4c8a57e.compile.lock",
+      "/home/lazyinspirit/.elan/toolchains/leanprover--lean4---v4.36.0-rc2/bin/lean",
+      "-j1",
+      "evidence/CentralPolynomialEvaluation-axioms.lean"
+    ]
+  ],
+  "build": {
+    "code": 0,
+    "output": ""
+  },
+  "axioms": {
+    "code": 0,
+    "output": "'CentralPolynomialEvaluation' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+  },
+  "ok": true,
+  "workspace_sha256": "16a3b218f111e1e2a3cec66f44f639b1244ac65f524f1d70bcae0d785826ffba",
+  "olean_sha256": "4ed8b44e131481a90318d0f0e39dfc08a4f051c012e37682f30082dceeb2aea7"
+}

@@ -1,0 +1,533 @@
+{
+  "BinaryWreathCoordinates": {
+    "checks": {
+      "source": true,
+      "object": true,
+      "workspace": true,
+      "build": true,
+      "axioms": true,
+      "reviewed": true
+    },
+    "proofHash": "fecc6cad2d757cb2af66fc00930e103fac87bb8947be7eeaa18697394cacc281",
+    "ax": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "imports": [
+      "Mathlib.Data.ZMod.Basic",
+      "Mathlib.GroupTheory.RegularWreathProduct"
+    ]
+  },
+  "RootSwapOrbitSum": {
+    "checks": {
+      "source": true,
+      "object": true,
+      "workspace": true,
+      "build": true,
+      "axioms": true,
+      "reviewed": true
+    },
+    "proofHash": "0f0b7e2a941af24372ffee61ca68216ceb74b8357bd4b5a74593f4bdb25e5102",
+    "ax": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "imports": [
+      "Mathlib.Algebra.MonoidAlgebra.Defs",
+      "WreathPresentation.BinaryWreathCoordinates"
+    ]
+  },
+  "WreathCommutatorSum": {
+    "checks": {
+      "source": true,
+      "object": true,
+      "workspace": true,
+      "build": true,
+      "axioms": true,
+      "reviewed": true
+    },
+    "proofHash": "a4ec43ccfd91220d9259d3a6140afbb7e2ec1553033f27344db2fe4b742d88e0",
+    "ax": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "imports": [
+      "Mathlib.Algebra.MonoidAlgebra.Defs"
+    ]
+  },
+  "WreathGeneratedAlgebra": {
+    "checks": {
+      "source": true,
+      "object": true,
+      "workspace": true,
+      "build": true,
+      "axioms": true,
+      "reviewed": true
+    },
+    "proofHash": "a974108b9513cc0e59a10f8d3abb31b8b76c7ae485aa7d51598f24ca563db658",
+    "ax": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "imports": [
+      "Mathlib.Algebra.Algebra.Subalgebra.Lattice",
+      "Mathlib.Algebra.MonoidAlgebra.Basic",
+      "WreathPresentation.RootSwapOrbitSum"
+    ]
+  },
+  "WreathNormalFormMap": {
+    "checks": {
+      "source": true,
+      "object": true,
+      "workspace": true,
+      "build": true,
+      "axioms": true,
+      "reviewed": true
+    },
+    "proofHash": "5dd6c9ca44dabdb936c88c1cc7f28adc59ea9282f3f5c9e18b944b1f45ceb7b3",
+    "ax": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "imports": [
+      "Mathlib.Algebra.MonoidAlgebra.Basic",
+      "Mathlib.LinearAlgebra.Prod",
+      "WreathPresentation.RootSwapOrbitSum"
+    ]
+  },
+  "WreathConjugacyClassSum": {
+    "checks": {
+      "source": true,
+      "object": true,
+      "workspace": true,
+      "build": true,
+      "axioms": true,
+      "reviewed": true
+    },
+    "proofHash": "a90d2d5b513b2a5ce70eec39d654682b3fd3d38eedf2cf7894d2576faee32c2d",
+    "ax": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "imports": [
+      "Mathlib.Algebra.Group.Conj",
+      "Mathlib.Algebra.MonoidAlgebra.Basic",
+      "Mathlib.GroupTheory.Subgroup.Centralizer",
+      "Mathlib.SetTheory.Cardinal.NatCard"
+    ]
+  },
+  "BinaryWreathTower": {
+    "checks": {
+      "source": true,
+      "object": true,
+      "workspace": true,
+      "build": true,
+      "axioms": true,
+      "reviewed": true
+    },
+    "proofHash": "f7f8e9cf43decc9bc9ac8bcc37c630bd04b0aa595ffdf6d7c67fb5687debf2dc",
+    "ax": [],
+    "imports": [
+      "Mathlib.Data.ZMod.Basic",
+      "Mathlib.GroupTheory.RegularWreathProduct"
+    ]
+  },
+  "InductionFiniteOrbitBasis": {
+    "checks": {
+      "source": true,
+      "object": true,
+      "workspace": true,
+      "build": true,
+      "axioms": true,
+      "reviewed": true
+    },
+    "proofHash": "83160b38d67fdedbf71c825861a77b6726f566123e6263b399e0b9361f718008",
+    "ax": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "imports": [
+      "Proofs.InductionBimoduleOrbitSumBasis"
+    ]
+  },
+  "CentralityCubicRelationAndCoefficients": {
+    "checks": {
+      "source": true,
+      "object": true,
+      "workspace": true,
+      "build": true,
+      "axioms": true,
+      "reviewed": true
+    },
+    "proofHash": "3b4a1fe6a756cbb0bd355cbab0aa41268d595d2fe3a3f587acb8dbc3e5a44d26",
+    "ax": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "imports": [
+      "WreathPresentation.SwapSummandConjugation",
+      "WreathPresentation.SquareExpansionAndConjugationFibres",
+      "WreathPresentation.WreathNormalFormMap",
+      "WreathPresentation.WreathCommutatorSum",
+      "WreathPresentation.WreathConjugacyClassSum",
+      "WreathPresentation.BinaryWreathCoordinates"
+    ]
+  },
+  "SwapSummandConjugation": {
+    "checks": {
+      "source": true,
+      "object": true,
+      "workspace": true,
+      "build": true,
+      "axioms": true,
+      "reviewed": true
+    },
+    "proofHash": "d5619ed8c89bcaff338ef9089a058138f7a021da9ff1f0e40909da3bf628947e",
+    "ax": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "imports": [
+      "WreathPresentation.RootSwapOrbitSum",
+      "WreathPresentation.BinaryWreathCoordinates"
+    ]
+  },
+  "SquareExpansionAndConjugationFibres": {
+    "checks": {
+      "source": true,
+      "object": true,
+      "workspace": true,
+      "build": true,
+      "axioms": true,
+      "reviewed": true
+    },
+    "proofHash": "bc9073b8f51fbeb1c65b8548254e85499f054f5c53775344ee2c91521b6f96c5",
+    "ax": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "imports": [
+      "WreathPresentation.RootSwapOrbitSum",
+      "WreathPresentation.WreathConjugacyClassSum",
+      "WreathPresentation.WreathNormalFormMap",
+      "WreathPresentation.BinaryWreathCoordinates"
+    ]
+  },
+  "CubicCoefficientCount": {
+    "checks": {
+      "source": true,
+      "object": true,
+      "workspace": true,
+      "build": true,
+      "axioms": true,
+      "reviewed": true
+    },
+    "proofHash": "eefe6dad817379c6a75691b99975db53cbfc027fb8e194b5763b3e580f6326ca",
+    "ax": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "imports": [
+      "WreathPresentation.SquareExpansionAndConjugationFibres",
+      "WreathPresentation.RootSwapOrbitSum",
+      "WreathPresentation.WreathCommutatorSum",
+      "WreathPresentation.WreathNormalFormMap",
+      "WreathPresentation.BinaryWreathCoordinates"
+    ]
+  },
+  "ClassSumAnnihilators": {
+    "checks": {
+      "source": true,
+      "object": true,
+      "workspace": true,
+      "build": true,
+      "axioms": true,
+      "reviewed": true
+    },
+    "proofHash": "be8a280b8d1bb63711364359e0909d632ac803fd9c57ad5721136684a3d3bb57",
+    "ax": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "imports": [
+      "Mathlib.GroupTheory.GroupAction.Quotient",
+      "WreathPresentation.InverseClassSumProduct",
+      "WreathPresentation.WreathConjugacyClassSum"
+    ]
+  },
+  "InverseClassSumProduct": {
+    "checks": {
+      "source": true,
+      "object": true,
+      "workspace": true,
+      "build": true,
+      "axioms": true,
+      "reviewed": true
+    },
+    "proofHash": "704bf866f76f24acdf1d440d1c7d5e7a11ea42597b1a1fa56a183fcdb2a6b410",
+    "ax": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "imports": [
+      "WreathPresentation.WreathConjugacyClassSum"
+    ]
+  },
+  "ExactNormalFormKernel": {
+    "checks": {
+      "source": true,
+      "object": true,
+      "workspace": true,
+      "build": true,
+      "axioms": true,
+      "reviewed": true
+    },
+    "proofHash": "6b2a05b37b9e840981b17edb4eb10c89bf9c4c5601dbe24fe88335e80ffd912d",
+    "ax": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "imports": [
+      "WreathPresentation.CentralityCubicRelationAndCoefficients",
+      "WreathPresentation.ClassSumAnnihilators",
+      "WreathPresentation.ScalarTorsionKernelWitness",
+      "WreathPresentation.WreathNormalFormMap",
+      "WreathPresentation.WreathGeneratedAlgebra",
+      "WreathPresentation.WreathConjugacyClassSum",
+      "WreathPresentation.BinaryWreathCoordinates"
+    ]
+  },
+  "ScalarTorsionKernelWitness": {
+    "checks": {
+      "source": true,
+      "object": true,
+      "workspace": true,
+      "build": true,
+      "axioms": true,
+      "reviewed": true
+    },
+    "proofHash": "efefbf9631cc4ed0594b8b8cc935cbdaf872251eabaea28882cc9ff8893977a6",
+    "ax": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "imports": [
+      "WreathPresentation.CentralityCubicRelationAndCoefficients",
+      "WreathPresentation.WreathNormalFormMap",
+      "WreathPresentation.WreathConjugacyClassSum",
+      "WreathPresentation.BinaryWreathCoordinates"
+    ]
+  },
+  "CentralPolynomialEvaluation": {
+    "checks": {
+      "source": true,
+      "object": true,
+      "workspace": true,
+      "build": true,
+      "axioms": true,
+      "reviewed": true
+    },
+    "proofHash": "4cc5fc46267a178017f6ab6a0034f7c67f65008f3ec85d1573322ba0b3bf3112",
+    "ax": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "imports": [
+      "Mathlib.Algebra.Polynomial.Eval.Defs",
+      "Mathlib.Algebra.Polynomial.Monic",
+      "Mathlib.RingTheory.TwoSidedIdeal.Operations",
+      "WreathPresentation.CentralityCubicRelationAndCoefficients",
+      "WreathPresentation.RootSwapOrbitSum",
+      "WreathPresentation.WreathCommutatorSum"
+    ]
+  },
+  "PresentationAndExactModularObstruction": {
+    "checks": {
+      "source": true,
+      "object": true,
+      "workspace": true,
+      "build": true,
+      "axioms": true,
+      "reviewed": true
+    },
+    "proofHash": "b18362847ff6f1a012de709178684517476283ef6044683dceafd169f20c2427",
+    "ax": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "imports": [
+      "Mathlib.LinearAlgebra.Basis.Prod",
+      "Mathlib.LinearAlgebra.Dimension.StrongRankCondition",
+      "Mathlib.LinearAlgebra.FreeModule.StrongRankCondition",
+      "Mathlib.RingTheory.Congruence.Hom",
+      "WreathPresentation.ExactNormalFormKernel",
+      "WreathPresentation.CentralPolynomialEvaluation",
+      "WreathPresentation.CentralMonicDivision",
+      "WreathPresentation.WreathGeneratedAlgebra",
+      "WreathPresentation.WreathConjugacyClassSum",
+      "WreathPresentation.WreathCommutatorSum",
+      "WreathPresentation.CentralityCubicRelationAndCoefficients",
+      "WreathPresentation.WreathNormalFormMap"
+    ]
+  },
+  "CentralMonicDivision": {
+    "checks": {
+      "source": true,
+      "object": true,
+      "workspace": true,
+      "build": true,
+      "axioms": true,
+      "reviewed": true
+    },
+    "proofHash": "1f0ce71011e739941d016ba9d43883844b888a6d5bfc50fa8929be46342c083c",
+    "ax": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "imports": [
+      "Mathlib.Algebra.Polynomial.Div",
+      "WreathPresentation.CentralPolynomialEvaluation",
+      "WreathPresentation.WreathCommutatorSum"
+    ]
+  },
+  "PowersIntegralAndFieldCoefficients": {
+    "checks": {
+      "source": true,
+      "object": true,
+      "workspace": true,
+      "build": true,
+      "axioms": true,
+      "reviewed": true
+    },
+    "proofHash": "675f129f9f463bdca5cd6a90a17114db7d0a6c431c167f2b56b42fadfca4e8f8",
+    "ax": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "imports": [
+      "WreathPresentation.CentralityCubicRelationAndCoefficients",
+      "WreathPresentation.PresentationAndExactModularObstruction",
+      "WreathPresentation.ScalarTorsionKernelWitness",
+      "WreathPresentation.FreeRootSwapOrbit",
+      "WreathPresentation.BinaryWreathTower",
+      "WreathPresentation.RootSwapOrbitSum",
+      "WreathPresentation.WreathCommutatorSum",
+      "WreathPresentation.WreathGeneratedAlgebra",
+      "WreathPresentation.WreathNormalFormMap"
+    ]
+  },
+  "FreeRootSwapOrbit": {
+    "checks": {
+      "source": true,
+      "object": true,
+      "workspace": true,
+      "build": true,
+      "axioms": true,
+      "reviewed": true
+    },
+    "proofHash": "a4022215a1013ce7bccdc3e2bbc196789881f523b11b0895df54325d678797a4",
+    "ax": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "imports": [
+      "Mathlib.Basic.Complex.Basic",
+      "WreathPresentation.RootSwapOrbitSum",
+      "WreathPresentation.BinaryWreathTower",
+      "WreathPresentation.WreathGeneratedAlgebra",
+      "WreathPresentation.BinaryWreathCoordinates"
+    ]
+  },
+  "TrivialGroupBoundary": {
+    "checks": {
+      "source": true,
+      "object": true,
+      "workspace": true,
+      "build": true,
+      "axioms": true,
+      "reviewed": true
+    },
+    "proofHash": "d7db9e18733d6bfa4119737d904589fe023988eb132d893dde5d75db88639e77",
+    "ax": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "imports": [
+      "Mathlib.Algebra.Polynomial.Div",
+      "Mathlib.LinearAlgebra.Dimension.StrongRankCondition",
+      "Mathlib.LinearAlgebra.FreeModule.StrongRankCondition",
+      "WreathPresentation.RootSwapOrbitSum",
+      "WreathPresentation.WreathGeneratedAlgebra",
+      "WreathPresentation.BinaryWreathTower"
+    ]
+  },
+  "WreathGeneratorDiagramRealization": {
+    "checks": {
+      "source": true,
+      "object": true,
+      "workspace": true,
+      "build": true,
+      "axioms": true,
+      "reviewed": true
+    },
+    "proofHash": "1347d68654bdf9bf9c20ee747028216f53ecc8a43f152ada3b157d5dc73ada50",
+    "ax": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "imports": [
+      "Proofs.FiniteOrbitSumDiagram",
+      "Proofs.GroupElementDotCriterion",
+      "WreathPresentation.FreeRootSwapOrbit",
+      "WreathPresentation.RootSwapOrbitSum",
+      "WreathPresentation.InductionFiniteOrbitBasis",
+      "WreathPresentation.BinaryWreathCoordinates"
+    ]
+  },
+  "RightMultiplicationAntihomomorphism": {
+    "checks": {
+      "source": true,
+      "object": true,
+      "workspace": true,
+      "build": true,
+      "axioms": true,
+      "reviewed": true
+    },
+    "proofHash": "df43a0af78122f37ac8b062eda2a520a25d438bc0784b0d6225439fbee7ee8d6",
+    "ax": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "imports": [
+      "Mathlib.Algebra.Module.LinearMap.End",
+      "Mathlib.Algebra.MonoidAlgebra.Basic",
+      "Mathlib.Basic.Complex.Basic",
+      "Mathlib.Data.ZMod.Basic",
+      "Mathlib.GroupTheory.RegularWreathProduct",
+      "MackeyDiagrams.Identities"
+    ]
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "itemId": "CentralMonicDivision",
+  "verdict": "accept",
+  "source": "article",
+  "sourceReference": {
+    "author": "Ian Xiao",
+    "title": "A one-step wreath algebra: integral presentation and modular kernel",
+    "locator": "Section 2, p. 4, first paragraph of the proof of Theorem 4; setting and polynomial conventions on pp. 1 and 3",
+    "url": "https://github.com/Alphabeta-Math/wreath-one-step-presentation-lean/blob/a8b0f80b5ff6f2b396350995639dec4b47042dcb/english/wreath-one-step-presentation.tex"
+  },
+  "reason": "The translated endpoint preserves the finite nontrivial group and nonzero commutative coefficient ring hypotheses. MonoidAlgebra R H is the possibly noncommutative group algebra. WreathCommutatorSum has exactly the ordered-pair sum of basis elements indexed by v⁻¹u⁻¹vu. Polynomial A supplies a central indeterminate, and f is exactly X^3 - C omega * X. TwoSidedIdeal.span {f} supplies the specified two-sided ideal. The conclusions preserve centrality, monicity and degree three, equality of ideal membership with left and right polynomial multiples, the lower degree bound for nonzero ideal elements, and existence and uniqueness of a remainder of degree at most two. TwoSidedIdeal.rel_iff identifies ringCon I p r with p - r ∈ I, so the final clause is precisely uniqueness modulo that ideal. Polynomial.degree takes values in WithBot Nat, so the remainder condition includes zero. No regularity of |H|, domain hypothesis, invertibility or commutativity of H is added.",
+  "ownerClarification": "The owner selects Xiao’s arbitrary-coefficient-ring article endpoints and requires noncommutative coefficient handling. This review follows that scope; it does not attribute this endpoint to Im–Oğuz or use the historical tensor decomposition.",
+  "defectReport": {
+    "requestedUrl": "https://arxiv.org/abs/2106.07776v2/prerequisite-omissions-and-potential-defects",
+    "accessible": false,
+    "observation": "The URL redirects to https://arxiv.org/abs/2106.07776v2, the Im–Oğuz abstract. No standalone report or endpoint-specific defect could be checked there; this is not evidence that the report contains no defects. The article remains the applicable source."
+  },
+  "limitations": [
+    "The PDF web viewer rejected its application/octet-stream content type; the pinned article TeX was accessible through GitHub.",
+    "This is an endpoint and definition comparison only. No proof steps were reviewed and no Lean theorem proof was checked."
+  ],
+  "issues": []
+}

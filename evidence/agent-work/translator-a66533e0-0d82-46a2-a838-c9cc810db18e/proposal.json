@@ -1,0 +1,6 @@
+{
+  "type": "∀ {R H : Type*} [_root_.CommRing R] [_root_.Nontrivial R]\n  [_root_.Group H] [_root_.Fintype H] [_root_.Nontrivial H],\n  let N : R := (_root_.Fintype.card H : R)\n  let classData := _root_.WreathConjugacyClassSum (R := R) (H := H)\n  let classSum := classData.1\n  let classOf := classData.2.1\n  let centralizerOrder := classData.2.2\n  (∀ r : R, N * r = 0 → r = 0) →\n    ∀ c : _root_.MonoidAlgebra R H,\n      (∀ h : H, h ≠ 1 →\n        (centralizerOrder h : R) • (classSum (classOf h⁻¹) * c) = 0) →\n      c = 0",
+  "value": null,
+  "source": "article",
+  "sourceReason": "The owner’s source-scope clarification in input.request selects Ian Xiao’s English article for this coefficient-ring endpoint. The supplied defect-report URL redirected to the Im–Oğuz arXiv v2 abstract, so no standalone report or correction for this lemma was available there. Ian Xiao, A one-step wreath algebra, §1, Lemma 2, p. 2. https://raw.githubusercontent.com/Alphabeta-Math/wreath-one-step-presentation-lean/a8b0f80b5ff6f2b396350995639dec4b47042dcb/english/wreath-one-step-presentation.pdf#page=2"
+}

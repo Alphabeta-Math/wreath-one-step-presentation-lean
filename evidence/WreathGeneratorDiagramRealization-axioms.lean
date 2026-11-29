@@ -1,0 +1,2 @@
+import WreathPresentation.WreathGeneratorDiagramRealization
+#print axioms WreathGeneratorDiagramRealization

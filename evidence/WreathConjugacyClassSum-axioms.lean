@@ -1,0 +1,2 @@
+import WreathPresentation.WreathConjugacyClassSum
+#print axioms WreathConjugacyClassSum

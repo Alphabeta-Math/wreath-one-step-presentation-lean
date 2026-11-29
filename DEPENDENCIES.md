@@ -21,15 +21,20 @@ graph TD
   WreathNormalFormMap --> CentralityCubicRelationAndCoefficients
   WreathCommutatorSum --> CentralityCubicRelationAndCoefficients
   WreathConjugacyClassSum --> CentralityCubicRelationAndCoefficients
+  BinaryWreathCoordinates --> CentralityCubicRelationAndCoefficients
   SwapSummandConjugation["SwapSummandConjugation"]
-  RootSwapOrbitSum --> SwapSummandConjugation
+  BinaryWreathCoordinates --> SwapSummandConjugation
   SquareExpansionAndConjugationFibres["SquareExpansionAndConjugationFibres"]
   RootSwapOrbitSum --> SquareExpansionAndConjugationFibres
   WreathConjugacyClassSum --> SquareExpansionAndConjugationFibres
+  WreathNormalFormMap --> SquareExpansionAndConjugationFibres
+  BinaryWreathCoordinates --> SquareExpansionAndConjugationFibres
   CubicCoefficientCount["CubicCoefficientCount"]
   SquareExpansionAndConjugationFibres --> CubicCoefficientCount
   RootSwapOrbitSum --> CubicCoefficientCount
   WreathCommutatorSum --> CubicCoefficientCount
+  WreathNormalFormMap --> CubicCoefficientCount
+  BinaryWreathCoordinates --> CubicCoefficientCount
   ClassSumAnnihilators["ClassSumAnnihilators"]
   InverseClassSumProduct --> ClassSumAnnihilators
   WreathConjugacyClassSum --> ClassSumAnnihilators
@@ -42,10 +47,11 @@ graph TD
   WreathNormalFormMap --> ExactNormalFormKernel
   WreathGeneratedAlgebra --> ExactNormalFormKernel
   WreathConjugacyClassSum --> ExactNormalFormKernel
+  BinaryWreathCoordinates --> ExactNormalFormKernel
   ScalarTorsionKernelWitness["ScalarTorsionKernelWitness"]
   CentralityCubicRelationAndCoefficients --> ScalarTorsionKernelWitness
   WreathNormalFormMap --> ScalarTorsionKernelWitness
-  WreathConjugacyClassSum --> ScalarTorsionKernelWitness
+  BinaryWreathCoordinates --> ScalarTorsionKernelWitness
   CentralPolynomialEvaluation["CentralPolynomialEvaluation"]
   CentralityCubicRelationAndCoefficients --> CentralPolynomialEvaluation
   RootSwapOrbitSum --> CentralPolynomialEvaluation
@@ -57,6 +63,8 @@ graph TD
   WreathGeneratedAlgebra --> PresentationAndExactModularObstruction
   WreathConjugacyClassSum --> PresentationAndExactModularObstruction
   WreathCommutatorSum --> PresentationAndExactModularObstruction
+  CentralityCubicRelationAndCoefficients --> PresentationAndExactModularObstruction
+  WreathNormalFormMap --> PresentationAndExactModularObstruction
   CentralMonicDivision["CentralMonicDivision"]
   CentralPolynomialEvaluation --> CentralMonicDivision
   WreathCommutatorSum --> CentralMonicDivision
@@ -69,10 +77,12 @@ graph TD
   RootSwapOrbitSum --> PowersIntegralAndFieldCoefficients
   WreathCommutatorSum --> PowersIntegralAndFieldCoefficients
   WreathGeneratedAlgebra --> PowersIntegralAndFieldCoefficients
+  WreathNormalFormMap --> PowersIntegralAndFieldCoefficients
   FreeRootSwapOrbit["FreeRootSwapOrbit"]
   RootSwapOrbitSum --> FreeRootSwapOrbit
   BinaryWreathTower --> FreeRootSwapOrbit
   WreathGeneratedAlgebra --> FreeRootSwapOrbit
+  BinaryWreathCoordinates --> FreeRootSwapOrbit
   TrivialGroupBoundary["TrivialGroupBoundary"]
   RootSwapOrbitSum --> TrivialGroupBoundary
   WreathGeneratedAlgebra --> TrivialGroupBoundary
@@ -81,5 +91,6 @@ graph TD
   FreeRootSwapOrbit --> WreathGeneratorDiagramRealization
   RootSwapOrbitSum --> WreathGeneratorDiagramRealization
   InductionFiniteOrbitBasis --> WreathGeneratorDiagramRealization
+  BinaryWreathCoordinates --> WreathGeneratorDiagramRealization
   RightMultiplicationAntihomomorphism["RightMultiplicationAntihomomorphism"]
 ```

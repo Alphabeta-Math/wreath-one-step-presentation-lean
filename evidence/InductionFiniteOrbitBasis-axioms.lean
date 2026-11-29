@@ -1,0 +1,2 @@
+import WreathPresentation.InductionFiniteOrbitBasis
+#print axioms InductionFiniteOrbitBasis

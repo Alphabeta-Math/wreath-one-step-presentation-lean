@@ -1,0 +1,116 @@
+{
+  "routes": [
+    {
+      "id": "InductionFiniteOrbitBasis",
+      "deps": [],
+      "available": [
+        {
+          "module": "Proofs.InductionBimoduleOrbitSumBasis",
+          "declaration": "InductionBimoduleOrbitSumBasis",
+          "revision": "e365e037251b6961dd46aad7dd37066d28745dcf",
+          "url": "https://github.com/Alphabeta-Math/mackey-bimodule-diagrams-lean/blob/e365e037251b6961dd46aad7dd37066d28745dcf/Proofs/InductionBimoduleOrbitSumBasis.lean#L318-L355",
+          "use": "Exact type match under the ambient Group, two subgroup arguments, two conjugators and both inclusion proofs; finite orbit-sum basis is over Complex and realization takes Finite H. Checked directly from the cached module."
+        }
+      ],
+      "approach": "The owner released the import hold and configured Proofs.InductionBimoduleOrbitSumBasis for this item. Keep the dependency-free queued connection with proof term InductionBimoduleOrbitSumBasis. The generic reviewed type matches the owner declaration under the two conjugator inclusion arguments; only the diagram-realization clause asks for Finite H. The live project now contains the engine’s successful build and standard-axiom receipt, with matching source and object digests. Keep the engine result and its normal verification path."
+    },
+    {
+      "id": "RightMultiplicationAntihomomorphism",
+      "deps": [],
+      "available": [
+        {
+          "module": "Mathlib.Algebra.Module.LinearMap.End",
+          "declaration": "RingEquiv.moduleEndSelf",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/Algebra/Module/LinearMap/End.lean#L286-L294",
+          "use": "At the regular left A-module, op a gives x ↦ x*a. Composition is the multiplication of endomorphisms."
+        },
+        {
+          "module": "MackeyDiagrams.Identities",
+          "declaration": "MackeyDiagrams.Diagram.eval_vertical_apply",
+          "revision": "e365e037251b6961dd46aad7dd37066d28745dcf",
+          "url": "https://github.com/Alphabeta-Math/mackey-bimodule-diagrams-lean/blob/e365e037251b6961dd46aad7dd37066d28745dcf/MackeyDiagrams/Identities.lean#L80-L84",
+          "use": "For the two Complex diagrams on the same strand apply the exact d-then-e evaluation rule; the input is x.coeff. Checked from the cached module."
+        }
+      ],
+      "approach": "The owner released the import hold and configured MackeyDiagrams.Identities for this item. Keep the existing dependency-free queued proof. It evaluates moduleEndSelf on the opposite-ring element, uses map_mul in the reversed order, and applies eval_vertical_apply followed by the two endpoint evaluation hypotheses and mul_assoc. The live project now contains the engine’s successful build and standard-axiom receipt, with matching source and object digests. Keep the engine result and its normal verification path."
+    },
+    {
+      "id": "WreathGeneratorDiagramRealization",
+      "deps": [
+        "FreeRootSwapOrbit",
+        "RootSwapOrbitSum",
+        "InductionFiniteOrbitBasis",
+        "BinaryWreathCoordinates"
+      ],
+      "available": [
+        {
+          "module": "Proofs.FiniteOrbitSumDiagram",
+          "declaration": "FiniteOrbitSumDiagram",
+          "revision": "e365e037251b6961dd46aad7dd37066d28745dcf",
+          "url": "https://github.com/Alphabeta-Math/mackey-bimodule-diagrams-lean/blob/e365e037251b6961dd46aad7dd37066d28745dcf/Proofs/FiniteOrbitSumDiagram.lean#L263-L353",
+          "use": "At L and top with both conjugators 1, the finite-L clause evaluates the specified unscaled complex composite on the sum over t : L with label a(t⁻¹) * swap * b(t). The configured cached module imports and the specialization elaborates."
+        },
+        {
+          "module": "Proofs.GroupElementDotCriterion",
+          "declaration": "GroupElementDotCriterion",
+          "revision": "e365e037251b6961dd46aad7dd37066d28745dcf",
+          "url": "https://github.com/Alphabeta-Math/mackey-bimodule-diagrams-lean/blob/e365e037251b6961dd46aad7dd37066d28745dcf/Proofs/GroupElementDotCriterion.lean#L9-L40",
+          "use": "At the same embeddings over Complex, its intertwining criterion furnishes ordinary right-branch dots and its up-dot clause gives their singleton evaluation. Neither clause needs a separate finite assumption."
+        },
+        {
+          "module": "Mathlib.Algebra.Group.Subgroup.Ker",
+          "declaration": "MonoidHom.ofInjective",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/Algebra/Group/Subgroup/Ker.lean#L203-L212",
+          "use": "Identify H with the range of the specific reviewed first-branch hom after proving injectivity by coordinates."
+        },
+        {
+          "module": "Mathlib.Algebra.Group.Subgroup.Lattice",
+          "declaration": "Subgroup.topEquiv",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/Algebra/Group/Subgroup/Lattice.lean#L122-L129",
+          "use": "Use the exact transport from the reviewed statement."
+        },
+        {
+          "module": "Mathlib.Algebra.MonoidAlgebra.Basic",
+          "declaration": "MonoidAlgebra.domCongr",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/Algebra/MonoidAlgebra/Basic.lean#L296-L311",
+          "use": "The algebra equivalence in the reviewed theorem transports finite group-algebra sums along Subgroup.topEquiv."
+        },
+        {
+          "module": "Mathlib.Algebra.MonoidAlgebra.Basic",
+          "declaration": "MonoidAlgebra.domCongr_single",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/Algebra/MonoidAlgebra/Basic.lean#L318",
+          "use": "Compute the forward or inverse transport on each singleton."
+        },
+        {
+          "module": "Mathlib.Algebra.BigOperators.Group.Finset.Defs",
+          "declaration": "Equiv.sum_comp",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/Algebra/BigOperators/Group/Finset/Defs.lean#L742-L744",
+          "use": "Reindex the finite sum over the image subgroup and remove the inversions on the orbit parameter."
+        },
+        {
+          "module": "Mathlib.Algebra.MonoidAlgebra.Basic",
+          "declaration": "MonoidAlgebra.domCongr_symm",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/Algebra/MonoidAlgebra/Basic.lean#L328-L329",
+          "use": "Rewrite the inverse transport as domCongr along the inverse group equivalence before commuting it with finite sums and applying the singleton formula."
+        },
+        {
+          "module": "MackeyDiagrams.Embedding",
+          "declaration": "MackeyDiagrams.ConjEmbedding.ofConjugator_apply",
+          "revision": "e365e037251b6961dd46aad7dd37066d28745dcf",
+          "url": "https://github.com/Alphabeta-Math/mackey-bimodule-diagrams-lean/blob/e365e037251b6961dd46aad7dd37066d28745dcf/MackeyDiagrams/Embedding.lean#L42-L44",
+          "use": "After coercion to the ambient group, conjugation by 1 is inclusion. Use subtype extensionality for the induced label equalities in the top subgroup."
+        }
+      ],
+      "approach": "Both pinned owner imports are now configured, and the shared-slot declaration check confirmed their identity-conjugator specializations at a symbolic L ≤ G with target subgroup top. Dispatch when the existing dependencies are ready, including FreeRootSwapOrbit. Start by projecting its generic conjunct for the orbit formula, freeness, sum and branch commutation. For the complex clause use the reviewed left hom, L = range left, U = top, and the reviewed Finite L instance. Extract the finite-L clause of FiniteOrbitSumDiagram and apply it at the swap label. Keep the reviewed composite d and the owner composite let-bound. First align the two evaluation expressions by unfolding only their parameter definitions and using proof irrelevance for the membership, intertwining and finite-index proofs. Use the unscaled evaluation on the full finite sum. Fix Fintype L to Fintype.ofFinite L as in that declaration. Reindex its sum along h ↦ (e h)⁻¹, where e : H ≃* L is MonoidHom.ofInjective for the reviewed left hom. Simplify the identity-conjugator embedding on labels and use the generic conjugation formula to get the transported terms at (h,h⁻¹,1). The inverse domCongr maps the reviewed root sum to exactly this sum by map_sum and domCongr_single. For a right-branch h, lift its label into U, use commutation to satisfy GroupElementDotCriterion, then use its up-dot evaluation and compute the same inverse transport on the singleton. For the excluded ordinary dot, choose h=1 in the last conjunct and use InductionFiniteOrbitBasis at the same two embeddings. A nonidentity k : H gives a conjugate of swap different from swap by freeness, contradicting the singleton-orbit condition. Keep evaluation alignment, the finite sum transfer, and the two dot arguments as small separate checks. This route uses no new prerequisite."
+    }
+  ],
+  "repairs": [],
+  "holds": []
+}

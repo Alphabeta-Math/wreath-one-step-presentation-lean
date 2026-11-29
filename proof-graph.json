@@ -1,0 +1,1335 @@
+{
+  "inputHash": "9943c0a8ee92ccbfa37d1663d656f367f7018e1bf1fc0cc79673da2b52a07ff3",
+  "verified": true,
+  "graph": {
+    "routes": [
+      {
+        "id": "BinaryWreathCoordinates",
+        "deps": [],
+        "available": [
+          {
+            "module": "Mathlib.GroupTheory.RegularWreathProduct",
+            "declaration": "RegularWreathProduct",
+            "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+            "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/GroupTheory/RegularWreathProduct.lean#L45",
+            "use": "Reviewed statement and compiled definition value or its support. Underlying group type for the equivalence and the coordinate multiplication laws."
+          },
+          {
+            "module": "Mathlib.GroupTheory.RegularWreathProduct",
+            "declaration": "RegularWreathProduct.ext",
+            "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+            "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/GroupTheory/RegularWreathProduct.lean#L44",
+            "use": "Compiled definition value or its support. Proves the inverse law and reduces both multiplication laws to the function and parity coordinates."
+          }
+        ],
+        "approach": "The reviewed coordinate equivalence uses evaluation at 1 and the swap, with extensionality in each coordinate. Its value proves the even and odd laws by the two index cases. The source and object digests match the successful native receipt. Its axiom audit records propext, Classical.choice and Quot.sound.",
+        "proofHash": "fecc6cad2d757cb2af66fc00930e103fac87bb8947be7eeaa18697394cacc281"
+      },
+      {
+        "id": "WreathCommutatorSum",
+        "deps": [],
+        "available": [
+          {
+            "module": "Mathlib.Algebra.MonoidAlgebra.Defs",
+            "declaration": "MonoidAlgebra.single",
+            "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+            "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/Algebra/MonoidAlgebra/Defs.lean#L222",
+            "use": "Compiled definition value or its support. Constructs each group-algebra commutator term."
+          }
+        ],
+        "approach": "The reviewed value sums over both group variables with label v⁻¹*u⁻¹*v*u and coefficient one. The source and object digests match the successful native receipt. Its axiom audit records propext, Classical.choice and Quot.sound.",
+        "proofHash": "a4ec43ccfd91220d9259d3a6140afbb7e2ec1553033f27344db2fe4b742d88e0"
+      },
+      {
+        "id": "WreathConjugacyClassSum",
+        "deps": [],
+        "available": [
+          {
+            "module": "Mathlib.Algebra.Group.Conj",
+            "declaration": "ConjClasses.carrier",
+            "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+            "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/Algebra/Group/Conj.lean#L278",
+            "use": "Compiled definition value or its support. Defines the filter of each class sum."
+          },
+          {
+            "module": "Mathlib.Algebra.Group.Conj",
+            "declaration": "ConjClasses.mk",
+            "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+            "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/Algebra/Group/Conj.lean#L145",
+            "use": "Compiled definition value or its support. Supplies the class-valued component."
+          },
+          {
+            "module": "Mathlib.GroupTheory.Subgroup.Centralizer",
+            "declaration": "Subgroup.centralizer",
+            "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+            "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/GroupTheory/Subgroup/Centralizer.lean#L30",
+            "use": "Compiled definition value or its support. Defines the subgroup counted in the third component."
+          },
+          {
+            "module": "Mathlib.Algebra.MonoidAlgebra.Defs",
+            "declaration": "MonoidAlgebra.single",
+            "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+            "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/Algebra/MonoidAlgebra/Defs.lean#L222",
+            "use": "Compiled definition value or its support. Supplies each unit basis contribution to the class sum."
+          }
+        ],
+        "approach": "The reviewed value filters the full group to a given class and returns that sum, the class map, and the Nat.card of the singleton centralizer. The source and object digests match the successful native receipt. Its axiom audit records propext, Classical.choice and Quot.sound.",
+        "proofHash": "a90d2d5b513b2a5ce70eec39d654682b3fd3d38eedf2cf7894d2576faee32c2d"
+      },
+      {
+        "id": "BinaryWreathTower",
+        "deps": [],
+        "available": [
+          {
+            "module": "Mathlib.GroupTheory.RegularWreathProduct",
+            "declaration": "IteratedWreathProduct",
+            "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+            "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/GroupTheory/RegularWreathProduct.lean#L188",
+            "use": "Compiled definition value or its support. Gives the exact type family used as the reviewed value."
+          }
+        ],
+        "approach": "The reviewed definition is the iterated regular wreath group on the binary parity group. The recursion is inherited from this definition. The source and object digests match the successful native receipt. Its axiom audit records an empty axiom set.",
+        "proofHash": "f7f8e9cf43decc9bc9ac8bcc37c630bd04b0aa595ffdf6d7c67fb5687debf2dc"
+      },
+      {
+        "id": "RootSwapOrbitSum",
+        "deps": [
+          "BinaryWreathCoordinates"
+        ],
+        "available": [
+          {
+            "module": "Mathlib.Algebra.MonoidAlgebra.Defs",
+            "declaration": "MonoidAlgebra.single",
+            "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+            "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/Algebra/MonoidAlgebra/Defs.lean#L222",
+            "use": "Compiled definition value or its support. Constructs the coefficient-one term at (x,x⁻¹,1)."
+          }
+        ],
+        "approach": "The value uses BinaryWreathCoordinates to construct each odd summand, indexed by H. The result type uses the regular wreath group. The mixed-Hom T was a source comparison. Direct planned references in the compiled definition value and its local support are BinaryWreathCoordinates. The source and object digests match the successful native receipt. Its axiom audit records propext, Classical.choice and Quot.sound.",
+        "proofHash": "0f0b7e2a941af24372ffee61ca68216ceb74b8357bd4b5a74593f4bdb25e5102"
+      },
+      {
+        "id": "InductionFiniteOrbitBasis",
+        "deps": [],
+        "available": [
+          {
+            "module": "Proofs.InductionBimoduleOrbitSumBasis",
+            "declaration": "InductionBimoduleOrbitSumBasis",
+            "revision": "e365e037251b6961dd46aad7dd37066d28745dcf",
+            "url": "https://github.com/Alphabeta-Math/mackey-bimodule-diagrams-lean/blob/e365e037251b6961dd46aad7dd37066d28745dcf/Proofs/InductionBimoduleOrbitSumBasis.lean#L318",
+            "use": "Compiled proof or its support. Supplies the entire complex finite-orbit basis, singleton-dot criterion and conditional diagram realization."
+          }
+        ],
+        "approach": "The full reviewed theorem is the pinned owner declaration applied as the proof term. The subgroup and conjugator inclusion assumptions are unchanged, and the diagram-realization clause retains Finite H. The source and object digests match the successful native receipt. Its axiom audit records propext, Classical.choice and Quot.sound.",
+        "proofHash": "83160b38d67fdedbf71c825861a77b6726f566123e6263b399e0b9361f718008"
+      },
+      {
+        "id": "RightMultiplicationAntihomomorphism",
+        "deps": [],
+        "available": [
+          {
+            "module": "Mathlib.Algebra.Module.LinearMap.End",
+            "declaration": "RingEquiv.moduleEndSelf",
+            "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+            "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/Algebra/Module/LinearMap/End.lean#L289",
+            "use": "Reviewed statement and compiled proof or its support. Supplies right multiplication as the regular-module endomorphism, with the opposite product for composition."
+          },
+          {
+            "module": "MackeyDiagrams.Identities",
+            "declaration": "MackeyDiagrams.Diagram.eval_vertical_apply",
+            "revision": "e365e037251b6961dd46aad7dd37066d28745dcf",
+            "url": "https://github.com/Alphabeta-Math/mackey-bimodule-diagrams-lean/blob/e365e037251b6961dd46aad7dd37066d28745dcf/MackeyDiagrams/Identities.lean#L80",
+            "use": "Compiled proof or its support. Rewrites vertical evaluation in the order d then e on the input coefficient vector."
+          }
+        ],
+        "approach": "The proof uses the opposite-ring multiplication to check composition, then rewrites the composite evaluation by the two supplied pointwise hypotheses and associativity. There are no planned internal inputs. The source and object digests match the successful native receipt. Its axiom audit records propext, Classical.choice and Quot.sound.",
+        "proofHash": "df43a0af78122f37ac8b062eda2a520a25d438bc0784b0d6225439fbee7ee8d6"
+      },
+      {
+        "id": "WreathNormalFormMap",
+        "deps": [
+          "RootSwapOrbitSum"
+        ],
+        "available": [
+          {
+            "module": "WreathPresentation.WreathNormalFormMap",
+            "declaration": "WreathCubic.rightAlg",
+            "revision": "5dd6c9ca44dabdb936c88c1cc7f28adc59ea9282f3f5c9e18b944b1f45ceb7b3",
+            "url": "file:///home/lazyinspirit/Projects/wreath-one-step-presentation-lean/WreathPresentation/WreathNormalFormMap.lean#L31",
+            "use": "Compiled definition value or its support. Maps the coefficient algebra into the right branch for all three components. Its checked source is part of this file."
+          },
+          {
+            "module": "Mathlib.Algebra.MonoidAlgebra.Basic",
+            "declaration": "MonoidAlgebra.mapDomainAlgHom",
+            "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+            "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/Algebra/MonoidAlgebra/Basic.lean#L282",
+            "use": "Compiled definition value or its support. Defines the retained right-branch algebra map on the underlying group homomorphism."
+          },
+          {
+            "module": "Mathlib.Algebra.Module.LinearMap.Defs",
+            "declaration": "LinearMap.mulLeft",
+            "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+            "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/Algebra/Module/LinearMap/Defs.lean#L1018",
+            "use": "Compiled definition value or its support. Forms the two components with left multiplication by the swap sum and its square."
+          }
+        ],
+        "approach": "The reviewed value uses RootSwapOrbitSum in the three-component linear expression. The support declaration WreathCubic.rightAlg is the attributed isolated native4.36 source implementation from mixed-Hom revision bfb1560237b2512129b132ba1d547ec4d5765da7. Direct planned references in the compiled definition value and its local support are RootSwapOrbitSum. The source and object digests match the successful native receipt. Its axiom audit records propext, Classical.choice and Quot.sound.",
+        "proofHash": "5dd6c9ca44dabdb936c88c1cc7f28adc59ea9282f3f5c9e18b944b1f45ceb7b3"
+      },
+      {
+        "id": "WreathGeneratedAlgebra",
+        "deps": [
+          "RootSwapOrbitSum"
+        ],
+        "available": [
+          {
+            "module": "Mathlib.Algebra.Algebra.Subalgebra.Lattice",
+            "declaration": "Algebra.adjoin",
+            "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+            "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/Algebra/Algebra/Subalgebra/Lattice.lean#L35",
+            "use": "Compiled definition value or its support. Generates the exact R-subalgebra of the reviewed endpoint."
+          },
+          {
+            "module": "Mathlib.Algebra.MonoidAlgebra.Basic",
+            "declaration": "MonoidAlgebra.mapDomainAlgHom",
+            "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+            "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/Algebra/MonoidAlgebra/Basic.lean#L282",
+            "use": "Compiled definition value or its support. Extends the checked inline right group homomorphism to the coefficient algebra."
+          },
+          {
+            "module": "Mathlib.GroupTheory.RegularWreathProduct",
+            "declaration": "RegularWreathProduct.ext",
+            "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+            "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/GroupTheory/RegularWreathProduct.lean#L44",
+            "use": "Compiled definition value or its support. Verifies the inline branch homomorphism on the two wreath coordinates."
+          }
+        ],
+        "approach": "The definition proves the right-branch homomorphism laws inline and adjoins its algebra-map range together with the compiled RootSwapOrbitSum. The pinned mixed-Hom right branch provides a provenance comparison for the inline map. Direct planned references in the compiled definition value and its local support are RootSwapOrbitSum. The source and object digests match the successful native receipt. Its axiom audit records propext, Classical.choice and Quot.sound.",
+        "proofHash": "a974108b9513cc0e59a10f8d3abb31b8b76c7ae485aa7d51598f24ca563db658"
+      },
+      {
+        "id": "SwapSummandConjugation",
+        "deps": [
+          "BinaryWreathCoordinates"
+        ],
+        "available": [
+          {
+            "module": "Mathlib.Algebra.MonoidAlgebra.Defs",
+            "declaration": "MonoidAlgebra.of",
+            "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+            "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/Algebra/MonoidAlgebra/Defs.lean#L677",
+            "use": "Reviewed statement and compiled proof or its support. Maps the two established group-label identities into group-algebra products."
+          }
+        ],
+        "approach": "The statement and proof use BinaryWreathCoordinates for the two parity products. The proof derives the inverses and computes both conjugates locally, then maps the identities into the group algebra. RootSwapOrbitSum is a planned import with no constant in the statement or proof. Its import currently supplies Mathlib.Algebra.MonoidAlgebra.Defs for the basis API. The cited mixed-Hom conjugations served as comparisons. Direct planned references in the reviewed statement are BinaryWreathCoordinates. Direct planned references in the compiled proof and its local support are BinaryWreathCoordinates. The source and object digests match the successful native receipt. Its axiom audit records propext, Classical.choice and Quot.sound.",
+        "proofHash": "d5619ed8c89bcaff338ef9089a058138f7a021da9ff1f0e40909da3bf628947e"
+      },
+      {
+        "id": "InverseClassSumProduct",
+        "deps": [
+          "WreathConjugacyClassSum"
+        ],
+        "available": [
+          {
+            "module": "Mathlib.Algebra.MonoidAlgebra.Defs",
+            "declaration": "MonoidAlgebra.induction_on",
+            "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+            "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/Algebra/MonoidAlgebra/Defs.lean#L740",
+            "use": "Compiled proof or its support. Extends commutation with the basis to all group-algebra elements."
+          },
+          {
+            "module": "Mathlib.Algebra.MonoidAlgebra.Defs",
+            "declaration": "MonoidAlgebra.coeff_single_mul_apply",
+            "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+            "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/Algebra/MonoidAlgebra/Defs.lean#L840",
+            "use": "Compiled proof or its support. Extracts shifted coefficients in the centrality and identity-coefficient calculations."
+          },
+          {
+            "module": "Mathlib.Algebra.MonoidAlgebra.Defs",
+            "declaration": "MonoidAlgebra.coeff_mul_single_apply",
+            "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+            "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/Algebra/MonoidAlgebra/Defs.lean#L833",
+            "use": "Compiled proof or its support. Extracts coefficients shifted by right multiplication for class invariance."
+          },
+          {
+            "module": "Mathlib.Algebra.Group.Conj",
+            "declaration": "ConjClasses.mk_eq_mk_iff_isConj",
+            "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+            "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/Algebra/Group/Conj.lean#L151",
+            "use": "Compiled proof or its support. Translates class equality into the relation used to compare conjugates and their inverses."
+          },
+          {
+            "module": "Mathlib.SetTheory.Cardinal.Finite",
+            "declaration": "Nat.subtype_card",
+            "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+            "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/SetTheory/Cardinal/Finite.lean#L64",
+            "use": "Compiled proof or its support. Identifies the finite class count with the reviewed Nat.card."
+          },
+          {
+            "module": "Mathlib.LinearAlgebra.Finsupp.Defs",
+            "declaration": "Finsupp.linearEquivFunOnFinite",
+            "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+            "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/LinearAlgebra/Finsupp/Defs.lean#L60",
+            "use": "Compiled proof or its support. Packages the remaining coefficients as finitely supported class weights."
+          },
+          {
+            "module": "Mathlib.LinearAlgebra.Finsupp.LinearCombination",
+            "declaration": "Finsupp.linearCombination_eq_fintype_linearCombination_apply",
+            "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+            "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/LinearAlgebra/Finsupp/LinearCombination.lean#L327",
+            "use": "Compiled proof or its support. Rewrites the prescribed Finsupp linear combination as the finite class sum."
+          },
+          {
+            "module": "Mathlib.LinearAlgebra.Finsupp.LinearCombination",
+            "declaration": "Fintype.linearCombination_apply",
+            "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+            "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/LinearAlgebra/Finsupp/LinearCombination.lean#L318",
+            "use": "Compiled proof or its support. Exposes the terms of that finite sum for coefficient comparison."
+          }
+        ],
+        "approach": "The class-data definition supplies the two sums. The proof establishes centrality by group-algebra induction, counts the inverse pairs at identity, and groups the remaining coefficients by nonidentity class using a finite linear combination. Direct planned references in the reviewed statement are WreathConjugacyClassSum. Direct planned references in the compiled proof and its local support are WreathConjugacyClassSum. The source and object digests match the successful native receipt. Its axiom audit records propext, Classical.choice and Quot.sound.",
+        "proofHash": "704bf866f76f24acdf1d440d1c7d5e7a11ea42597b1a1fa56a183fcdb2a6b410"
+      },
+      {
+        "id": "SquareExpansionAndConjugationFibres",
+        "deps": [
+          "RootSwapOrbitSum",
+          "WreathConjugacyClassSum",
+          "WreathNormalFormMap",
+          "BinaryWreathCoordinates"
+        ],
+        "available": [
+          {
+            "module": "WreathPresentation.WreathNormalFormMap",
+            "declaration": "WreathCubic.rightAlg",
+            "revision": "5dd6c9ca44dabdb936c88c1cc7f28adc59ea9282f3f5c9e18b944b1f45ceb7b3",
+            "url": "file:///home/lazyinspirit/Projects/wreath-one-step-presentation-lean/WreathPresentation/WreathNormalFormMap.lean#L31",
+            "use": "Reviewed statement and compiled proof or its support. The right-branch coefficient map named by the reviewed slice formulas."
+          },
+          {
+            "module": "WreathPresentation.WreathNormalFormMap",
+            "declaration": "WreathCubic.rightAlg_single",
+            "revision": "5dd6c9ca44dabdb936c88c1cc7f28adc59ea9282f3f5c9e18b944b1f45ceb7b3",
+            "url": "file:///home/lazyinspirit/Projects/wreath-one-step-presentation-lean/WreathPresentation/WreathNormalFormMap.lean#L34",
+            "use": "Compiled proof or its support. Reduces the right-branch coefficient calculation to the label of one group-basis term."
+          },
+          {
+            "module": "Mathlib.Algebra.BigOperators.Group.Finset.Defs",
+            "declaration": "Equiv.sum_comp",
+            "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+            "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/Algebra/BigOperators/Group/Finset/Defs.lean#L742",
+            "use": "Compiled proof or its support. Reindexes the expanded square by the explicit pair equivalence."
+          },
+          {
+            "module": "Mathlib.Data.Fintype.BigOperators",
+            "declaration": "Fintype.sum_prod_type",
+            "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+            "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/Data/Fintype/BigOperators.lean#L274",
+            "use": "Compiled proof or its support. Passes between nested sums and the finite product index."
+          },
+          {
+            "module": "Mathlib.Algebra.Group.Conj",
+            "declaration": "ConjClasses.mk_eq_mk_iff_isConj",
+            "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+            "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/Algebra/Group/Conj.lean#L151",
+            "use": "Compiled proof or its support. Identifies class equality with a group-conjugation witness."
+          },
+          {
+            "module": "Mathlib.Algebra.Group.Conj",
+            "declaration": "isConj_iff",
+            "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+            "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/Algebra/Group/Conj.lean#L84",
+            "use": "Compiled proof or its support. Provides the conjugating group element used to characterize the inverse class."
+          },
+          {
+            "module": "Mathlib.GroupTheory.Subgroup.Centralizer",
+            "declaration": "Subgroup.mem_centralizer_singleton_iff",
+            "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+            "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/GroupTheory/Subgroup/Centralizer.lean#L52",
+            "use": "Compiled proof or its support. Identifies the subgroup in the translated fibre computation by the element commutation condition."
+          },
+          {
+            "module": "Mathlib.SetTheory.Cardinal.Finite",
+            "declaration": "Nat.card_congr",
+            "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+            "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/SetTheory/Cardinal/Finite.lean#L93",
+            "use": "Compiled proof or its support. Transfers cardinality from the fibre to the singleton centralizer."
+          },
+          {
+            "module": "Mathlib.SetTheory.Cardinal.Finite",
+            "declaration": "Nat.subtype_card",
+            "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+            "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/SetTheory/Cardinal/Finite.lean#L64",
+            "use": "Compiled proof or its support. Compares the cardinal of the predicate subtype with the filtered finite count."
+          },
+          {
+            "module": "Mathlib.Algebra.BigOperators.Ring.Finset",
+            "declaration": "Finset.sum_boole",
+            "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+            "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/Algebra/BigOperators/Ring/Finset.lean#L47",
+            "use": "Compiled proof or its support. Converts the sum of indicator coefficients into a filtered cardinal."
+          },
+          {
+            "module": "Mathlib.Algebra.MonoidAlgebra.Defs",
+            "declaration": "MonoidAlgebra.coeff_single_mul_apply",
+            "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+            "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/Algebra/MonoidAlgebra/Defs.lean#L840",
+            "use": "Compiled proof or its support. Reads the coefficient after left multiplication by a group label."
+          }
+        ],
+        "approach": "The square supplier uses the explicit pair equivalence and the coordinate product laws. It translates each conjugation fibre by a chosen witness to a centralizer and computes both parity coefficients. WreathNormalFormMap supplies the named right-branch definitions and singleton lemma used here. Direct planned references in the reviewed statement are RootSwapOrbitSum, WreathConjugacyClassSum, WreathNormalFormMap, BinaryWreathCoordinates. Direct planned references in the compiled proof and its local support are RootSwapOrbitSum, WreathConjugacyClassSum, WreathNormalFormMap, BinaryWreathCoordinates. The source and object digests match the successful native receipt. Its axiom audit records propext, Classical.choice and Quot.sound.",
+        "proofHash": "bc9073b8f51fbeb1c65b8548254e85499f054f5c53775344ee2c91521b6f96c5"
+      },
+      {
+        "id": "ClassSumAnnihilators",
+        "deps": [
+          "InverseClassSumProduct",
+          "WreathConjugacyClassSum"
+        ],
+        "available": [
+          {
+            "module": "Mathlib.GroupTheory.GroupAction.ConjAct",
+            "declaration": "ConjAct.orbit_eq_carrier_conjClasses",
+            "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+            "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/GroupTheory/GroupAction/ConjAct.lean#L212",
+            "use": "Compiled proof or its support. Identifies the orbit cardinal with the cardinal of the given class."
+          },
+          {
+            "module": "Mathlib.GroupTheory.GroupAction.ConjAct",
+            "declaration": "Subgroup.centralizer_eq_comap_stabilizer",
+            "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+            "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/GroupTheory/GroupAction/ConjAct.lean#L222",
+            "use": "Compiled proof or its support. Identifies the singleton centralizer with the preimage of the stabilizer for the conjugation action."
+          },
+          {
+            "module": "Mathlib.GroupTheory.GroupAction.Quotient",
+            "declaration": "MulAction.card_orbit_mul_card_stabilizer_eq_card_group",
+            "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+            "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/GroupTheory/GroupAction/Quotient.lean#L184",
+            "use": "Compiled proof or its support. Supplies the size product equal to the order of H, hence both divisibilities."
+          },
+          {
+            "module": "Mathlib.SetTheory.Cardinal.Finite",
+            "declaration": "Nat.card_congr",
+            "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+            "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/SetTheory/Cardinal/Finite.lean#L93",
+            "use": "Compiled proof or its support. Transfers the subgroup cardinality along the conjugation equivalence restricted to the stabilizer."
+          },
+          {
+            "module": "Mathlib.LinearAlgebra.Finsupp.LinearCombination",
+            "declaration": "Finsupp.linearCombination_apply",
+            "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+            "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/LinearAlgebra/Finsupp/LinearCombination.lean#L59",
+            "use": "Compiled proof or its support. Expands the residual part of the inverse-class product before right multiplication by c."
+          }
+        ],
+        "approach": "The class product comes from InverseClassSumProduct. The proof derives both divisibilities from conjugation orbit–stabilizer, cancels the regular scalars on coefficients, and uses the inverse-class expansion to force the last scalar multiple to vanish. Direct planned references in the reviewed statement are WreathConjugacyClassSum. Direct planned references in the compiled proof and its local support are InverseClassSumProduct, WreathConjugacyClassSum. The source and object digests match the successful native receipt. Its axiom audit records propext, Classical.choice and Quot.sound.",
+        "proofHash": "be8a280b8d1bb63711364359e0909d632ac803fd9c57ad5721136684a3d3bb57"
+      },
+      {
+        "id": "FreeRootSwapOrbit",
+        "deps": [
+          "RootSwapOrbitSum",
+          "BinaryWreathTower",
+          "WreathGeneratedAlgebra",
+          "BinaryWreathCoordinates"
+        ],
+        "available": [
+          {
+            "module": "Mathlib.Algebra.BigOperators.Group.Finset.Basic",
+            "declaration": "Finset.sum_image",
+            "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+            "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/Algebra/BigOperators/Group/Finset/Basic.lean#L92",
+            "use": "Compiled proof or its support. Turns the sum over the injective orbit image into the parameterized sum."
+          },
+          {
+            "module": "Mathlib.Algebra.Group.Subgroup.Lattice",
+            "declaration": "Subgroup.closure_le",
+            "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+            "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/Algebra/Group/Subgroup/Lattice.lean#L355",
+            "use": "Compiled proof or its support. Shows the generating subgroup contains the first branch using the preimage of its closure."
+          },
+          {
+            "module": "Mathlib.GroupTheory.OrderOfElement",
+            "declaration": "Subgroup.closure_toSubmonoid_of_finite",
+            "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+            "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/GroupTheory/OrderOfElement.lean#L1156",
+            "use": "Compiled proof or its support. Transfers generation in the finite branch group to submonoid generation."
+          },
+          {
+            "module": "Mathlib.Algebra.MonoidAlgebra.Basic",
+            "declaration": "MonoidAlgebra.mapDomainAlgHom",
+            "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+            "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/Algebra/MonoidAlgebra/Basic.lean#L282",
+            "use": "Compiled proof or its support. Realizes the right-branch embedding at the coefficient-algebra level."
+          },
+          {
+            "module": "Mathlib.Algebra.MonoidAlgebra.MapDomain",
+            "declaration": "MonoidAlgebra.mapDomain_single",
+            "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+            "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/Algebra/MonoidAlgebra/MapDomain.lean#L50",
+            "use": "Compiled proof or its support. Identifies the image of a singleton coefficient with the right-branch label."
+          },
+          {
+            "module": "Mathlib.Algebra.MonoidAlgebra.Defs",
+            "declaration": "MonoidAlgebra.induction_on",
+            "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+            "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/Algebra/MonoidAlgebra/Defs.lean#L740",
+            "use": "Compiled proof or its support. Extends inclusion from every group label to the image of the whole coefficient algebra."
+          },
+          {
+            "module": "Mathlib.Algebra.Algebra.Subalgebra.Lattice",
+            "declaration": "Algebra.adjoin_le",
+            "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+            "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/Algebra/Algebra/Subalgebra/Lattice.lean#L553",
+            "use": "Compiled proof or its support. Proves equality by the two inclusions of generators."
+          },
+          {
+            "module": "Mathlib.Algebra.Algebra.Subalgebra.Lattice",
+            "declaration": "Algebra.subset_adjoin",
+            "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+            "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/Algebra/Algebra/Subalgebra/Lattice.lean#L519",
+            "use": "Compiled proof or its support. Places branch and swap labels in each claimed subalgebra."
+          }
+        ],
+        "approach": "The proof computes conjugation and commutation from BinaryWreathCoordinates, sums over the injective orbit, proves generation by induction on BinaryWreathTower, and extends the right-branch generator comparison to WreathGeneratedAlgebra. The mixed-Hom first-branch declarations were source comparisons. Direct planned references in the reviewed statement are RootSwapOrbitSum, BinaryWreathTower, WreathGeneratedAlgebra, BinaryWreathCoordinates. Direct planned references in the compiled proof and its local support are RootSwapOrbitSum, BinaryWreathTower, WreathGeneratedAlgebra, BinaryWreathCoordinates. The source and object digests match the successful native receipt. Its axiom audit records propext, Classical.choice and Quot.sound.",
+        "proofHash": "a4022215a1013ce7bccdc3e2bbc196789881f523b11b0895df54325d678797a4"
+      },
+      {
+        "id": "TrivialGroupBoundary",
+        "deps": [
+          "RootSwapOrbitSum",
+          "WreathGeneratedAlgebra",
+          "BinaryWreathTower"
+        ],
+        "available": [
+          {
+            "module": "Mathlib.GroupTheory.RegularWreathProduct",
+            "declaration": "RegularWreathProduct.rightHom",
+            "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+            "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/GroupTheory/RegularWreathProduct.lean#L93",
+            "use": "Reviewed statement and compiled proof or its support. Defines the projection to the parity group used in the reviewed equivalence."
+          },
+          {
+            "module": "Mathlib.GroupTheory.RegularWreathProduct",
+            "declaration": "RegularWreathProduct.inl",
+            "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+            "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/GroupTheory/RegularWreathProduct.lean#L99",
+            "use": "Reviewed statement and compiled proof or its support. Gives the inverse branch and the reviewed swap label."
+          },
+          {
+            "module": "Mathlib.GroupTheory.RegularWreathProduct",
+            "declaration": "RegularWreathProduct.rightHom_comp_inl_eq_id",
+            "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+            "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/GroupTheory/RegularWreathProduct.lean#L114",
+            "use": "Compiled proof or its support. Supplies one inverse identity for the split projection."
+          },
+          {
+            "module": "Mathlib.Algebra.MonoidAlgebra.Basic",
+            "declaration": "MonoidAlgebra.domCongr",
+            "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+            "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/Algebra/MonoidAlgebra/Basic.lean#L300",
+            "use": "Compiled proof or its support. Extends the parity group equivalence to the R-algebra."
+          },
+          {
+            "module": "Mathlib.Algebra.MonoidAlgebra.Module",
+            "declaration": "MonoidAlgebra.basis",
+            "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+            "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/Algebra/MonoidAlgebra/Module.lean#L189",
+            "use": "Compiled proof or its support. Gives the ambient basis that is reindexed to Fin 2 and transported to D."
+          },
+          {
+            "module": "Mathlib.Algebra.Polynomial.AlgebraMap",
+            "declaration": "Polynomial.aeval",
+            "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+            "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/Algebra/Polynomial/AlgebraMap.lean#L253",
+            "use": "Compiled proof or its support. Evaluates ordinary R-polynomials at the swap in D."
+          },
+          {
+            "module": "Mathlib.Algebra.Polynomial.AlgebraMap",
+            "declaration": "Polynomial.aeval_C",
+            "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+            "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/Algebra/Polynomial/AlgebraMap.lean#L291",
+            "use": "Compiled proof or its support. Computes the coefficient action in a degree-below-two representative."
+          },
+          {
+            "module": "Mathlib.Algebra.Polynomial.AlgebraMap",
+            "declaration": "Polynomial.aeval_X",
+            "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+            "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/Algebra/Polynomial/AlgebraMap.lean#L287",
+            "use": "Compiled proof or its support. Computes the value on X as the swap."
+          },
+          {
+            "module": "Mathlib.RingTheory.Ideal.Span",
+            "declaration": "Ideal.mem_span_singleton",
+            "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+            "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/RingTheory/Ideal/Span.lean#L180",
+            "use": "Compiled proof or its support. Equates membership in the quadratic ideal with divisibility by its generator."
+          },
+          {
+            "module": "Mathlib.RingTheory.Ideal.Quotient.Operations",
+            "declaration": "Ideal.Quotient.liftₐ",
+            "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+            "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/RingTheory/Ideal/Quotient/Operations.lean#L482",
+            "use": "Compiled proof or its support. Factors the evaluator into the exact commutative ideal quotient."
+          },
+          {
+            "module": "Mathlib.Algebra.Polynomial.Monic",
+            "declaration": "Polynomial.monic_X_pow_sub_one",
+            "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+            "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/Algebra/Polynomial/Monic.lean#L445",
+            "use": "Compiled proof or its support. Proves the quadratic monic."
+          },
+          {
+            "module": "Mathlib.Algebra.Polynomial.Div",
+            "declaration": "Polynomial.modByMonic_add_div",
+            "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+            "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/Algebra/Polynomial/Div.lean#L265",
+            "use": "Compiled proof or its support. Replaces a polynomial by its monic remainder for evaluating the lift."
+          },
+          {
+            "module": "Mathlib.Algebra.Polynomial.Div",
+            "declaration": "Polynomial.degree_modByMonic_lt",
+            "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+            "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/Algebra/Polynomial/Div.lean#L151",
+            "use": "Compiled proof or its support. Bounds that remainder by degree two."
+          },
+          {
+            "module": "Mathlib.Algebra.Polynomial.Degree.Support",
+            "declaration": "Polynomial.as_sum_range_C_mul_X_pow'",
+            "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+            "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/Algebra/Polynomial/Degree/Support.lean#L89",
+            "use": "Compiled proof or its support. Expands the remainder into its two coordinates."
+          },
+          {
+            "module": "Mathlib.Algebra.Polynomial.Div",
+            "declaration": "Polynomial.modByMonic_eq_zero_iff_dvd",
+            "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+            "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/Algebra/Polynomial/Div.lean#L404",
+            "use": "Compiled proof or its support. Turns the zero remainder into ideal membership."
+          },
+          {
+            "module": "Mathlib.RingTheory.Ideal.Quotient.Defs",
+            "declaration": "Ideal.Quotient.eq_zero_iff_mem",
+            "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+            "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/RingTheory/Ideal/Quotient/Defs.lean#L111",
+            "use": "Compiled proof or its support. Closes injectivity via the class zero test."
+          },
+          {
+            "module": "Mathlib.Algebra.Algebra.Equiv",
+            "declaration": "AlgEquiv.ofBijective",
+            "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+            "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/Algebra/Algebra/Equiv.lean#L568",
+            "use": "Compiled proof or its support. Makes the algebra equivalence with the claimed forward map."
+          },
+          {
+            "module": "Mathlib.LinearAlgebra.Dimension.StrongRankCondition",
+            "declaration": "Module.finrank_eq_card_basis",
+            "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+            "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/LinearAlgebra/Dimension/StrongRankCondition.lean#L438",
+            "use": "Compiled proof or its support. Reads rank two from the constructed Fin 2 basis."
+          }
+        ],
+        "approach": "For subsingleton H the root sum is the sole swap basis term. The proof uses the projection to the two-element parity group, shows the generated algebra is top, constructs the ordered two-element basis, and checks the quadratic quotient by its monic remainder. It then specializes to the zeroth BinaryWreathTower. Direct planned references in the reviewed statement are RootSwapOrbitSum, WreathGeneratedAlgebra, BinaryWreathTower. Direct planned references in the compiled proof and its local support are RootSwapOrbitSum, WreathGeneratedAlgebra, BinaryWreathTower. Other registered definitions present in the elaborated terms arrive transitively, including BinaryWreathCoordinates through RootSwapOrbitSum. The source and object digests match the successful native receipt. Its axiom audit records propext, Classical.choice and Quot.sound.",
+        "proofHash": "d7db9e18733d6bfa4119737d904589fe023988eb132d893dde5d75db88639e77"
+      },
+      {
+        "id": "CubicCoefficientCount",
+        "deps": [
+          "SquareExpansionAndConjugationFibres",
+          "RootSwapOrbitSum",
+          "WreathCommutatorSum",
+          "WreathNormalFormMap",
+          "BinaryWreathCoordinates"
+        ],
+        "available": [
+          {
+            "module": "WreathPresentation.WreathNormalFormMap",
+            "declaration": "WreathCubic.rightAlg",
+            "revision": "5dd6c9ca44dabdb936c88c1cc7f28adc59ea9282f3f5c9e18b944b1f45ceb7b3",
+            "url": "file:///home/lazyinspirit/Projects/wreath-one-step-presentation-lean/WreathPresentation/WreathNormalFormMap.lean#L31",
+            "use": "Reviewed statement and compiled proof or its support. Supplies the coefficient embedding in the compared cube expression."
+          },
+          {
+            "module": "WreathPresentation.WreathNormalFormMap",
+            "declaration": "WreathCubic.rightAlg_single",
+            "revision": "5dd6c9ca44dabdb936c88c1cc7f28adc59ea9282f3f5c9e18b944b1f45ceb7b3",
+            "url": "file:///home/lazyinspirit/Projects/wreath-one-step-presentation-lean/WreathPresentation/WreathNormalFormMap.lean#L34",
+            "use": "Compiled proof or its support. Expands the embedded commutator terms for the even vanishing check."
+          },
+          {
+            "module": "Mathlib.Data.Fintype.BigOperators",
+            "declaration": "Fintype.sum_prod_type",
+            "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+            "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/Data/Fintype/BigOperators.lean#L274",
+            "use": "Compiled proof or its support. Collects both finite indices into the product-type predicate."
+          },
+          {
+            "module": "Mathlib.Algebra.BigOperators.Ring.Finset",
+            "declaration": "Finset.sum_boole",
+            "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+            "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/Algebra/BigOperators/Ring/Finset.lean#L47",
+            "use": "Compiled proof or its support. Turns the sums of indicator coefficients into fibre counts."
+          },
+          {
+            "module": "Mathlib.SetTheory.Cardinal.Finite",
+            "declaration": "Nat.subtype_card",
+            "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+            "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/SetTheory/Cardinal/Finite.lean#L64",
+            "use": "Compiled proof or its support. Identifies the filter cardinal with the predicate subtype cardinal."
+          },
+          {
+            "module": "Mathlib.SetTheory.Cardinal.Finite",
+            "declaration": "Nat.card_congr",
+            "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+            "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/SetTheory/Cardinal/Finite.lean#L93",
+            "use": "Compiled proof or its support. Compares the fibres via the explicit pair equivalence."
+          },
+          {
+            "module": "Mathlib.Algebra.MonoidAlgebra.Defs",
+            "declaration": "MonoidAlgebra.single_mul_single",
+            "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+            "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/Algebra/MonoidAlgebra/Defs.lean#L545",
+            "use": "Compiled proof or its support. Multiplies basis labels in the cube expansion."
+          }
+        ],
+        "approach": "The proof projects the square sum and the odd-coefficient formula from SquareExpansionAndConjugationFibres. It collapses the third label, compares the two finite fibres by its own bijection, and proves the zero even coefficients separately. The right-branch support is from WreathNormalFormMap. Direct planned references in the reviewed statement are RootSwapOrbitSum, WreathCommutatorSum, WreathNormalFormMap, BinaryWreathCoordinates. Direct planned references in the compiled proof and its local support are SquareExpansionAndConjugationFibres, RootSwapOrbitSum, WreathCommutatorSum, WreathNormalFormMap, BinaryWreathCoordinates. Other registered definitions present in the elaborated terms arrive transitively, including WreathConjugacyClassSum through SquareExpansionAndConjugationFibres. The source and object digests match the successful native receipt. Its axiom audit records propext, Classical.choice and Quot.sound.",
+        "proofHash": "eefe6dad817379c6a75691b99975db53cbfc027fb8e194b5763b3e580f6326ca"
+      },
+      {
+        "id": "CentralityCubicRelationAndCoefficients",
+        "deps": [
+          "SwapSummandConjugation",
+          "SquareExpansionAndConjugationFibres",
+          "WreathNormalFormMap",
+          "WreathCommutatorSum",
+          "WreathConjugacyClassSum",
+          "BinaryWreathCoordinates"
+        ],
+        "available": [
+          {
+            "module": "WreathPresentation.CentralityCubicRelationAndCoefficients",
+            "declaration": "WreathCubicRelation",
+            "revision": "3b4a1fe6a756cbb0bd355cbab0aa41268d595d2fe3a3f587acb8dbc3e5a44d26",
+            "url": "file:///home/lazyinspirit/Projects/wreath-one-step-presentation-lean/WreathPresentation/CentralityCubicRelationAndCoefficients.lean#L251",
+            "use": "Compiled proof or its support. The compiled local support proves T³ = rightAlg kappa * T over a commutative semiring, specialized here to the reviewed coefficient ring."
+          },
+          {
+            "module": "WreathPresentation.WreathNormalFormMap",
+            "declaration": "WreathCubic.rightAlg",
+            "revision": "5dd6c9ca44dabdb936c88c1cc7f28adc59ea9282f3f5c9e18b944b1f45ceb7b3",
+            "url": "file:///home/lazyinspirit/Projects/wreath-one-step-presentation-lean/WreathPresentation/WreathNormalFormMap.lean#L31",
+            "use": "Reviewed statement and compiled proof or its support. The right-branch coefficient map in the cubic and coefficient clauses."
+          },
+          {
+            "module": "WreathPresentation.WreathNormalFormMap",
+            "declaration": "WreathCubic.rightAlg_single",
+            "revision": "5dd6c9ca44dabdb936c88c1cc7f28adc59ea9282f3f5c9e18b944b1f45ceb7b3",
+            "url": "file:///home/lazyinspirit/Projects/wreath-one-step-presentation-lean/WreathPresentation/WreathNormalFormMap.lean#L34",
+            "use": "Compiled proof or its support. Used in the coordinate coefficient calculation for embedded coefficients."
+          },
+          {
+            "module": "Mathlib.Algebra.BigOperators.Group.Finset.Defs",
+            "declaration": "Equiv.sum_comp",
+            "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+            "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/Algebra/BigOperators/Group/Finset/Defs.lean#L742",
+            "use": "Compiled proof or its support. Reindexes the conjugated sums, the triple product, and the conversion of commutator conventions."
+          },
+          {
+            "module": "Mathlib.Algebra.MonoidAlgebra.Defs",
+            "declaration": "MonoidAlgebra.induction_on",
+            "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+            "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/Algebra/MonoidAlgebra/Defs.lean#L740",
+            "use": "Compiled proof or its support. Extends the basis commutation proofs to the two full group algebras."
+          },
+          {
+            "module": "Mathlib.Algebra.Ring.Subring.Basic",
+            "declaration": "Subring.mem_center_iff",
+            "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+            "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/Algebra/Ring/Subring/Basic.lean#L373",
+            "use": "Compiled proof or its support. Converts the resulting commutation identities into the two center memberships."
+          },
+          {
+            "module": "Mathlib.Algebra.MonoidAlgebra.Defs",
+            "declaration": "MonoidAlgebra.coeff_single_mul_apply",
+            "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+            "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/Algebra/MonoidAlgebra/Defs.lean#L840",
+            "use": "Compiled proof or its support. Computes a coefficient after multiplication on the left by a labelled summand."
+          }
+        ],
+        "approach": "The proof uses SwapSummandConjugation for invariance of the swap sum and SquareExpansionAndConjugationFibres for the coefficient formulas and slices. The attributed mixed-Hom WreathCubicRelation is checked as local support from the pinned native4.36 source at bfb1560237b2512129b132ba1d547ec4d5765da7. It is applied after the checked swap-sum comparison and the commutator pair reindexing. CubicCoefficientCount is independent of this compilation. Direct planned references in the reviewed statement are WreathNormalFormMap, WreathCommutatorSum, WreathConjugacyClassSum, BinaryWreathCoordinates. Direct planned references in the compiled proof and its local support are SwapSummandConjugation, SquareExpansionAndConjugationFibres, WreathNormalFormMap, WreathCommutatorSum, WreathConjugacyClassSum, BinaryWreathCoordinates. Other registered definitions present in the elaborated terms arrive transitively, including RootSwapOrbitSum through SwapSummandConjugation. The source and object digests match the successful native receipt. Its axiom audit records propext, Classical.choice and Quot.sound.",
+        "proofHash": "3b4a1fe6a756cbb0bd355cbab0aa41268d595d2fe3a3f587acb8dbc3e5a44d26"
+      },
+      {
+        "id": "WreathGeneratorDiagramRealization",
+        "deps": [
+          "FreeRootSwapOrbit",
+          "RootSwapOrbitSum",
+          "InductionFiniteOrbitBasis",
+          "BinaryWreathCoordinates"
+        ],
+        "available": [
+          {
+            "module": "Proofs.FiniteOrbitSumDiagram",
+            "declaration": "FiniteOrbitSumDiagram",
+            "revision": "e365e037251b6961dd46aad7dd37066d28745dcf",
+            "url": "https://github.com/Alphabeta-Math/mackey-bimodule-diagrams-lean/blob/e365e037251b6961dd46aad7dd37066d28745dcf/Proofs/FiniteOrbitSumDiagram.lean#L263",
+            "use": "Compiled proof or its support. Gives unscaled evaluation of the exact cup–dot–cap in the finite-L clause at the swap label."
+          },
+          {
+            "module": "Proofs.GroupElementDotCriterion",
+            "declaration": "GroupElementDotCriterion",
+            "revision": "e365e037251b6961dd46aad7dd37066d28745dcf",
+            "url": "https://github.com/Alphabeta-Math/mackey-bimodule-diagrams-lean/blob/e365e037251b6961dd46aad7dd37066d28745dcf/Proofs/GroupElementDotCriterion.lean#L9",
+            "use": "Compiled proof or its support. Gives the intertwining criterion and ordinary up-dot evaluation at each right-branch label."
+          },
+          {
+            "module": "Mathlib.Algebra.Group.Subgroup.Ker",
+            "declaration": "MonoidHom.ofInjective",
+            "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+            "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/Algebra/Group/Subgroup/Ker.lean#L205",
+            "use": "Compiled proof or its support. Constructs the group equivalence H ≃* L for finite-sum reindexing."
+          },
+          {
+            "module": "Mathlib.Algebra.Group.Subgroup.Ker",
+            "declaration": "MonoidHom.ofInjective_apply",
+            "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+            "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/Algebra/Group/Subgroup/Ker.lean#L212",
+            "use": "Compiled proof or its support. Identifies the underlying group label of that equivalence with the reviewed first branch."
+          },
+          {
+            "module": "Mathlib.Algebra.Group.Subgroup.Lattice",
+            "declaration": "Subgroup.topEquiv",
+            "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+            "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/Algebra/Group/Subgroup/Lattice.lean#L126",
+            "use": "Reviewed statement and compiled proof or its support. The ambient-group equivalence used to transport from the top subgroup."
+          },
+          {
+            "module": "Mathlib.Algebra.MonoidAlgebra.Basic",
+            "declaration": "MonoidAlgebra.domCongr",
+            "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+            "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/Algebra/MonoidAlgebra/Basic.lean#L300",
+            "use": "Reviewed statement and compiled proof or its support. Gives the precise algebra transport in both diagram evaluations."
+          },
+          {
+            "module": "Mathlib.Algebra.MonoidAlgebra.Basic",
+            "declaration": "MonoidAlgebra.domCongr_symm",
+            "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+            "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/Algebra/MonoidAlgebra/Basic.lean#L329",
+            "use": "Compiled proof or its support. Rewrites the inverse algebra transport by the inverse group equivalence."
+          },
+          {
+            "module": "Mathlib.Algebra.MonoidAlgebra.Basic",
+            "declaration": "MonoidAlgebra.domCongr_single",
+            "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+            "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/Algebra/MonoidAlgebra/Basic.lean#L318",
+            "use": "Compiled proof or its support. Computes that inverse transport on each summand and right-branch singleton."
+          },
+          {
+            "module": "Mathlib.Algebra.BigOperators.Group.Finset.Defs",
+            "declaration": "Equiv.sum_comp",
+            "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+            "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/Algebra/BigOperators/Group/Finset/Defs.lean#L742",
+            "use": "Compiled proof or its support. Reindexes over the image by the branch equivalence followed by inversion."
+          }
+        ],
+        "approach": "FreeRootSwapOrbit supplies the orbit, freeness and commutation. The proof specializes the two pinned complex owner theorems at the first-branch range and top with both conjugators 1. It identifies the unscaled diagram evaluation by reindexing the full inverse-parameter sum and transporting each group-algebra label. The excluded dot uses the singleton criterion from the compiled InductionFiniteOrbitBasis. Direct planned references in the reviewed statement are RootSwapOrbitSum, BinaryWreathCoordinates. Direct planned references in the compiled proof and its local support are FreeRootSwapOrbit, RootSwapOrbitSum, InductionFiniteOrbitBasis, BinaryWreathCoordinates. Other registered definitions present in the elaborated terms arrive transitively, including BinaryWreathTower through FreeRootSwapOrbit, WreathGeneratedAlgebra through FreeRootSwapOrbit. The source and object digests match the successful native receipt. Its axiom audit records propext, Classical.choice and Quot.sound.",
+        "proofHash": "1347d68654bdf9bf9c20ee747028216f53ecc8a43f152ada3b157d5dc73ada50"
+      },
+      {
+        "id": "ScalarTorsionKernelWitness",
+        "deps": [
+          "CentralityCubicRelationAndCoefficients",
+          "WreathNormalFormMap",
+          "BinaryWreathCoordinates"
+        ],
+        "available": [
+          {
+            "module": "Mathlib.Algebra.MonoidAlgebra.Defs",
+            "declaration": "MonoidAlgebra.coeff_sum",
+            "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+            "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/Algebra/MonoidAlgebra/Defs.lean#L204",
+            "use": "Compiled proof or its support. Extracts the coefficient of the finite all-group sum."
+          },
+          {
+            "module": "Mathlib.Algebra.MonoidAlgebra.Defs",
+            "declaration": "MonoidAlgebra.coeff_smul_apply",
+            "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+            "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/Algebra/MonoidAlgebra/Defs.lean#L324",
+            "use": "Compiled proof or its support. Identifies the coefficient of the scaled witness with the input scalar."
+          },
+          {
+            "module": "Mathlib.Algebra.MonoidAlgebra.Defs",
+            "declaration": "MonoidAlgebra.coeff_injective",
+            "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+            "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/Algebra/MonoidAlgebra/Defs.lean#L149",
+            "use": "Compiled proof or its support. Reduces map vanishing to coefficient vanishing."
+          },
+          {
+            "module": "Mathlib.Algebra.BigOperators.Group.Finset.Basic",
+            "declaration": "Finset.sum_const",
+            "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+            "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/Algebra/BigOperators/Group/Finset/Basic.lean#L660",
+            "use": "Compiled proof or its support. Sums the identical even coefficients to N times the input scalar."
+          }
+        ],
+        "approach": "The statement uses WreathNormalFormMap. The proof computes the constant coefficient of the all-group sum, detects the nonzero witness at 1, and uses BinaryWreathCoordinates and CentralityCubicRelationAndCoefficients to check its even and odd coefficients. The separately planned WreathConjugacyClassSum edge contributes no class-sum lemma or computation. Its reference occurs through the type of the centrality conjunction being projected, which already imports it. Direct planned references in the reviewed statement are WreathNormalFormMap. Direct planned references in the compiled proof and its local support are CentralityCubicRelationAndCoefficients, WreathNormalFormMap, BinaryWreathCoordinates. Other registered definitions present in the elaborated terms arrive transitively, including RootSwapOrbitSum through CentralityCubicRelationAndCoefficients, WreathCommutatorSum through CentralityCubicRelationAndCoefficients. The source and object digests match the successful native receipt. Its axiom audit records propext, Classical.choice and Quot.sound.",
+        "proofHash": "efefbf9631cc4ed0594b8b8cc935cbdaf872251eabaea28882cc9ff8893977a6"
+      },
+      {
+        "id": "CentralPolynomialEvaluation",
+        "deps": [
+          "CentralityCubicRelationAndCoefficients",
+          "RootSwapOrbitSum",
+          "WreathCommutatorSum"
+        ],
+        "available": [
+          {
+            "module": "Mathlib.Algebra.Polynomial.Eval.Defs",
+            "declaration": "Polynomial.eval₂RingHom'",
+            "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+            "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/Algebra/Polynomial/Eval/Defs.lean#L177",
+            "use": "Reviewed statement and compiled proof or its support. Uses the supplied commutation proof to define the evaluation over the generally noncommutative coefficient algebra."
+          },
+          {
+            "module": "Mathlib.Algebra.Polynomial.Eval.Defs",
+            "declaration": "Polynomial.eval₂_X",
+            "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+            "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/Algebra/Polynomial/Eval/Defs.lean#L73",
+            "use": "Compiled proof or its support. Gives the evaluation at the variable."
+          },
+          {
+            "module": "Mathlib.Algebra.Polynomial.Eval.Defs",
+            "declaration": "Polynomial.eval₂_C",
+            "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+            "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/Algebra/Polynomial/Eval/Defs.lean#L70",
+            "use": "Compiled proof or its support. Gives the evaluation on constant coefficients."
+          },
+          {
+            "module": "Mathlib.Algebra.Polynomial.Basic",
+            "declaration": "Polynomial.commute_X",
+            "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+            "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/Algebra/Polynomial/Basic.lean#L457",
+            "use": "Compiled proof or its support. Supplies the centrality of the polynomial variable."
+          },
+          {
+            "module": "Mathlib.Algebra.Polynomial.Basic",
+            "declaration": "Polynomial.commute_X_pow",
+            "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+            "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/Algebra/Polynomial/Basic.lean#L460",
+            "use": "Compiled proof or its support. Combines coefficient centrality and the commutation of powers of X."
+          },
+          {
+            "module": "Mathlib.Algebra.Polynomial.Basic",
+            "declaration": "Polynomial.induction_on'",
+            "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+            "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/Algebra/Polynomial/Basic.lean#L847",
+            "use": "Compiled proof or its support. Proves the coefficient polynomial commutes by the additive and monomial cases."
+          },
+          {
+            "module": "Mathlib.Algebra.Polynomial.Degree.Defs",
+            "declaration": "Polynomial.degree_C_mul_X_le",
+            "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+            "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/Algebra/Polynomial/Degree/Defs.lean#L209",
+            "use": "Compiled proof or its support. Bounds the lower term of the cubic relation."
+          },
+          {
+            "module": "Mathlib.Algebra.Polynomial.Monic",
+            "declaration": "Polynomial.monic_X_pow_sub",
+            "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+            "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/Algebra/Polynomial/Monic.lean#L436",
+            "use": "Compiled proof or its support. Produces the monic cubic from the strict bound on its lower term."
+          },
+          {
+            "module": "Mathlib.RingTheory.TwoSidedIdeal.Operations",
+            "declaration": "TwoSidedIdeal.span",
+            "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+            "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/RingTheory/TwoSidedIdeal/Operations.lean#L52",
+            "use": "Reviewed statement and compiled proof or its support. Defines the ideal whose elements are characterized as multiples."
+          },
+          {
+            "module": "Mathlib.RingTheory.TwoSidedIdeal.Operations",
+            "declaration": "TwoSidedIdeal.span_induction",
+            "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+            "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/RingTheory/TwoSidedIdeal/Operations.lean#L86",
+            "use": "Compiled proof or its support. Proves every element of the span is a multiple by the generator, additive and absorption cases."
+          },
+          {
+            "module": "Mathlib.RingTheory.TwoSidedIdeal.Operations",
+            "declaration": "TwoSidedIdeal.subset_span",
+            "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+            "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/RingTheory/TwoSidedIdeal/Operations.lean#L55",
+            "use": "Compiled proof or its support. Places the generator in the span for the reverse implication."
+          }
+        ],
+        "approach": "The proof extracts the center memberships of the swap sum and the commutator sum from CentralityCubicRelationAndCoefficients. It packages evaluation with commuting coefficient images, proves centrality and monicity, and identifies the two-sided ideal by span induction. The named right-branch map comes through the centrality dependency. Direct planned references in the reviewed statement are RootSwapOrbitSum, WreathCommutatorSum. Direct planned references in the compiled proof and its local support are CentralityCubicRelationAndCoefficients, RootSwapOrbitSum, WreathCommutatorSum. Other registered definitions present in the elaborated terms arrive transitively, including BinaryWreathCoordinates through CentralityCubicRelationAndCoefficients, WreathConjugacyClassSum through CentralityCubicRelationAndCoefficients, WreathNormalFormMap through CentralityCubicRelationAndCoefficients. The source and object digests match the successful native receipt. Its axiom audit records propext, Classical.choice and Quot.sound.",
+        "proofHash": "4cc5fc46267a178017f6ab6a0034f7c67f65008f3ec85d1573322ba0b3bf3112"
+      },
+      {
+        "id": "CentralMonicDivision",
+        "deps": [
+          "CentralPolynomialEvaluation",
+          "WreathCommutatorSum"
+        ],
+        "available": [
+          {
+            "module": "Mathlib.Algebra.Polynomial.Degree.Defs",
+            "declaration": "Polynomial.degree_C_mul_X_le",
+            "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+            "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/Algebra/Polynomial/Degree/Defs.lean#L209",
+            "use": "Compiled proof or its support. Bounds the term of lower degree."
+          },
+          {
+            "module": "Mathlib.Algebra.Polynomial.Degree.Operations",
+            "declaration": "Polynomial.degree_sub_eq_left_of_degree_lt",
+            "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+            "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/Algebra/Polynomial/Degree/Operations.lean#L574",
+            "use": "Compiled proof or its support. Calculates the degree of the cubic by strict comparison with its lower term."
+          },
+          {
+            "module": "Mathlib.Algebra.Polynomial.Degree.Operations",
+            "declaration": "Polynomial.Monic.degree_mul",
+            "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+            "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/Algebra/Polynomial/Degree/Operations.lean#L323",
+            "use": "Compiled proof or its support. Gives the degree of each nonzero multiple of the monic cubic."
+          },
+          {
+            "module": "Mathlib.Algebra.Polynomial.Div",
+            "declaration": "Polynomial.modByMonic_add_div",
+            "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+            "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/Algebra/Polynomial/Div.lean#L265",
+            "use": "Compiled proof or its support. Supplies p minus the remainder as a multiple of the cubic."
+          },
+          {
+            "module": "Mathlib.Algebra.Polynomial.Div",
+            "declaration": "Polynomial.degree_modByMonic_lt",
+            "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+            "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/Algebra/Polynomial/Div.lean#L151",
+            "use": "Compiled proof or its support. Bounds the unique remainder by degree 3."
+          },
+          {
+            "module": "Mathlib.Algebra.Polynomial.Degree.Defs",
+            "declaration": "Polynomial.degree_sub_le",
+            "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+            "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/Algebra/Polynomial/Degree/Defs.lean#L523",
+            "use": "Compiled proof or its support. Bounds the difference of two candidate remainders."
+          },
+          {
+            "module": "Mathlib.RingTheory.TwoSidedIdeal.Basic",
+            "declaration": "TwoSidedIdeal.rel_iff",
+            "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+            "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/RingTheory/TwoSidedIdeal/Basic.lean#L86",
+            "use": "Compiled proof or its support. Composes equalities modulo the ideal to compare two candidate remainders."
+          }
+        ],
+        "approach": "CentralPolynomialEvaluation supplies centrality, monicity and the two-sided multiple characterization. The proof derives the degree of the divisor and proves uniqueness by the lower bound on nonzero multiples. WreathCommutatorSum occurs in the reviewed divisor. Direct planned references in the reviewed statement are WreathCommutatorSum. Direct planned references in the compiled proof and its local support are CentralPolynomialEvaluation, WreathCommutatorSum. Other registered definitions present in the elaborated terms arrive transitively, including RootSwapOrbitSum through CentralPolynomialEvaluation, WreathNormalFormMap through CentralPolynomialEvaluation. The source and object digests match the successful native receipt. Its axiom audit records propext, Classical.choice and Quot.sound.",
+        "proofHash": "1f0ce71011e739941d016ba9d43883844b888a6d5bfc50fa8929be46342c083c"
+      },
+      {
+        "id": "ExactNormalFormKernel",
+        "deps": [
+          "CentralityCubicRelationAndCoefficients",
+          "ClassSumAnnihilators",
+          "ScalarTorsionKernelWitness",
+          "WreathNormalFormMap",
+          "WreathGeneratedAlgebra",
+          "WreathConjugacyClassSum",
+          "BinaryWreathCoordinates"
+        ],
+        "available": [
+          {
+            "module": "Mathlib.Algebra.Algebra.Subalgebra.Lattice",
+            "declaration": "Algebra.adjoin",
+            "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+            "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/Algebra/Algebra/Subalgebra/Lattice.lean#L35",
+            "use": "Compiled proof or its support. The normal-form range is compared to the generated subalgebra by the checked definitional equality."
+          },
+          {
+            "module": "Mathlib.Algebra.Algebra.Subalgebra.Lattice",
+            "declaration": "Algebra.adjoin_le",
+            "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+            "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/Algebra/Algebra/Subalgebra/Lattice.lean#L553",
+            "use": "Compiled proof or its support. Uses inclusion of the generators in the auxiliary range subalgebra."
+          },
+          {
+            "module": "Mathlib.Algebra.Algebra.Subalgebra.Lattice",
+            "declaration": "Algebra.subset_adjoin",
+            "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+            "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/Algebra/Algebra/Subalgebra/Lattice.lean#L519",
+            "use": "Compiled proof or its support. Places the three normal-form terms into the reviewed generated subalgebra."
+          },
+          {
+            "module": "Mathlib.Algebra.Ring.Subring.Basic",
+            "declaration": "Subring.mem_center_iff",
+            "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+            "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/Algebra/Ring/Subring/Basic.lean#L373",
+            "use": "Compiled proof or its support. Uses the coefficient theorem’s centrality to compute right multiplication by the swap."
+          },
+          {
+            "module": "Mathlib.Algebra.Module.Submodule.Ker",
+            "declaration": "LinearMap.ker_eq_bot",
+            "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+            "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/Algebra/Module/Submodule/Ker.lean#L201",
+            "use": "Compiled proof or its support. Turns the annihilation argument for the zero fibre into injectivity."
+          }
+        ],
+        "approach": "The coefficient theorem gives b=0, a=−N • c and the remaining annihilation conditions using the coordinate equivalence. The checked range proof closes under right multiplication by the branch and the swap, then compares to the reviewed adjoin. Injectivity in the regular case uses ClassSumAnnihilators. ScalarTorsionKernelWitness proves the converse. Direct planned references in the reviewed statement are WreathNormalFormMap, WreathGeneratedAlgebra, WreathConjugacyClassSum. Direct planned references in the compiled proof and its local support are CentralityCubicRelationAndCoefficients, ClassSumAnnihilators, ScalarTorsionKernelWitness, WreathNormalFormMap, WreathGeneratedAlgebra, WreathConjugacyClassSum, BinaryWreathCoordinates. Other registered definitions present in the elaborated terms arrive transitively, including RootSwapOrbitSum through CentralityCubicRelationAndCoefficients, WreathCommutatorSum through CentralityCubicRelationAndCoefficients. The source and object digests match the successful native receipt. Its axiom audit records propext, Classical.choice and Quot.sound.",
+        "proofHash": "6b2a05b37b9e840981b17edb4eb10c89bf9c4c5601dbe24fe88335e80ffd912d"
+      },
+      {
+        "id": "PresentationAndExactModularObstruction",
+        "deps": [
+          "ExactNormalFormKernel",
+          "CentralPolynomialEvaluation",
+          "CentralMonicDivision",
+          "WreathGeneratedAlgebra",
+          "WreathConjugacyClassSum",
+          "WreathCommutatorSum",
+          "CentralityCubicRelationAndCoefficients",
+          "WreathNormalFormMap"
+        ],
+        "available": [
+          {
+            "module": "Mathlib.Algebra.Polynomial.Eval.Defs",
+            "declaration": "Polynomial.eval₂RingHom'",
+            "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+            "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/Algebra/Polynomial/Eval/Defs.lean#L177",
+            "use": "Reviewed statement and compiled proof or its support. The reviewed evaluation on the noncommutative coefficient algebra, using commutation of beta with z."
+          },
+          {
+            "module": "Mathlib.Algebra.Polynomial.Basic",
+            "declaration": "Polynomial.induction_on'",
+            "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+            "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/Algebra/Polynomial/Basic.lean#L847",
+            "use": "Compiled proof or its support. Shows the evaluation lands in the generated subalgebra by checking monomials and addition."
+          },
+          {
+            "module": "Mathlib.Algebra.Polynomial.Degree.Support",
+            "declaration": "Polynomial.as_sum_range_C_mul_X_pow'",
+            "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+            "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/Algebra/Polynomial/Degree/Support.lean#L89",
+            "use": "Compiled proof or its support. Expands each degree-below-three representative into the coefficient triple."
+          },
+          {
+            "module": "Mathlib.Algebra.Polynomial.Coeff",
+            "declaration": "Polynomial.coeff_X_pow",
+            "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+            "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/Algebra/Polynomial/Coeff.lean#L170",
+            "use": "Compiled proof or its support. Recovers the entries of the normal polynomial in the low degrees."
+          },
+          {
+            "module": "Mathlib.Algebra.Polynomial.Coeff",
+            "declaration": "Polynomial.coeff_C_mul",
+            "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+            "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/Algebra/Polynomial/Coeff.lean#L140",
+            "use": "Compiled proof or its support. Reads coefficient placement in the proof that the displayed triples are distinct."
+          },
+          {
+            "module": "Mathlib.Algebra.Polynomial.Basic",
+            "declaration": "Polynomial.commute_X",
+            "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+            "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/Algebra/Polynomial/Basic.lean#L457",
+            "use": "Compiled proof or its support. Permits switching coefficient sides in the polynomial and after passing to D."
+          },
+          {
+            "module": "Mathlib.Algebra.Ring.Subsemiring.Basic",
+            "declaration": "RingHom.codRestrict",
+            "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+            "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/Algebra/Ring/Subsemiring/Basic.lean#L740",
+            "use": "Compiled proof or its support. Restricts the evaluator to the generated subalgebra."
+          },
+          {
+            "module": "Mathlib.RingTheory.TwoSidedIdeal.Operations",
+            "declaration": "TwoSidedIdeal.span_le",
+            "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+            "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/RingTheory/TwoSidedIdeal/Operations.lean#L76",
+            "use": "Compiled proof or its support. Checks containment in the evaluation kernel from the vanishing generator."
+          },
+          {
+            "module": "Mathlib.RingTheory.TwoSidedIdeal.Basic",
+            "declaration": "TwoSidedIdeal.ringCon_le_iff",
+            "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+            "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/RingTheory/TwoSidedIdeal/Basic.lean#L114",
+            "use": "Compiled proof or its support. Moves the ideal containment to ring-congruence containment."
+          },
+          {
+            "module": "Mathlib.RingTheory.TwoSidedIdeal.Kernel",
+            "declaration": "TwoSidedIdeal.ker_ringCon",
+            "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+            "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/RingTheory/TwoSidedIdeal/Kernel.lean#L44",
+            "use": "Compiled proof or its support. Identifies the kernel congruence with equal evaluations."
+          },
+          {
+            "module": "Mathlib.RingTheory.TwoSidedIdeal.Basic",
+            "declaration": "TwoSidedIdeal.rel_iff",
+            "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+            "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/RingTheory/TwoSidedIdeal/Basic.lean#L86",
+            "use": "Compiled proof or its support. Connects congruence of representatives with their difference in the ideal."
+          },
+          {
+            "module": "Mathlib.RingTheory.TwoSidedIdeal.Kernel",
+            "declaration": "TwoSidedIdeal.ker_ringCon_mk'",
+            "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+            "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/RingTheory/TwoSidedIdeal/Kernel.lean#L63",
+            "use": "Compiled proof or its support. Identifies the kernel of the canonical quotient map with the reviewed ideal."
+          },
+          {
+            "module": "Mathlib.RingTheory.TwoSidedIdeal.Kernel",
+            "declaration": "TwoSidedIdeal.mem_ker",
+            "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+            "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/RingTheory/TwoSidedIdeal/Kernel.lean#L46",
+            "use": "Compiled proof or its support. Turns quotient-kernel membership into the zero evaluation used by the coefficient test."
+          },
+          {
+            "module": "Mathlib.RingTheory.TwoSidedIdeal.Kernel",
+            "declaration": "TwoSidedIdeal.ker_eq_bot",
+            "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+            "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/RingTheory/TwoSidedIdeal/Kernel.lean#L49",
+            "use": "Compiled proof or its support. Relates bottom kernel and injectivity in the kernel criterion."
+          },
+          {
+            "module": "Mathlib.RingTheory.Congruence.Hom",
+            "declaration": "RingCon.lift",
+            "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+            "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/RingTheory/Congruence/Hom.lean#L158",
+            "use": "Compiled proof or its support. Factors the evaluation through the reviewed ring congruence."
+          },
+          {
+            "module": "Mathlib.RingTheory.Congruence.Hom",
+            "declaration": "RingCon.lift_mk'",
+            "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+            "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/RingTheory/Congruence/Hom.lean#L166",
+            "use": "Compiled proof or its support. Computes the quotient evaluator on representatives."
+          },
+          {
+            "module": "Mathlib.RingTheory.Congruence.Defs",
+            "declaration": "RingCon.mk'_surjective",
+            "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+            "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/RingTheory/Congruence/Defs.lean#L504",
+            "use": "Compiled proof or its support. Lets the proof choose a polynomial representative of each quotient class."
+          },
+          {
+            "module": "Mathlib.Algebra.Ring.Equiv",
+            "declaration": "RingEquiv.ofBijective",
+            "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+            "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/Algebra/Ring/Equiv.lean#L437",
+            "use": "Compiled proof or its support. Upgrades the constructed lift under the regularity condition."
+          },
+          {
+            "module": "Mathlib.Algebra.Module.RingHom",
+            "declaration": "Module.compHom",
+            "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+            "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/Algebra/Module/RingHom.lean#L57",
+            "use": "Reviewed statement and compiled proof or its support. Gives the reviewed left and opposite scalar restrictions along the induced coefficient hom."
+          },
+          {
+            "module": "Mathlib.Algebra.Module.Opposite",
+            "declaration": "Semiring.toOppositeModule",
+            "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+            "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/Algebra/Module/Opposite.lean#L32",
+            "use": "Reviewed statement and compiled proof or its support. Supplies the action by right multiplication used by the opposite restriction."
+          },
+          {
+            "module": "Mathlib.LinearAlgebra.Finsupp.LinearCombination",
+            "declaration": "Fintype.linearCombination",
+            "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+            "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/LinearAlgebra/Finsupp/LinearCombination.lean#L313",
+            "use": "Compiled proof or its support. Forms the linear map from a finite set of coefficients to the three basis elements."
+          },
+          {
+            "module": "Mathlib.LinearAlgebra.Basis.Defs",
+            "declaration": "Module.Basis.ofEquivFun",
+            "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+            "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/LinearAlgebra/Basis/Defs.lean#L270",
+            "use": "Compiled proof or its support. Constructs both finite coefficient-side bases from the proved linear equivalences."
+          },
+          {
+            "module": "Mathlib.LinearAlgebra.Basis.Prod",
+            "declaration": "Module.Basis.prod",
+            "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+            "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/LinearAlgebra/Basis/Prod.lean#L43",
+            "use": "Compiled proof or its support. Combines the three copies of the group basis."
+          },
+          {
+            "module": "Mathlib.Algebra.MonoidAlgebra.Module",
+            "declaration": "MonoidAlgebra.basis",
+            "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+            "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/Algebra/MonoidAlgebra/Module.lean#L189",
+            "use": "Compiled proof or its support. Supplies the group basis to transport through the normal-form map."
+          },
+          {
+            "module": "Mathlib.LinearAlgebra.FreeModule.Basic",
+            "declaration": "Module.Free.of_basis",
+            "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+            "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/LinearAlgebra/FreeModule/Basic.lean#L66",
+            "use": "Compiled proof or its support. Turns the transported basis into R-module freeness."
+          },
+          {
+            "module": "Mathlib.LinearAlgebra.Dimension.StrongRankCondition",
+            "declaration": "Module.finrank_eq_card_basis",
+            "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+            "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/LinearAlgebra/Dimension/StrongRankCondition.lean#L438",
+            "use": "Compiled proof or its support. Computes the R-rank from the product basis indices."
+          }
+        ],
+        "approach": "The proof takes the evaluation from CentralPolynomialEvaluation, kills the divisor by the registered cubic, and uses CentralMonicDivision to obtain the unique low-degree representative. ExactNormalFormKernel supplies the exact kernel, range and injectivity criterion. The lift on the two-sided quotient gives the required ring equivalence, both coefficient-side bases and the R-rank. Direct planned references in the reviewed statement are WreathGeneratedAlgebra, WreathConjugacyClassSum, WreathCommutatorSum, WreathNormalFormMap. Direct planned references in the compiled proof and its local support are ExactNormalFormKernel, CentralPolynomialEvaluation, CentralMonicDivision, WreathGeneratedAlgebra, WreathConjugacyClassSum, WreathCommutatorSum, CentralityCubicRelationAndCoefficients, WreathNormalFormMap. Other registered definitions present in the elaborated terms arrive transitively, including BinaryWreathCoordinates through ExactNormalFormKernel, RootSwapOrbitSum through ExactNormalFormKernel. The source and object digests match the successful native receipt. Its axiom audit records propext, Classical.choice and Quot.sound.",
+        "proofHash": "b18362847ff6f1a012de709178684517476283ef6044683dceafd169f20c2427"
+      },
+      {
+        "id": "PowersIntegralAndFieldCoefficients",
+        "deps": [
+          "CentralityCubicRelationAndCoefficients",
+          "PresentationAndExactModularObstruction",
+          "ScalarTorsionKernelWitness",
+          "FreeRootSwapOrbit",
+          "BinaryWreathTower",
+          "RootSwapOrbitSum",
+          "WreathCommutatorSum",
+          "WreathGeneratedAlgebra",
+          "WreathNormalFormMap"
+        ],
+        "available": [
+          {
+            "module": "Mathlib.Algebra.CharP.Defs",
+            "declaration": "CharP.cast_eq_zero_iff",
+            "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+            "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/Algebra/CharP/Defs.lean#L48",
+            "use": "Compiled proof or its support. Converts the order cast vanishing over the field to the divisibility condition."
+          },
+          {
+            "module": "Mathlib.Algebra.CharZero.Defs",
+            "declaration": "Nat.cast_ne_zero",
+            "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+            "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/Algebra/CharZero/Defs.lean#L75",
+            "use": "Compiled proof or its support. Checks the nonzero natural-number cast in characteristic zero from the positive group order."
+          },
+          {
+            "module": "Mathlib.Algebra.Polynomial.Eval.Defs",
+            "declaration": "Polynomial.eval₂_C",
+            "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+            "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/Algebra/Polynomial/Eval/Defs.lean#L70",
+            "use": "Compiled proof or its support. Computes the coefficient contribution when evaluating the explicit bad-characteristic class."
+          },
+          {
+            "module": "Mathlib.Algebra.Polynomial.Eval.Defs",
+            "declaration": "Polynomial.eval₂_X",
+            "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+            "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/Algebra/Polynomial/Eval/Defs.lean#L73",
+            "use": "Compiled proof or its support. Computes the variable contribution when evaluating that class."
+          }
+        ],
+        "approach": "The powers project the cubic from CentralityCubicRelationAndCoefficients. The integral, field and complex cases project the evaluated presentation, kernels and ranks from PresentationAndExactModularObstruction. The bad-characteristic case uses the nonzero triple from ScalarTorsionKernelWitness and quotient representative uniqueness. FreeRootSwapOrbit supplies the source sum and generated-algebra equalities on the binary tower. Direct planned references in the reviewed statement are BinaryWreathTower, RootSwapOrbitSum, WreathCommutatorSum, WreathGeneratedAlgebra, WreathNormalFormMap. Direct planned references in the compiled proof and its local support are CentralityCubicRelationAndCoefficients, PresentationAndExactModularObstruction, ScalarTorsionKernelWitness, FreeRootSwapOrbit, BinaryWreathTower, RootSwapOrbitSum, WreathCommutatorSum, WreathGeneratedAlgebra, WreathNormalFormMap. Other registered definitions present in the elaborated terms arrive transitively, including BinaryWreathCoordinates through CentralityCubicRelationAndCoefficients, WreathConjugacyClassSum through CentralityCubicRelationAndCoefficients. The source and object digests match the successful native receipt. Its axiom audit records propext, Classical.choice and Quot.sound.",
+        "proofHash": "675f129f9f463bdca5cd6a90a17114db7d0a6c431c167f2b56b42fadfca4e8f8"
+      }
+    ],
+    "repairs": [],
+    "artifacts": [
+      "/home/lazyinspirit/Projects/wreath-one-step-presentation-lean/evidence/agent-work/proof-coordinator-7cef2c75-4639-4bb1-b340-61a0c568c6b7/LocateProofReferences.lean",
+      "/home/lazyinspirit/Projects/wreath-one-step-presentation-lean/evidence/agent-work/proof-coordinator-7cef2c75-4639-4bb1-b340-61a0c568c6b7/LocateProofReferences.log",
+      "/home/lazyinspirit/Projects/wreath-one-step-presentation-lean/evidence/agent-work/proof-coordinator-7cef2c75-4639-4bb1-b340-61a0c568c6b7/ObserveProofReferences.lean",
+      "/home/lazyinspirit/Projects/wreath-one-step-presentation-lean/evidence/agent-work/proof-coordinator-7cef2c75-4639-4bb1-b340-61a0c568c6b7/ObserveProofReferences.log",
+      "/home/lazyinspirit/Projects/wreath-one-step-presentation-lean/evidence/agent-work/proof-coordinator-7cef2c75-4639-4bb1-b340-61a0c568c6b7/proposal.json",
+      "/home/lazyinspirit/Projects/wreath-one-step-presentation-lean/evidence/agent-work/proof-coordinator-7cef2c75-4639-4bb1-b340-61a0c568c6b7/receipt_audit.json"
+    ]
+  }
+}

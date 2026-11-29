@@ -1,0 +1,2 @@
+import WreathPresentation.CentralityCubicRelationAndCoefficients
+#print axioms CentralityCubicRelationAndCoefficients

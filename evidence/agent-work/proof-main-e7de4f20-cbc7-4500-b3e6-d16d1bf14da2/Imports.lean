@@ -1,0 +1,7 @@
+import Mathlib.Basic.Complex.Basic
+import WreathPresentation.RootSwapOrbitSum
+import WreathPresentation.BinaryWreathTower
+import WreathPresentation.WreathGeneratedAlgebra
+import WreathPresentation.BinaryWreathCoordinates
+
+set_option maxHeartbeats 2000000

@@ -1,0 +1,2 @@
+import WreathPresentation.WreathGeneratedAlgebra
+#print axioms WreathGeneratedAlgebra

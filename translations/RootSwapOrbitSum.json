@@ -1,0 +1,10 @@
+{
+  "type": "∀ {R H : Type*} [CommRing R] [Nontrivial R] [Group H] [Fintype H],\n  MonoidAlgebra R (RegularWreathProduct H (Multiplicative (ZMod 2)))",
+  "value": "fun {R H} [CommRing R] [Nontrivial R] [Group H] [Fintype H] =>\n  Finset.sum Finset.univ fun x : H =>\n    MonoidAlgebra.single\n      ((_root_.BinaryWreathCoordinates (H := H)).1 (x, x⁻¹, (1 : ZMod 2))) (1 : R)",
+  "source": "portal",
+  "sourceReason": "Alphabeta Math item RootSwapOrbitSum supplies the exact definition because the plan lists article as null. The owner request uses the sum as a generator of the actual generated subalgebra over a nonzero commutative ring. The same definition covers the owner's separate trivial-group boundary. The supplied defect-report URL redirected to the Im–Oğuz arXiv v2 abstract, where a standalone report was unavailable. [Alphabeta Math item RootSwapOrbitSum, Ian Xiao, A one-step wreath algebra: integral presentation and modular kernel, §1, p. 1](https://raw.githubusercontent.com/Alphabeta-Math/wreath-one-step-presentation-lean/a8b0f80b5ff6f2b396350995639dec4b47042dcb/english/wreath-one-step-presentation.pdf#page=1) [Defect report](https://arxiv.org/abs/2106.07776v2/prerequisite-omissions-and-potential-defects)",
+  "artifacts": [
+    "/home/lazyinspirit/Projects/wreath-one-step-presentation-lean/evidence/agent-work/translator-8fbdb10f-2d51-4fa9-93f2-9afd3250e33c/Check.lean",
+    "/home/lazyinspirit/Projects/wreath-one-step-presentation-lean/evidence/agent-work/translator-8fbdb10f-2d51-4fa9-93f2-9afd3250e33c/proposal.json"
+  ]
+}

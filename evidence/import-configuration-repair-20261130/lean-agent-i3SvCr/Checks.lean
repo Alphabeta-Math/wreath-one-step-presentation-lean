@@ -1,0 +1,27 @@
+import WreathPresentation.WreathConjugacyClassSum
+import Mathlib.LinearAlgebra.Finsupp.LinearCombination
+
+#check Nat.card_coe_finset
+#check Set.ncard_coe_finset
+#check Equiv.Set.ofEq
+#check ConjClasses.mk_surjective
+#check Finite.of_surjective
+#check MonoidAlgebra.coeff_sum
+#check MonoidAlgebra.coeff_single_apply
+#check MonoidAlgebra.coeff_add
+#check MonoidAlgebra.of_apply
+#check MonoidAlgebra.smul_mul_assoc
+#check MonoidAlgebra.mul_smul_comm
+#check smul_mul_assoc
+#check mul_smul_comm
+#check Finsupp.sum_fintype
+#check Finsupp.linearCombination_apply
+#check Finset.sum_ite_eq
+#check Finset.sum_ite_eq'
+#check Subring.mem_center_iff
+#check Subring.mul_mem
+#check MonoidAlgebra.ext
+#check IsConj.inv
+#check SemiconjBy.inv_right
+#check Finset.coe_filter
+#check Finset.coe_univ

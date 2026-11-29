@@ -1,0 +1,6 @@
+{
+  "type": "∀ {R H : Type*} [CommRing R] [Nontrivial R] [Group H] [Fintype H] [Nontrivial H],\n    (ConjClasses H → MonoidAlgebra R H) × (H → ConjClasses H) × (H → Nat)",
+  "value": "fun {R H} _ _ _ _ _ => by\n    classical\n    exact\n      (fun C => Finset.sum\n        (Finset.filter (fun h : H => h ∈ ConjClasses.carrier C) Finset.univ)\n        (fun h => MonoidAlgebra.single h (1 : R)),\n       ConjClasses.mk,\n       fun h => Nat.card ↥(Subgroup.centralizer (Set.singleton h)))",
+  "source": "portal",
+  "sourceReason": "Alphabeta Math item WreathConjugacyClassSum. Ian Xiao, A one-step wreath algebra: integral presentation and modular kernel, §1, p. 2, paragraph immediately before Lemma 1. The plan supplies the exact definition in the portal entry. The owner request specifies a finite nontrivial group and a nonzero commutative coefficient ring. The supplied defect-report URL redirects to the Im–Oğuz arXiv abstract, which provides no standalone defect report. https://raw.githubusercontent.com/Alphabeta-Math/wreath-one-step-presentation-lean/a8b0f80b5ff6f2b396350995639dec4b47042dcb/english/wreath-one-step-presentation.pdf#page=2"
+}

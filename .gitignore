@@ -7,3 +7,4 @@
 *.olean
 *.ilean
 *.trace
+.compile.lock

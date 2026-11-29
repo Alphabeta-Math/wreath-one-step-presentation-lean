@@ -1,7 +1,16 @@
 {
-  "source_commit": "a8b0f80b5ff6f2b396350995639dec4b47042dcb",
-  "sha256": {
-    "english/wreath-one-step-presentation.tex": "b953539e018346754106560a0f2a78b061e51fa178d14f0792bbc141cbc445f3",
-    "english/wreath-one-step-presentation.pdf": "6a780ca931efe72115fb15f3a9e0064d3aa7f693b8c1c006b9f0e995fe0774de"
-  }
+  "reviewed_source": {
+    "source_commit": "a8b0f80b5ff6f2b396350995639dec4b47042dcb",
+    "sha256": {
+      "english/wreath-one-step-presentation.tex": "b953539e018346754106560a0f2a78b061e51fa178d14f0792bbc141cbc445f3",
+      "english/wreath-one-step-presentation.pdf": "6a780ca931efe72115fb15f3a9e0064d3aa7f693b8c1c006b9f0e995fe0774de"
+    }
+  },
+  "current_files_sha256": {
+    "english/wreath-one-step-presentation.tex": "5ea11ef38f0e05943c2c12013408f1ac1ff4acbc36537d53c4f1efeaa9a8be92",
+    "english/wreath-one-step-presentation.pdf": "8d1a167b8d2b7bab811bf51b859055658a7c7861b9aae1ba8fa945bcc738b43e"
+  },
+  "mathematical_body_sha256": "e17d09adf39b8fcde98b113a8133ad365af0adc87e4b5e92b08e5147fcbad4a9",
+  "editorial_changes": "Verification status and a precise versioned paper citation only; mathematical sections unchanged.",
+  "diff": "evidence/english-final-editorial-diff.patch"
 }

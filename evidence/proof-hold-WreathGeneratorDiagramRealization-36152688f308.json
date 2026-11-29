@@ -1,0 +1,8 @@
+{
+  "previous": "The existing dependencies cannot import the exact explicit composite theorem. Configure input.itemImports.WreathGeneratorDiagramRealization = [\"Proofs.FiniteOrbitSumDiagram\", \"Proofs.GroupElementDotCriterion\"] with the native pinned cache, then resume after the existing InductionFiniteOrbitBasis and FreeRootSwapOrbit prerequisites. The current engine only accepts Mathlib modules in an author proposal’s mathlibImports.",
+  "decision": {
+    "id": "WreathGeneratorDiagramRealization",
+    "action": "release",
+    "reason": "The exact pinned cached owner-library imports requested by the native coordinator are now configured in input.itemImports. Preserve endpoint and require normal compilation, axiom audit and coordinator verification."
+  }
+}

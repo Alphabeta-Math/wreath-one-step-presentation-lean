@@ -1,0 +1,16 @@
+{
+  "source": "Im\u2013Oguz arXiv:2106.07776v2, original p.13",
+  "restrictionIndex": {
+    "status": "confirmed printed index typo",
+    "quote": "Let the symbol n(k)m denote the CAk as an (An, Am)-bimodule. ... Res^{n-1}_n corresponds to {}_{n-1}(n-1)_n tensor_n - .",
+    "correction": "Use the bimodule {}_{A_{n-1}} C[A_n]_{A_n}.",
+    "evidence": "Regular right multiplication by A_n is closed on C[A_n], whereas C[A_{n-1}] is not closed under multiplication by elements of A_n outside A_{n-1}. Tensoring the printed bimodule with the regular C[A_n]-module would also give the wrong dimension for restriction.",
+    "quoteFormat": "Mathematical transcription of the displayed notation, with an explicit ellipsis."
+  },
+  "mackeyNotation": {
+    "status": "dismissed as a notation ambiguity; no mathematical source error asserted",
+    "locator": "Theorem4.1, formula(9), same page",
+    "observation": "The displayed restriction from H to K intersect gHg^-1 requires the usual conjugation transport when interpreted as ordinary subgroup restriction. Identifying H with its conjugate supplies that transport. The source convention was not independently resolved in this scoped reading, so absence of an explicit conjugation symbol is not classified as a false theorem.",
+    "scope": "Formula(9) is not a logical supplier for the current coefficient-ring proof; the imported owner machinery has explicitly typed conjugation embeddings."
+  }
+}

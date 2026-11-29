@@ -2,15 +2,15 @@
 
 By **Ian Xiao (Alphabeta-Math)**. Native Lean workflow Steps 2–4 for the one-step generator algebra explicitly discussed in Im–Oğuz, arXiv:2106.07776v2, §4.3 p.17. This is a different question from the completed mixed-Hom vector-space result.
 
-The main target is an exact coefficient-ring kernel and regularity criterion for the cubic presentation. The complex spectral identity overlaps with established wreath-product Jucys–Murphy theory; it is not presented as a new spectral theorem. All new Lean endpoints require three independent GPT-6.1 Sol/high translation reviews before proof acceptance.
+The main target is an exact coefficient-ring kernel and regularity criterion for the cubic presentation. The complex spectral identity overlaps with established wreath-product Jucys–Murphy theory; it is not presented as a new spectral theorem. All 24 planned statements passed three independent GPT-6.1 Sol/high translation reviews; the [review index](TRANSLATION_REVIEW.md) links the 72 matching accept decisions.
 
-[English proof draft (LaTeX)](english/wreath-one-step-presentation.tex) · [PDF](english/wreath-one-step-presentation.pdf) · [Prior-art boundary and source corrections](sources/prior-art-and-kernel.md)
+[English proof (LaTeX)](english/wreath-one-step-presentation.tex) · [PDF](english/wreath-one-step-presentation.pdf) · [Prior-art boundary and source corrections](sources/prior-art-and-kernel.md)
 
 Codex is used for ideation and Lean formalization. The work uses machinery that I developed in [*Bimodule String Diagrams and the Generalized Mackey Decomposition*](https://github.com/Alphabeta-Math/mackey-bimodule-diagrams-lean). I take full responsibility for the correctness of the proofs and their formalization.
 
-Status: mathematical candidate and dependency investigation; no completed native proof or site acceptance is asserted at initialization.
+Status: native Steps 2–4 are complete. All 24 supporting Lean items compiled and passed their axiom checks; the continuing coordinator verified the final proof graph, and all modules import together. [Verification report](VERIFICATION.md) · [Exact receipts](evidence/final-step4-verification.json). Step 5 repository closeout remains deferred in the saved native state.
 
-Formal verification in progress.
+Native Steps 2–4 are verified; the separately deferred Step 5 closeout remains pending.
 
 [Article](https://raw.githubusercontent.com/Alphabeta-Math/wreath-one-step-presentation-lean/a8b0f80b5ff6f2b396350995639dec4b47042dcb/english/wreath-one-step-presentation.pdf) · [Alphabeta Math](https://arxiv.org/abs/2106.07776v2)
 
@@ -30,6 +30,7 @@ graph TD
   CentralityCubicRelationAndCoefficients["Centrality, cubic relation, and<br/>coefficients"]
   SwapSummandConjugation["Conjugation of the swap summands"]
   SquareExpansionAndConjugationFibres["Square expansion and conjugation<br/>fibres"]
+  CubicCoefficientCount["Coefficient count for the cubic"]
   ClassSumAnnihilators["Class-sum annihilators"]
   InverseClassSumProduct["Identity and nonidentity<br/>coefficients of the inverse-class<br/>product"]
   ExactNormalFormKernel["Exact normal-form kernel"]
@@ -39,17 +40,17 @@ graph TD
   CentralMonicDivision["Monic division over the<br/>associative coefficient ring"]
   PowersIntegralAndFieldCoefficients["Powers, integral and field<br/>coefficients"]
   FreeRootSwapOrbit["Free root-swap orbit and the<br/>source’s distinct-orbit sum"]
-  WreathGeneratorDiagramRealization["Diagram realization of the swap<br/>orbit sum and right-branch<br/>generators"]
   BinaryWreathCoordinates --> RootSwapOrbitSum
   RootSwapOrbitSum --> WreathGeneratedAlgebra
   RootSwapOrbitSum --> WreathNormalFormMap
   WreathCommutatorSum --> CentralityCubicRelationAndCoefficients
-  WreathNormalFormMap --> CentralityCubicRelationAndCoefficients
   SwapSummandConjugation --> CentralityCubicRelationAndCoefficients
   SquareExpansionAndConjugationFibres --> CentralityCubicRelationAndCoefficients
-  RootSwapOrbitSum --> SwapSummandConjugation
-  RootSwapOrbitSum --> SquareExpansionAndConjugationFibres
+  BinaryWreathCoordinates --> SwapSummandConjugation
+  WreathNormalFormMap --> SquareExpansionAndConjugationFibres
   WreathConjugacyClassSum --> SquareExpansionAndConjugationFibres
+  WreathCommutatorSum --> CubicCoefficientCount
+  SquareExpansionAndConjugationFibres --> CubicCoefficientCount
   InverseClassSumProduct --> ClassSumAnnihilators
   WreathConjugacyClassSum --> InverseClassSumProduct
   WreathGeneratedAlgebra --> ExactNormalFormKernel
@@ -64,12 +65,13 @@ graph TD
   FreeRootSwapOrbit --> PowersIntegralAndFieldCoefficients
   WreathGeneratedAlgebra --> FreeRootSwapOrbit
   BinaryWreathTower --> FreeRootSwapOrbit
-  FreeRootSwapOrbit --> WreathGeneratorDiagramRealization
 ```
+
+[Proof dependency graph](proof-graph.json) includes exact Lean suppliers and coverage.
 
 ## External proofs
 
-The only external library used is [mathlib](https://github.com/leanprover-community/mathlib4); see the [full list of external proofs](EXTERNAL_PROOFS.md).
+The proofs use [mathlib](https://github.com/leanprover-community/mathlib4); see the [full list of external proofs](EXTERNAL_PROOFS.md).
 
 ## Navigation and verification
 
@@ -79,4 +81,4 @@ The only external library used is [mathlib](https://github.com/leanprover-commun
 - translations/: independently reviewed types and definition values.
 - evidence/: reviews, compiler diagnostics and axiom audits.
 
-Run `lake update`, `lake exe cache get`, then `lake build`. The workflow additionally checks each declaration's axioms, permitting only propext, Classical.choice and Quot.sound.
+Run `lake update`, `lake exe cache get`, then `lake -j1 build`. The workflow additionally checks each declaration's axioms, permitting only propext, Classical.choice and Quot.sound.

@@ -1,0 +1,4 @@
+import WreathPresentation.WreathConjugacyClassSum
+
+#check Finsupp.linearCombination_eq_fintype_linearCombination_apply
+#check Fintype.linearCombination_apply

@@ -1,0 +1,2 @@
+import WreathPresentation.TrivialGroupBoundary
+#print axioms TrivialGroupBoundary
