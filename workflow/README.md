@@ -13,7 +13,7 @@ The wrapper passes through the actual command and output and bounds executing
 workers to five. It does not supply answers or change gate decisions.
 Model invocation metadata is recorded locally in `.lake/agent-models.jsonl`.
 
-One proof team is configured. `deferCloseout: true` keeps Step 5 separate from
+Two proof teams are configured, sharing a global five-agent execution cap. `deferCloseout: true` keeps Step 5 separate from
 the owner's requested Steps 2–4. No completed Step 4 or accepted endpoint is
 asserted merely by initializing the repository.
 
