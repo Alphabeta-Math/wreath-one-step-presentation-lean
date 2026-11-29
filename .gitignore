@@ -1,0 +1,9 @@
+.lake/
+.lean-workflow.lock
+.lean-workflow-teams
+*.aux
+*.log
+*.out
+*.olean
+*.ilean
+*.trace
