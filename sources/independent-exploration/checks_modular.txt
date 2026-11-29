@@ -1,0 +1,16 @@
+C2 mod 2: |H| regular=False, base-slice annihilator size=4
+C2 mod 3: |H| regular=True, base-slice annihilator size=1
+C2 mod 4: |H| regular=False, base-slice annihilator size=4
+C3 mod 2: |H| regular=True, base-slice annihilator size=1
+C3 mod 3: |H| regular=False, base-slice annihilator size=27
+C3 mod 4: |H| regular=True, base-slice annihilator size=1
+C3 mod 6: |H| regular=False, base-slice annihilator size=27
+C3 mod 9: |H| regular=False, base-slice annihilator size=27
+S3 mod 2: |H| regular=False, base-slice annihilator size=4
+S3 mod 3: |H| regular=False, base-slice annihilator size=81
+S3 mod 4: |H| regular=False, base-slice annihilator size=4
+S3 mod 5: |H| regular=True, base-slice annihilator size=1
+S3 mod 6: |H| regular=False, base-slice annihilator size=324
+D8 mod 2: |H| regular=False, base-slice annihilator size=256
+D8 mod 3: |H| regular=True, base-slice annihilator size=1
+D8 mod 4: |H| regular=False, base-slice annihilator size=65536

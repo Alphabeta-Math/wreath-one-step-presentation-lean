@@ -1,0 +1,4 @@
+C2: |H|=2, commutator-sum coefficient multiset=[4], basis rank=6. Cubic, centrality, square, and powers through 10 pass.
+C3: |H|=3, commutator-sum coefficient multiset=[9], basis rank=9. Cubic, centrality, square, and powers through 10 pass.
+S3: |H|=6, commutator-sum coefficient multiset=[9, 9, 18], basis rank=18. Cubic, centrality, square, and powers through 10 pass.
+D8: |H|=8, commutator-sum coefficient multiset=[24, 40], basis rank=24. Cubic, centrality, square, and powers through 10 pass.

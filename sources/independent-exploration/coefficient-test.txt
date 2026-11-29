@@ -1,0 +1,6 @@
+C2 Z/2 normal-form rank checks {2: 4} / 6 z² support 0 nonzero annihilator witness True
+S3 Z/3 normal-form rank checks {3: 14} / 18 z² support 9 nonzero annihilator witness True
+C2 Z/6 normal-form rank checks {2: 4, 3: 6} / 6 z² support 2 nonzero annihilator witness True
+C2 Z normal-form rank checks {3: 6, 5: 6} / 6 z² support 2 nonzero annihilator witness False
+S3 Z/5 normal-form rank checks {5: 18} / 18 z² support 14 nonzero annihilator witness False
+C4 Z/3 normal-form rank checks {3: 12} / 12 z² support 4 nonzero annihilator witness False
