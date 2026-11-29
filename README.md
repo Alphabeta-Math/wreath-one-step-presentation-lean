@@ -86,3 +86,5 @@ Run `lake update`, `lake exe cache get`, then `lake -j1 build`. The workflow add
 ## Abstract and submission review, 30 November 2026
 
 Both articles now identify the exact source question, its scope, and the specific use of Ian Xiao’s string-diagram machinery. [Two independent GPT-6.1 Sol/high reviews](docs/reviews/abstract-20261130) accepted the abstracts and the new one-step statement. The mathematical sections and existing proofs are unchanged. The source findings and reading limits are recorded in the review reports.
+
+[Published PDF](https://getcurious.cc/downloads/wreath-one-step-presentation.pdf) · [Source-scoped draft PR #115851](https://github.com/lefttosolve2/open-math-agents/pull/115851) · [Publication record](docs/publication-20261130.json). The draft awaits catalogue scope splitting and human translation review.

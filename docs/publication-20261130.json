@@ -1,0 +1,18 @@
+{
+  "date": "2026-11-30",
+  "author": "Ian Xiao",
+  "githubAccount": "Alphabeta-Math",
+  "pr": "https://github.com/lefttosolve2/open-math-agents/pull/115851",
+  "prStatus": "open draft; catalogue scope split and human translation review pending",
+  "scope": "One source subquestion; no claim of the full category or accepted-proof credit",
+  "publishedProofCommit": "c20d2c8a183ce6fcb2713b1a037925a36af49619",
+  "pdf": "https://getcurious.cc/downloads/wreath-one-step-presentation.pdf",
+  "pdfSha256": "294dbabcff02baec348684c76777fdbd195812d8940f69c7f06bb7f5e9c82ca5",
+  "siteCommit": "c59ff8662edf8bec8e5178d33c71578b5518978f",
+  "deployment": "Cloudflare Pages check completed successfully; canonical live PDF HTTP200, application/pdf and exact byte comparison passed",
+  "reviews": "reviews/abstract-20261130",
+  "sourceFindingsAndReadingLimits": [
+    "reviews/abstract-20261130/reviewer-1.md",
+    "reviews/abstract-20261130/reviewer-2.md"
+  ]
+}
