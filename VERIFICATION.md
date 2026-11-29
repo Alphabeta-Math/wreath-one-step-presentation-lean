@@ -14,7 +14,7 @@ The initial statements each received three independent GPT-6.1 Sol/high reviews.
 
 The saved native state deliberately has `deferCloseout: true`: Step 5 repository closeout has not run. Its `complete: false` is therefore distinct from the completed and verified Step 4 proof graph. This report asserts the actual individual compilation/axiom checks and combined import check, rather than an additional Lake rebuild. A clean checkout can fetch the pinned dependencies and run `lake exe cache get`, then `lake -j1 build`; rebuild the English PDF with `bash scripts/build-english.sh`.
 
-The published mathematical sections are byte-for-byte unchanged from the reviewed English source at commit `a8b0f80b5ff6f2b396350995639dec4b47042dcb`. Only the verification-status paragraph and precise versioned citation changed; the [editorial diff](evidence/english-final-editorial-diff.patch) and [current hashes](sources/english-current-sha256.json) retain that comparison. Ian Xiao’s authorship, Codex disclosure and responsibility statement remain in the article.
+The published mathematical sections are byte-for-byte unchanged from the reviewed English source at commit `a8b0f80b5ff6f2b396350995639dec4b47042dcb`. The verification-status paragraph, precise versioned citation, and independently reviewed abstract changed; the [editorial diff](evidence/english-final-editorial-diff.patch) and [current hashes](sources/english-current-sha256.json) retain that comparison. Ian Xiao’s authorship, Codex disclosure and responsibility statement remain in the article.
 
 ## Source and prior-art comparison
 

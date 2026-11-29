@@ -348,14 +348,15 @@
   "reviewPolicyHistory": "All24 endpoints received three independent reviews before proof authoring; the owner subsequently changed future workflow translation review to two. Historical review evidence is preserved.",
   "englishPublication": {
     "sha256": {
-      "english/wreath-one-step-presentation.tex": "5ea11ef38f0e05943c2c12013408f1ac1ff4acbc36537d53c4f1efeaa9a8be92",
-      "english/wreath-one-step-presentation.pdf": "8d1a167b8d2b7bab811bf51b859055658a7c7861b9aae1ba8fa945bcc738b43e"
+      "english/wreath-one-step-presentation.tex": "3f92e74ee8d8c2fab594ab40bac5f6b4d3d33bcf9e3a7c0ae1675dff11a6c525",
+      "english/wreath-one-step-presentation.pdf": "294dbabcff02baec348684c76777fdbd195812d8940f69c7f06bb7f5e9c82ca5"
     },
     "pages": 5,
     "pdfAuthor": "Ian Xiao",
     "latexBuild": "scripts/build-english.sh (two successful pdflatex passes)",
     "mathematicalBodyUnchangedFromReviewedSource": true,
-    "editorialDiff": "evidence/english-final-editorial-diff.patch"
+    "editorialDiff": "evidence/english-final-editorial-diff.patch",
+    "abstractReview": "docs/reviews/abstract-20261130/publication.json"
   },
   "workflowEngineRunRevision": "5fb57f95d8cc073672a98cc1fb8aa6af9bc94978",
   "workflowEngineCurrentRevision": "b021f496f06a635aaa09f1dcfe6387a1b0f22926"

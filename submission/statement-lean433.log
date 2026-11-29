@@ -1,0 +1,10 @@
+warning: mathlib: repository '/home/lazyinspirit/Projects/wreath-mixed-hom-lean/.lake/packages/mathlib' has local changes
+warning: plausible: repository '/home/lazyinspirit/Projects/wreath-mixed-hom-lean/.lake/packages/plausible' has local changes
+warning: LeanSearchClient: repository '/home/lazyinspirit/Projects/wreath-mixed-hom-lean/.lake/packages/LeanSearchClient' has local changes
+warning: importGraph: repository '/home/lazyinspirit/Projects/wreath-mixed-hom-lean/.lake/packages/importGraph' has local changes
+warning: proofwidgets: repository '/home/lazyinspirit/Projects/wreath-mixed-hom-lean/.lake/packages/proofwidgets' has local changes
+warning: aesop: repository '/home/lazyinspirit/Projects/wreath-mixed-hom-lean/.lake/packages/aesop' has local changes
+warning: Qq: repository '/home/lazyinspirit/Projects/wreath-mixed-hom-lean/.lake/packages/Qq' has local changes
+warning: batteries: repository '/home/lazyinspirit/Projects/wreath-mixed-hom-lean/.lake/packages/batteries' has local changes
+warning: Cli: repository '/home/lazyinspirit/Projects/wreath-mixed-hom-lean/.lake/packages/Cli' has local changes
+/home/lazyinspirit/Projects/wreath-one-step-presentation-lean/submission/Statement.lean:102:8: warning: declaration uses `sorry`

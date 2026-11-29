@@ -1,6 +1,15 @@
---- reviewed-a8b0f80/english/wreath-one-step-presentation.tex
-+++ final/english/wreath-one-step-presentation.tex
-@@ -16,7 +16,7 @@
+diff --git a/english/wreath-one-step-presentation.tex b/english/wreath-one-step-presentation.tex
+index f0b4205..aa2af4f 100644
+--- a/english/wreath-one-step-presentation.tex
++++ b/english/wreath-one-step-presentation.tex
+@@ -13,10 +13,14 @@
+ \hypersetup{pdfauthor={Ian Xiao},pdftitle={A one-step wreath algebra: integral presentation and modular kernel}}
+ \begin{document}
+ \maketitle
++\begin{abstract}
++Im--O\u{g}uz, \emph{Natural transformations between induction and restriction on iterated wreath product of symmetric group of order 2}~\cite[\S4.3, p.~17]{IO}, ask for a presentation of the one-step algebra $D_{n,n+1}$ and powers of its root-swap orbit sum. For every finite nontrivial group $H$ and nonzero commutative coefficient ring $R$, we compute the exact evaluation kernel and prove that the cubic presentation holds precisely when multiplication by $|H|$ on $R$ is injective. We obtain the integral presentation, power formulas, and field-characteristic criterion; the trivial-group boundary has a quadratic presentation. The complex specialization answers the source question and also follows from classical wreath-product Jucys--Murphy theory~\cite{Ryba}. Over $\mathbb C$, Xiao's finite-orbit bimodule theorem~\cite[Proposition~3.3]{Xiao} realizes the generators by cup--dot--cap diagrams and eligible ordinary dots; the coefficient-ring kernel is calculated algebraically.
++\end{abstract}
++
  \noindent\textbf{AI usage and responsibility.} Codex was used for ideation and Lean formalization. The work uses machinery that I developed in \emph{Bimodule String Diagrams and the Generalized Mackey Decomposition}~\cite{Xiao}. I take full responsibility for the correctness of the proofs and their formalization.
  \medskip
  
@@ -9,7 +18,7 @@
  
  \section{Groups, coefficients, and the actual generator algebra}
  Let $H$ be a finite nontrivial group, let $R$ be a nonzero commutative ring with identity, and put $N=|H|$. Natural numbers in scalar expressions are interpreted in $R$. Define
-@@ -157,6 +157,6 @@
+@@ -157,6 +161,6 @@ Published complex wreath-product Jucys--Murphy results are relevant prior art. T
  \begin{thebibliography}{3}
  \bibitem{IO} M.~S. Im and C.~O. O\u{g}uz, \emph{Natural transformations between induction and restriction on iterated wreath product of symmetric group of order 2}, \href{https://arxiv.org/abs/2106.07776v2}{arXiv:2106.07776v2}, \S4.3, original p.~17, and \S5, p.~19.
  \bibitem{Ryba} C. Ryba, \emph{Stable centres of wreath products}, Algebraic Combinatorics 6 (2023), Definition 6.6 and Propositions 7.6--7.8; \href{https://arxiv.org/abs/2107.03752}{arXiv:2107.03752}. Earlier sources and exact locators are recorded in the repository.

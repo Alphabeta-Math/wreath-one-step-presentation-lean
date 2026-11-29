@@ -2,3 +2,5 @@
 evidence/agent-work/** -whitespace
 # Unified-diff context lines intentionally begin with a space.
 evidence/*.patch -whitespace
+# Preserve exact compiler output, including Lean suggestion whitespace.
+submission/*.log -whitespace

@@ -1,0 +1,15 @@
+{
+  "date": "2026-11-30",
+  "scope": "Two independent GPT-6.1 Sol/high endpoint reviews of both abstracts and the one-step submission statement; not a new proof-step audit.",
+  "reviewers": [
+    "reviewer-1.md",
+    "reviewer-2.md"
+  ],
+  "decisions": "accept; no requested corrections",
+  "mathematical_sections_unchanged_from_previous_commit": "eec299bf93193d7fae949a27d25c0048a5698c8d",
+  "published_files_sha256": {
+    "english/wreath-one-step-presentation.tex": "3f92e74ee8d8c2fab594ab40bac5f6b4d3d33bcf9e3a7c0ae1675dff11a6c525",
+    "english/wreath-one-step-presentation.pdf": "294dbabcff02baec348684c76777fdbd195812d8940f69c7f06bb7f5e9c82ca5"
+  },
+  "frozen_input_manifest": "input-hashes.json"
+}

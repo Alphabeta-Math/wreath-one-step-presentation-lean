@@ -7,10 +7,11 @@
     }
   },
   "current_files_sha256": {
-    "english/wreath-one-step-presentation.tex": "5ea11ef38f0e05943c2c12013408f1ac1ff4acbc36537d53c4f1efeaa9a8be92",
-    "english/wreath-one-step-presentation.pdf": "8d1a167b8d2b7bab811bf51b859055658a7c7861b9aae1ba8fa945bcc738b43e"
+    "english/wreath-one-step-presentation.tex": "3f92e74ee8d8c2fab594ab40bac5f6b4d3d33bcf9e3a7c0ae1675dff11a6c525",
+    "english/wreath-one-step-presentation.pdf": "294dbabcff02baec348684c76777fdbd195812d8940f69c7f06bb7f5e9c82ca5"
   },
   "mathematical_body_sha256": "e17d09adf39b8fcde98b113a8133ad365af0adc87e4b5e92b08e5147fcbad4a9",
-  "editorial_changes": "Verification status and a precise versioned paper citation only; mathematical sections unchanged.",
-  "diff": "evidence/english-final-editorial-diff.patch"
+  "editorial_changes": "Verification status, precise versioned citation, and independently reviewed abstract describing source scope and machinery use; mathematical sections unchanged.",
+  "diff": "evidence/english-final-editorial-diff.patch",
+  "abstractReview": "docs/reviews/abstract-20261130/publication.json"
 }

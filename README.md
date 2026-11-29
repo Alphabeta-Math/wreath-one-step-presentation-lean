@@ -82,3 +82,7 @@ The proofs use [mathlib](https://github.com/leanprover-community/mathlib4); see 
 - evidence/: reviews, compiler diagnostics and axiom audits.
 
 Run `lake update`, `lake exe cache get`, then `lake -j1 build`. The workflow additionally checks each declaration's axioms, permitting only propext, Classical.choice and Quot.sound.
+
+## Abstract and submission review, 30 November 2026
+
+Both articles now identify the exact source question, its scope, and the specific use of Ian Xiao’s string-diagram machinery. [Two independent GPT-6.1 Sol/high reviews](docs/reviews/abstract-20261130) accepted the abstracts and the new one-step statement. The mathematical sections and existing proofs are unchanged. The source findings and reading limits are recorded in the review reports.

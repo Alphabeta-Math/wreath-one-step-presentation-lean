@@ -1,0 +1,51 @@
+# Independent endpoint and abstract review — reviewer 1
+
+Date: 30 November 2026. Verdicts: **accept mixed abstract; accept one-step abstract; accept the proposed Statement.lean endpoint and its correspondence with NativeProof.lean.** No input edits are requested. Acceptance concerns source/English/Lean semantics and attribution, not a review of individual proof steps or certification of a fresh compilation.
+
+## Frozen inputs and review boundary
+
+I independently read the four frozen inputs and checked their SHA256 values against `input-hashes.json`; all four match. I did not consult another reviewer or the cached prior-art review report, spawn agents, modify a repository, or rebuild anything. The declaration prefix from the first `namespace OMA...` through the complete type of `main` is textually identical in Statement.lean and NativeProof.lean. Statement.lean intentionally has `sorry`; I accept it as a proposed statement, not as a completed proof. NativeProof.lean supplies a proof of that same type. I did not compile either file, and do not claim an independent axiom audit.
+
+I read both English articles, with particular attention to definitions, principal theorem statements, source correspondence and machinery attribution. I read the original Im–Oguz v2 PDF pp.15–17 and19, and the group/embedding conventions on pp.3,5–6. I verified the Xiao repository HEAD is exactly `e365e037251b6961dd46aad7dd37066d28745dcf`; I read original PDF Proposition3.3, p.10, and revised PDF Proposition3.7, p.16, as well as the balanced tensor and generalized Mackey passages on original pp.2–5 and15–17. I inspected the relevant declaration types in `Biset`, `Balanced`, `GeneralizedMackeyDecomposition`, and `InductionBimoduleOrbitSumBasis`. I also read the project prior-art/source note requested in the brief and Ryba's cached original PDF Definition6.6 and Propositions7.6,7.8 (PDF pp.29,34). This is a bounded endpoint review, not a worldwide novelty search or an audit of those libraries' proofs.
+
+## Mixed abstract — accept
+
+The source identification is accurate. Im–Oguz p.17 explicitly says that an explicit description of the unequal mixed Hom spaces is unavailable, subject to equal net degree; §5 p.19 first bullet repeats precisely that question. The article's substitution
+
+`m = n + k_i - l_i`, `p = n - l_1`, `q = n - l_2`
+
+identifies the two tensor bimodules with those in the abstract, and `k_1 != k_2` is exactly `p != q`. The source uses the first-branch/permutation inclusions, matching the English definitions. The abstract's characteristic-zero field and all `p,q <= min(m,n)` scope agrees with the English main theorem, including equal levels and the zero boundary. It claims explicit vector spaces and maps, without claiming composition constants or a presentation of the whole category.
+
+The minimum Lean endpoint connection is present in `StandaloneWreathMixedHom.lean`: `WreathMixedHom.Hom` means the actual algebra-balanced tensor bimodule maps; `WreathMixedHomAverageBasis` and `averageBasis_pure` quantify over characteristic-zero fields and every permitted quadruple, and give the displayed full-subgroup-average formula on each group-basis pure tensor. `dimension`/`dimension_rational` give the closed counts. These are broader than the acknowledged Complex/unequal-level site specialization; that specialization does not contradict the English abstract.
+
+The machinery attribution has a definite application order. The English body first identifies the tensor module with the linearized balanced biset, then evaluates Hom at `1 tensor 1`, then reduces orbit fibres by double cosets and the exact residual intersections, and finally takes orbit sums. The owner's `Biset`/`Linear`/`Balanced` source blocks and the adapted orbit-coordinate machinery are explicitly present in the standalone development. The tower-specific classifications remain separate local results. Thus the abstract fairly attributes the framework and method; it does not say that the original Complex induction-only orbit theorem directly supplies arbitrary-field mixed Hom spaces. No new parabolic-specific assertion is present.
+
+## One-step abstract — accept
+
+The source p.17 explicitly asks for the remaining generator relation and all powers of the root-swap orbit sum, and ends by defining the actual generated subalgebra. The abstract specifies the one-step scope and distinguishes the generic coefficient-ring extension from its Complex source specialization. Its hypotheses match the English exact-kernel and presentation theorems: finite nontrivial `H`, nonzero commutative unital `R`, and regularity meaning injectivity of multiplication by `|H|`, rather than invertibility. Noncommutativity of `R[H]` is permitted: the presentation uses a central polynomial indeterminate and a two-sided ideal. The trivial group is correctly separated into the quadratic boundary.
+
+The claimed exact evaluation kernel, regularity equivalence, integral form, powers and field-characteristic criterion are stated in the English article and the corresponding project theorem types. The abstract does not present the arbitrary-ring criterion as a printed Im–Oguz assertion or claim an unsupported worldwide novelty result.
+
+The Classical Complex overlap is disclosed accurately. Ryba Definition6.6 gives `L_2(1) = sum_x (x,x^-1)t`, exactly this `z`; Propositions7.6 and7.8 give its action by the colored-tableau content scalars. Together with the standard central commutator-sum scalar and semisimplicity, this yields the described Complex cubic specialization. The abstract appropriately says the specialization follows from classical theory rather than claiming Ryba prints this particular quotient formula.
+
+The machinery attribution is precise and bounded to Complex. Original Xiao Proposition3.3 identifies finite twisted-orbit sums with induction-bimodule maps and realizes them by reverse cup, merge, eligible dot at the trivial boundary, split and cap. At equal first-branch embeddings, the swap has trivial stabilizer, so that construction gives the unnormalized `z`; right-branch elements commute with the first branch and give eligible singleton dots. The type of `WreathGeneratorDiagramRealization` states those exact diagram evaluations over Complex. The abstract correctly leaves the coefficient-ring kernel calculation algebraic; it claims no new diagram-completeness result and no additional parabolic result.
+
+## Proposed one-step Statement.lean — accept
+
+The definitions represent the intended source algebra. `coord` places the first branch at the identity coordinate of `C₂`; `left`, `right` and `swap` match the source's first branch, hatted second branch and root swap. `sourceSum` sums distinct first-branch conjugates, avoiding any hidden stabilizer normalization. `sourceD` uses the recursive source generators, while `D` adjoins the full right group algebra and `z`; the endpoint explicitly proves both source/model equalities.
+
+For each `n >= 1`, the statement specifies centrality of `z` and `omega`, the cubic and all powers, dimension `3|H|`, the exact two-sided evaluation kernel, unique three-coefficient normal forms in the cubic quotient, and a quotient equivalence compatible with evaluation on every polynomial. It imposes no unsupported commutativity on `H`. Its separate `Boundary` gives the rank-two algebra and `T²-1` quotient at `n=0`. This is exactly the source-scoped Complex specialization of the English theorem. The complete `main` type in NativeProof.lean is identical, so there is no concealed endpoint weakening or substitution in the companion proof.
+
+The formula is clearly a proposed answer to the source's question. Neither the abstract nor the statement attributes the cubic itself to a formula printed in Im–Oguz. Neither endpoint claims to solve higher-step algebras, category composition, diagrammatic completeness, or the entire broader catalogue entry. The acknowledged requirement that the PRs remain scope-review drafts requesting a catalogue split is consistent with these mathematical statements; I did not inspect or certify live PR metadata.
+
+## Relevant source defects and disposition
+
+1. **Confirmed, Im–Oguz v2 §4.3 p.17, printed spanning assertion.** For `H=C₂={1,a}`, write `u=(a,1;0)`, `v=(1,a;0)`, and `t=swap`. Then `z=t+uvt` and `z²=2(1+uv)`. The even basis element `uv` is absent from the span of the right branch `{1,v}` and the odd element `z`. Thus that asserted span is false. The submitted endpoint instead uses the explicitly generated algebra, as the same source page later allows. No submitted claim needs this false span.
+
+2. **Confirmed, same page, asserted tensor factorization.** At that same `n=1`, first-branch conjugation on the eight group elements has four even singleton orbits and two odd orbits, so the induction centralizer has dimension six. The elements `1,v,z,vz,z²,vz²` span all six orbit sums and are independent, so the actual generated `D` is six-dimensional. Multiplying by the two-dimensional center of `C[C₂]` would give dimension twelve, contradicting the proposed tensor factorization. The endpoint makes no such factorization claim.
+
+3. **Incidental confirmed wording error, Im–Oguz v2 §2 p.3.** The prose calls the wreath product a semidirect product of `A_(n-1)` by `S₂`; its displayed coordinate definition is instead `(A_(n-1) × A_(n-1)) semidirect S₂`. Already for `n=2`, the respective orders are eight and four. Both English articles and the Lean definitions use the correct two-copy wreath construction, so this prose error does not affect the submissions.
+
+4. **Incidental notation typo, Ryba Proposition7.8, PDF p.34 / printed p.445.** The displayed content factor uses `c_T(i)` with free `i` although the stated operator is `L_j(c)`. The intended factor is `c_T(j)`, consistent with the proposition's indexing and its reference to the defining JM eigenvalue result. The submitted abstract states no erroneous indexed formula, and the disclosed `L_2(1)` specialization uses the content of box2.
+
+Other source corrections mentioned in the English article, notably Im–Oguz Proposition3.15 and the interpretation of Proposition4.3, were not needed as suppliers. I do not issue a new independent judgment on those additional historical findings in this endpoint-only report.

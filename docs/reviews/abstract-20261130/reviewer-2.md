@@ -1,0 +1,74 @@
+# Independent submission endpoint review 2
+
+Reviewed 30 November 2026. Scope: English–Lean/source endpoints and abstract accuracy, not an independent audit of individual proof steps. I did not consult another review, spawn agents, change either project, or take remote actions.
+
+## Decisions
+
+| Frozen item | Decision | Required correction |
+| --- | --- | --- |
+| `mixed-abstract.tex` | **Accept** | None |
+| `one-step-abstract.tex` | **Accept** | None |
+| New one-step `Statement.lean`, with `NativeProof.lean` | **Accept** | None for the selected mathematical endpoint |
+
+These decisions do not assert acceptance under the existing broad catalogue entry. The two selected source questions need separate catalogue scope treatment or an explicit maintainer decision; neither result describes the entire category.
+
+## Mixed-Hom abstract
+
+The source attribution is exact. I read Im–Oğuz arXiv:2106.07776v2, original PDF p.17: “We do not have an explicit description for” the mixed Hom with equal net height and unequal induction counts. The first bullet of §5, p.19 repeats this question. The tensor model on p.15 and the permutation embedding on pp.3–5 agree with the English article's first-branch tower.
+
+For a source pair starting at level n, the article's conversion is m=n+k_i−l_i, p=n−l_1, q=n−l_2. Conversely k_1=m−p, l_1=n−p, k_2=m−q, l_2=n−q. Thus its four inequalities p,q≤min(m,n) express the full admissible tensor-model range, and k_1≠k_2 is precisely p≠q. Including equal p,q in the English theorem is a sound stronger scope; the abstract specifically identifies the missing unequal case.
+
+The abstract's characteristic-zero-field scope matches `WreathMixedHomAverageBasis` and `WreathMixedHom.averageBasis_pure` in `StandaloneWreathMixedHom.lean:4710` and `:4690`. These quantify over every field k with `CharZero k` and every permitted quadruple, without requiring p≠q or assuming an orbit classification. Their actual formula is the full sum over a∈A_p, with target point
+
+`(g * inclusion(a) * r, d * inclusion(a)⁻¹ * h)`.
+
+This is exactly the English f_{d,r}(g⊗h)=Σ_a ga r⊗da⁻¹h. It is not silently replaced by a coefficient-one sum over distinct orbit points. The full-average rescaling and representative invariance have separate declarations; `MixedAverageInvariant` confirms that an in-orbit representative change does not alter that full average. The characteristic-zero assumption is appropriate to the possible stabilizer multiplicities. The distinct-orbit basis and dimension statements have broader coefficient scope, but that does not overstate this abstract.
+
+The tensor-versus-biset connection is substantive and present. `WreathHomBridge.tensorRelations` (`:1501`) quantifies over all elements of the middle group algebra. `algebraBalancedTensor_equiv`, `ind_rightAlgebra`, `res_leftAlgebra`, and `tensorHomSpace_iff_groupAlgebra` identify the resulting tensor quotient, its usual exterior actions, and the full bimodule Hom condition. `WreathMixedHom.Hom` is this actual tensor Hom, not a space of arbitrarily selected biset maps. The recursively defined `MixedLabels`, `mixedQuotientEquiv`, and `mixedRepresentative_spec` supply actual labels and representatives. `dimension_rational` gives the displayed symmetric expression with c identified with the number of actual conjugacy classes by `c_eq_conjClasses`.
+
+The machinery sentence is accurate at its stated level. The standalone source retains the owner's `MackeyDiagrams` embedding, biset, linearization, and balancing modules with source provenance. Its algebra-balanced universal-property connection explicitly adapts the owner's `strandBalancedProduct`. The English orbit-fibre reduction uses double cosets and the residual intersection A_p∩d⁻¹A_qd, specializing the generalized Mackey mechanism. Its final invariant-space basis is the finite-orbit coefficient method. I read the corresponding generalized Mackey and induction-orbit sections of the pinned owner paper and the relevant source declaration endpoints. The abstract does not claim a new parabolic application, a new general Mackey theorem, or a diagrammatic presentation of the whole category. “Method ... developed in Xiao's ... framework” correctly describes this reuse/adaptation; it need not mean every specialized reduction is a direct invocation of one general Lean theorem.
+
+The existing mixed site candidate is narrower: it states the Complex/unequal-level case in the balanced-permutation model. That is distinct from the English abstract's generic characteristic-zero/all-level theorem and is not evidence against the latter. I inspected the actual candidate type, rather than treating the draft PR's existence as mathematical acceptance.
+
+## One-step abstract
+
+The source question is accurately located in §4.3, original p.17. That page asks for the missing powers of the root-swap orbit sum and generator relations, and ultimately defines D_{n,n+1} concretely as the subalgebra generated by the right-branch generators and this orbit sum. This coherent concrete definition is the selected endpoint.
+
+The abstract accurately distinguishes Xiao's extension from the complex source question. `ExactNormalFormKernel` gives the three-term kernel over every nonzero commutative coefficient ring R and finite nontrivial H. `PresentationAndExactModularObstruction` gives the exact quotient evaluation kernel: classes `(T²−N)c` with the stated nonidentity conjugacy-class annihilator conditions. It also states the equivalence between the cubic evaluation presentation and injectivity of multiplication by N=|H| on R. The hypothesis is regularity, not invertibility, so the claimed integral presentation is included. `PowersIntegralAndFieldCoefficients` supplies the powers, integral specialization, field-characteristic criterion and actual tower specialization. `TrivialGroupBoundary` treats H=1 quadratically. All these scopes match the full English article and the frozen abstract.
+
+The complex prior-art acknowledgement is warranted. I read Ryba's Definition 6.6 (PDF p.29) and Propositions 7.6 and 7.8 (PDF p.34). For two wreath positions, L₂(1) is exactly Σ_x(x,x⁻¹;1). Different colors yield eigenvalue zero; the same color χ in the two-box row/column yields ±|H|/dim χ. Together with the standard central commutator-sum scalar, these supply the acknowledged semisimple specialization. This is consistent with the detailed specialization in `sources/prior-art-and-kernel.md`. The abstract makes no worldwide novelty claim for the integral or modular result.
+
+The diagram sentence has the right coefficient boundary and content. In the owner's pinned repository, `source/mackey-bimodules.pdf`, Proposition 3.3, p.10 is the finite-orbit bimodule theorem; I also checked the corresponding revised Proposition 3.7, p.16. It identifies finite twisted-orbit sums with right-multiplication maps and realizes them by a reverse cup, merge, dot at the trivial boundary, split, and multiplication cap, with stabilizer normalization. Here the swap orbit has trivial stabilizer, so the full cup–dot–cap construction gives z itself. The right branch commutes with the first branch, so its elements are eligible ordinary dots. The project endpoint `WreathGeneratorDiagramRealization` explicitly records both evaluations over Complex, while its orbit and branch statements permit general R. The algebraic coefficient-ring kernel is separately proved. The abstract does not claim that arbitrary-ring diagram completeness proves that kernel, and it does not confuse the individual swap-orbit summands with eligible dots at the first-branch boundary.
+
+## New standalone one-step statement and compiled connection
+
+The frozen statement uses Mathlib's `IteratedWreathProduct C₂`, first/right branch coordinates, and the root swap. Its `sourceSum` is a sum over the distinct first-branch conjugacy orbit (`Finset.image`), not a sum with an unmentioned stabilizer multiplicity. Its `generators` recursively retains old first-branch generators and adds the new root swap, matching the source's generators. `sourceD` is the algebra adjoin of their right-branch images and `sourceSum`; `D` is the algebra adjoin of the entire coefficient image and z. The theorem explicitly proves `sourceSum=z` and `sourceD=D`.
+
+For every n≥1 it gives centrality, the cubic with the explicit commutator sum Ω, all odd/even powers, dimension 3|A_n|, exact two-sided evaluation kernel `(T³−ΩT)`, unique three-coefficient normal forms for every quotient element, and an evaluation-compatible ring equivalence to the actual D. The normal-form and equivalence assertions are conclusions, not assumptions of linear independence. Since the equivalence agrees with polynomial evaluation on every polynomial, it also fixes the stated coefficient embedding; the use of a ring equivalence does not lose that identification. The boundary explicitly supplies the n=0 quadratic quotient, dimension two, top-subalgebra equality, and basis 1,z. This is a faithful, explicit answer to the selected one-step generator-algebra question, with the separately identified quadratic boundary.
+
+I verified that the full text of `theorem main : ...` before its proof is byte-identical between the two frozen Lean files. All four frozen SHA256 hashes match `input-hashes.json`.
+
+I ran the exact frozen `NativeProof.lean` using the existing native4.36 package caches and shared compile slot:
+
+`lake env bash .../compile-with-slot.sh /run/user/1000/leanworkflow-2accf0ced4c8a57e.compile.lock .../leanprover--lean4---v4.36.0-rc2/bin/lean -j1 /tmp/wreath-submission-review-20261130/NativeProof.lean`
+
+It exited 0 and printed only `propext`, `Classical.choice`, `Quot.sound` for `OMA.S_arxiv_2106_07776.main`; the other messages were four style-linter suggestions about `letI`. This directly checks the definitional connection of the independent definitions to the compiled `PowersIntegralAndFieldCoefficients`, `PresentationAndExactModularObstruction`, `CentralityCubicRelationAndCoefficients`, and `TrivialGroupBoundary` endpoints. It neither assumes the source's spanning/tensor assertions nor substitutes a conditional independence theorem.
+
+I also ran the mixed project's existing `Check.lean` with its cached Lean4.33.1 environment through the same shared slot. It exited 0, exposed the generic tensor/full-average/representative/dimension types described above, and printed only the same three standard axioms for all 13 audited endpoints. Lake reported existing local changes in dependency checkouts. No dependency or upstream source was rebuilt, downloaded, repaired, or certified clean by this check.
+
+## Source defects and catalogue scope
+
+The following relevant source defects are confirmed independently from the original PDF passages and elementary counterexamples, not from another review:
+
+* **Im–Oğuz v2 §4.3, p.17, printed linear spanning set.** For H=C₂={1,a}, z=t+(a,a)t and z²=2(1+(a,a)); the `(a,a;0)` support is outside the right-branch span and the odd z. Thus the right-branch elements together with z do not linearly span the generated algebra. Disposition: use the concrete generated-subalgebra definition later on the same page, as these inputs do.
+* **Same page, printed tensor factorization.** At H=C₂, first-branch conjugation has four singleton even orbits and two odd orbits, so the induction endomorphism algebra has dimension six. The actual D has basis given by 1,β(a),z,zβ(a),z²,z²β(a), since their even/odd supports give six independent orbit vectors. The printed tensor with the two-dimensional center would have dimension twelve. Disposition: do not use that factorization; neither selected endpoint does.
+* **§4, p.13, restriction bimodule index.** The source identifies restriction using the smaller group algebra C[A_{n−1}] with a right A_n action. That is not the regular restriction bimodule: already n=1 would give dimension one instead of two. The correction is `{}_{A_{n−1}}C[A_n]_{A_n}`. The tensor models used in these submissions have this correction.
+* **Incidental §2, p.3 prose slip.** After defining A_n=(A_{n−1}×A_{n−1})⋊S₂, the source calls it the semidirect product of A_{n−1} by S₂. At n=2 those alternatives have orders eight and four. The base of that semidirect product must be A_{n−1}×A_{n−1}. The displayed wreath definition and these translations use the correct product.
+
+Other source-correction claims mentioned in the English mixed article, including Proposition 3.15 and individual tensors in Proposition 4.3, were not independently adjudicated in this endpoint review and are not additional findings here. I found no selected-endpoint defect requiring repair. The apparent i/j index in Ryba Proposition 7.8 is a local notation slip (the content is that of box j); the needed two-position specialization is unambiguous and does not alter the abstract's prior-art acknowledgement.
+
+The saved catalogue record `iterated-lts.json` identifies `arxiv-2106.07776` by “A complete description of the category is an open problem,” with no Lean statement. That broad target includes more than either selected result. The mixed project's recorded PR #99806 disclosure appropriately asks for scope review. The new one-step statement should likewise be presented as the §4.3 one-step subquestion; neither draft should be represented as closing the broad entry without catalogue splitting or explicit maintainer scope approval. This is a submission-scoping requirement, not a mathematical correction to the frozen abstracts or statement.
+
+## Reading and verification limits
+
+I read both full English LaTeX articles; the frozen abstracts and Lean files; relevant actual Lean endpoint definitions/types and source provenance; the mixed prerequisite ledger, README and compilation receipt; the one-step PROJECT/verification documentation and its prior-art/kernel report. I inspected original Im–Oğuz PDF pp.3–5,13,15,17,19; the owner's pinned generalized Mackey/orbit source sections, original p.10 and revised p.16 orbit propositions, and relevant Lean endpoints; and the Ryba passages specified above. I did not read all of Im–Oğuz, reconstruct the complete literature survey, inspect Wang/Pushkarev/Mishra–Srinivasan/Im–Khovanov originals for this review, or review individual formal proof steps. The existing compilation receipts and cached imports are not an upstream rebuild. No remote catalogue, PR, human acceptance, credit, or worldwide priority was verified.
