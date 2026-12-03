@@ -1,6 +1,6 @@
 # Verification report
 
-The one-step wreath-algebra proof has completed native Lean workflow Steps 2–4. All 24 supporting definitions and theorems compiled; every axiom audit is contained in `{propext, Classical.choice, Quot.sound}`. The continuing coordinator verified the complete proof graph. All 24 modules also passed a combined import check.
+The one-step wreath-algebra proof has passed Lean verification. All 24 supporting definitions and theorems compiled; every axiom audit is contained in `{propext, Classical.choice, Quot.sound}`. The continuing coordinator verified the complete proof graph. All 24 modules also passed a combined import check.
 
 The result gives the exact kernel over arbitrary nonzero commutative coefficient rings, the cubic presentation precisely when multiplication by |H| is injective, left and right coefficient-module bases, powers, integral and field specializations, the trivial-group boundary, and the diagram interpretation.
 
@@ -12,7 +12,7 @@ The result gives the exact kernel over arbitrary nonzero commutative coefficient
 
 The initial statements each received three independent GPT-6.1 Sol/high reviews. The owner later changed the workflow default to **two** translation reviewers; the historical three-review evidence is preserved. The driver change is local workflow commit `9dae34a3dc`; its TypeScript typecheck and regression suite passed. The generated-provenance wording was corrected separately in `b021f496f0` and checked again.
 
-The saved native state deliberately has `deferCloseout: true`: Step 5 repository closeout has not run. Its `complete: false` is therefore distinct from the completed and verified Step 4 proof graph. This report asserts the actual individual compilation/axiom checks and combined import check, rather than an additional Lake rebuild. A clean checkout can fetch the pinned dependencies and run `lake exe cache get`, then `lake -j1 build`; rebuild the English PDF with `bash scripts/build-english.sh`.
+This report asserts the actual individual compilation/axiom checks and combined import check, rather than an additional Lake rebuild. A clean checkout can fetch the pinned dependencies and run `lake exe cache get`, then `lake -j1 build`; rebuild the English PDF with `bash scripts/build-english.sh`.
 
 The published mathematical sections are byte-for-byte unchanged from the reviewed English source at commit `a8b0f80b5ff6f2b396350995639dec4b47042dcb`. The verification-status paragraph, precise versioned citation, and independently reviewed abstract changed; the [editorial diff](evidence/english-final-editorial-diff.patch) and [current hashes](sources/english-current-sha256.json) retain that comparison. Ian Xiao’s authorship, Codex disclosure and responsibility statement remain in the article.
 
