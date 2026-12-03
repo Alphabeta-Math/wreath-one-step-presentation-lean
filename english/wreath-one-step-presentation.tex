@@ -1,5 +1,6 @@
 \documentclass[11pt]{article}
 \usepackage[T1]{fontenc}
+\usepackage{lmodern}
 \usepackage{amsmath,amssymb,amsthm,geometry,hyperref}
 \geometry{margin=1in}
 \newtheorem{theorem}{Theorem}
@@ -17,8 +18,11 @@
 Im--O\u{g}uz, \emph{Natural transformations between induction and restriction on iterated wreath product of symmetric group of order 2}~\cite[\S4.3, p.~17]{IO}, ask for a presentation of the one-step algebra $D_{n,n+1}$ and powers of its root-swap orbit sum. For every finite nontrivial group $H$ and nonzero commutative coefficient ring $R$, we compute the exact evaluation kernel and prove that the cubic presentation holds precisely when multiplication by $|H|$ on $R$ is injective. We obtain the integral presentation, power formulas, and field-characteristic criterion; the trivial-group boundary has a quadratic presentation. The complex specialization answers the source question and also follows from classical wreath-product Jucys--Murphy theory~\cite{Ryba}. Over $\mathbb C$, Xiao's finite-orbit bimodule theorem~\cite[Proposition~3.3]{Xiao} realizes the generators by cup--dot--cap diagrams and eligible ordinary dots; the coefficient-ring kernel is calculated algebraically.
 \end{abstract}
 
-\noindent\textbf{AI usage and responsibility.} Codex was used for ideation and Lean formalization. The work uses machinery that I developed in \emph{Bimodule String Diagrams and the Generalized Mackey Decomposition}~\cite{Xiao}. I take full responsibility for the correctness of the proofs and their formalization.
-\medskip
+\section*{AI usage disclaimer}
+All proof ideas are generated with the assistance of Codex and GPT-6.1 Sol, using theories developed in Bimodule String Diagrams and the Generalized Mackey Decomposition.
+
+\noindent\(\checkmark\) \textbf{Lean verified.} Native Steps 2--4; all 24 endpoints.\par
+
 
 \noindent\textbf{Formal verification and attribution.} The accompanying Lean project verifies the coefficient identities, exact kernel, presentation, coefficient-ring corollaries, and diagram interpretation with pinned Mathlib and diagram-library dependencies. Im--O\u{g}uz~\cite[\S4.3, original p.~17]{IO} explicitly ask for the one-step generator relations and powers of the root-swap orbit sum. The complex spectral description of this element is classical wreath-product Jucys--Murphy theory~\cite{Ryba}. The present target is the exact kernel and sharp regularity criterion over arbitrary commutative coefficient rings, together with the resulting integral presentation. The source and prior-art comparisons are recorded separately in the repository.
 

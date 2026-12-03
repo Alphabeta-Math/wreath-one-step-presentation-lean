@@ -1,0 +1,42 @@
+{
+  "recorded_at_utc": "2026-12-03T12:04:58.659846+00:00",
+  "change": "Owner-requested AI usage disclaimer immediately after Abstract and tick before Lean verified.",
+  "disclaimer": "All proof ideas are generated with the assistance of Codex and GPT-6.1 Sol, using theories developed in Bimodule String Diagrams and the Generalized Mackey Decomposition.",
+  "editorial_revision_only": true,
+  "lean_sources_changed": false,
+  "tracked_lean_files": 305,
+  "tracked_lean_tree_sha256": "b47ac86c181cd190ad9a0f9b7c6b934fe0e8494f5b371cc6d1a450570a483342",
+  "mathematical_bodies_changed": false,
+  "proof_evidence": "Existing native or standalone compile, axiom and dependency checks; no new proof checks are claimed by rebuilding PDFs.",
+  "historical_hashes": "Earlier source-freeze, English review and publication receipts identify their recorded Git snapshots.",
+  "tex_build_environment": "TeX Live 2025, user-local data packages via TEXMFHOME; SOURCE_DATE_EPOCH=1796256000.",
+  "papers": [
+    {
+      "source": "english/wreath-one-step-presentation.tex",
+      "slug": "wreath-one-step-presentation",
+      "scope": "native Steps 2–4; all 24 endpoints",
+      "before_commit": "1f8393e19aa86c8819a00c5a1bbd300524cb9cf9",
+      "before_source_sha256": "3f92e74ee8d8c2fab594ab40bac5f6b4d3d33bcf9e3a7c0ae1675dff11a6c525",
+      "before_pdf_sha256": "294dbabcff02baec348684c76777fdbd195812d8940f69c7f06bb7f5e9c82ca5",
+      "mathematical_body_sha256": "bffb1d0e036f1d98fa000e18f2b8fcd9f98b63fc556d67dddc064f9e48bdacc9",
+      "source_sha256": "f8562dbc30d1dad42333aab4ae16e78b5d2dc929e4708f62e597abd796cbcfd6",
+      "engine": "pdflatex",
+      "pdf_sha256": "5918e8e4f60c64d2ef36034805874ec17e611097e89faaa53e887d1e00531711",
+      "pdf_bytes": 321865,
+      "build_command": [
+        "pdflatex",
+        "-interaction=nonstopmode",
+        "-halt-on-error",
+        "wreath-one-step-presentation.tex"
+      ],
+      "passes": 3,
+      "build_warnings": [],
+      "typography_note": "Latin Modern font package added for readable, searchable T1-encoded text; mathematical body unchanged.",
+      "pages": 5,
+      "pdf_text_disclaimer_verified": true,
+      "pdf_tick_verified": true,
+      "build_log": "publication/ai-usage-disclaimer/wreath-one-step-presentation-build.log.gz",
+      "build_log_sha256": "404e4e6660cafe82a8fe941af684f73a1560bdf0b17fcf2e83aec4dc734d6005"
+    }
+  ]
+}

@@ -1,5 +1,11 @@
 # One-step wreath algebra: integral presentation and modular kernel
 
+## AI usage disclaimer
+
+All proof ideas are generated with the assistance of Codex and GPT-6.1 Sol, using theories developed in Bimodule String Diagrams and the Generalized Mackey Decomposition.
+
+**✓ Lean verified**: native Steps 2–4; all 24 endpoints.
+
 By **Ian Xiao (Alphabeta-Math)**. Native Lean workflow Steps 2–4 for the one-step generator algebra explicitly discussed in Im–Oğuz, arXiv:2106.07776v2, §4.3 p.17. This is a different question from the completed mixed-Hom vector-space result.
 
 The main target is an exact coefficient-ring kernel and regularity criterion for the cubic presentation. The complex spectral identity overlaps with established wreath-product Jucys–Murphy theory; it is not presented as a new spectral theorem. All 24 planned statements passed three independent GPT-6.1 Sol/high translation reviews; the [review index](TRANSLATION_REVIEW.md) links the 72 matching accept decisions.
@@ -88,3 +94,7 @@ Run `lake update`, `lake exe cache get`, then `lake -j1 build`. The workflow add
 Both articles now identify the exact source question, its scope, and the specific use of Ian Xiao’s string-diagram machinery. [Two independent GPT-6.1 Sol/high reviews](docs/reviews/abstract-20261130) accepted the abstracts and the new one-step statement. The mathematical sections and existing proofs are unchanged. The source findings and reading limits are recorded in the review reports.
 
 [Published PDF](https://getcurious.cc/downloads/wreath-one-step-presentation.pdf) · [Source-scoped draft PR #115851](https://github.com/lefttosolve2/open-math-agents/pull/115851) · [Publication record](docs/publication-20261130.json). The draft awaits catalogue scope splitting and human translation review.
+
+## English disclosure revision
+
+The [editorial revision receipt](publication/ai-usage-disclaimer/revision.json) records the current PDF and source hashes. The mathematical bodies and all tracked Lean sources are unchanged. Earlier review, build and publication hashes describe their historical snapshots.
