@@ -1,0 +1,47 @@
+{
+  "recorded_at_utc": "2026-12-03T12:45:27.362655+00:00",
+  "change": "Add the owner’s GitHub citation to each post-abstract AI usage disclaimer. Replace the Kemp bibliography’s aiXiv URL with GitHub and remove its Scope and provenance paragraph.",
+  "citation_url": "https://github.com/Alphabeta-Math/mackey-bimodule-diagrams-lean",
+  "mathematical_statements_and_proofs_changed": false,
+  "lean_sources_changed": false,
+  "prior_disclosure_revision": "publication/ai-usage-disclaimer/revision.json",
+  "papers": [
+    {
+      "source": "english/wreath-one-step-presentation.tex",
+      "slug": "wreath-one-step-presentation",
+      "scope": "native Steps 2–4; all 24 endpoints",
+      "before_commit": "1f8393e19aa86c8819a00c5a1bbd300524cb9cf9",
+      "before_source_sha256": "3f92e74ee8d8c2fab594ab40bac5f6b4d3d33bcf9e3a7c0ae1675dff11a6c525",
+      "before_pdf_sha256": "294dbabcff02baec348684c76777fdbd195812d8940f69c7f06bb7f5e9c82ca5",
+      "mathematical_body_sha256": "bffb1d0e036f1d98fa000e18f2b8fcd9f98b63fc556d67dddc064f9e48bdacc9",
+      "source_sha256": "6a361d7c0a0428ce4b984767df73cc6ce72e439095dbcdf9c8ca91f17c1e8598",
+      "engine": "pdflatex",
+      "pdf_sha256": "dffa7063e58c596526ba40196f979d6fa50fd5cf4ef8e1230e174186a1a155ae",
+      "pdf_bytes": 321996,
+      "build_command": [
+        "pdflatex",
+        "-interaction=nonstopmode",
+        "-halt-on-error",
+        "wreath-one-step-presentation.tex"
+      ],
+      "passes": 3,
+      "build_warnings": [],
+      "typography_note": "Latin Modern font package added for readable, searchable T1-encoded text; mathematical body unchanged.",
+      "pages": 5,
+      "pdf_text_disclaimer_verified": true,
+      "pdf_tick_verified": true,
+      "build_log": "publication/ai-usage-disclaimer/wreath-one-step-presentation-build.log.gz",
+      "build_log_sha256": "404e4e6660cafe82a8fe941af684f73a1560bdf0b17fcf2e83aec4dc734d6005",
+      "citation_previous_commit": "d49255491519f9ac80db59e21c81783ff9ef8b3a",
+      "citation_previous_source_sha256": "f8562dbc30d1dad42333aab4ae16e78b5d2dc929e4708f62e597abd796cbcfd6",
+      "citation_previous_pdf_sha256": "5918e8e4f60c64d2ef36034805874ec17e611097e89faaa53e887d1e00531711",
+      "citation_key": "Xiao",
+      "citation_url": "https://github.com/Alphabeta-Math/mackey-bimodule-diagrams-lean",
+      "citation_build_log": "publication/ai-usage-disclaimer/wreath-one-step-presentation-citation-build.log.gz",
+      "citation_build_log_sha256": "c2b3a20a2f9f7a869f374e8bb6f05628e13bc9f96fdd9fe4488f2cc9a37071be",
+      "mathematical_statements_and_proofs_sha256": "a8f7b91f5314d16d9186a10c486e083dc5e0e033ad21a5c27c97da8af75bd76c",
+      "disclaimer_citation_verified": true,
+      "github_bibliography_link_verified": true
+    }
+  ]
+}
